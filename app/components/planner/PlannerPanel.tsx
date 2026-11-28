@@ -14,10 +14,14 @@ import { usePlanner } from "./PlannerProvider";
 
 //painel da tela de planejamento, que fica sobre o mapa, onde escolhe o destino  e o roteiro
 export function PlannerPanel() {
-  const { trip, destination, setTrip } = usePlanner();
+  const { trip, destination, setTrip, restored } = usePlanner();
 
   // Em qual passo o usuário está (o roteiro tem prioridade: se existe, mostra ele)
   const [step, setStep] = useState<"destination" | "preferences">("destination");
+
+  // enquanto le o roteiro salvo, não mostra nada
+  if (!restored) return null;
+
 
   let content;
   if (trip) {

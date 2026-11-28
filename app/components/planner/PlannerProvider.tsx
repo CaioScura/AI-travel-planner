@@ -7,6 +7,8 @@ import { addStop, moveStop, removeStop } from "@/app/lib/trip/edit";
 
 import { useDayRoute, type DayRouteState } from "./useDayRoute";  
 
+import { loadPlanner, savePlanner } from "@/app/lib/trip/storage";
+
 
 //tudo que o mapa e o painel precisam comporatilhar
 type PlannerState = {
@@ -20,6 +22,8 @@ type PlannerState = {
   generateError: string | null;
 
   dayRoute: DayRouteState;
+
+  restored: boolean;//verifica se ja salvou no localstorage
 
 
   retryLocation: () => void;
@@ -51,6 +55,8 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
   const [generating, setGenerating] = useState(false);
   const [generateError, setGenerateError] = useState<string | null>(null);
 
+  const [restored, setRestored] = useState(false);
+
   // caminho a pé do dia aberto: fica aqui para o mapa e o painel usarem o MESMO resultado
   const dayRoute = useDayRoute(trip?.days[selectedDay]);
 
@@ -65,6 +71,31 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
       cancelled = true;
     };
   }, []);
+
+
+
+  //SALVAR NO LOCALSTORAGE
+  // Ao abrir a tela, recupera o roteiro salvo (só depois de montar: o servidor não tem localStorage)
+  useEffect(() => {
+    const saved = loadPlanner();
+    if (saved) {
+      // exceção consciente à regra: o localStorage só existe no navegador, depois de montar
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setTripState(saved.trip);
+      setSelectedDay(saved.selectedDay);
+      setDestination(saved.destination);
+      setLastRequest(saved.lastRequest);
+    }
+    setRestored(true);
+  }, []);
+
+
+  // A cada mudança, salva. Só depois de recuperar, senão o "null" inicial apagaria o salvo
+  useEffect(() => {
+    if (!restored) return;
+    savePlanner(trip && { trip, selectedDay, destination, lastRequest });
+  }, [restored, trip, selectedDay, destination, lastRequest]);
+
 
 
   // Roteiro novo
@@ -132,6 +163,7 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
         generating,
         generateError,
         dayRoute,
+        restored,
         retryLocation,
         setDestination,
         setTrip,

@@ -39,6 +39,12 @@ export function TripView({ onBack }: { onBack: () => void }) {
       </p>
 
 
+      <p className="mt-0.5 flex items-center gap-1 text-[12px] text-ink-faint">
+        <Check className="size-3.5" />
+        Salvo neste navegador
+      </p>
+
+
       {/* roteiro de exemplo */}
       {isSample && (
         <p className="mt-3 flex items-start gap-2 rounded-2xl bg-gmap-blue/[0.07] p-3 text-[13px] text-ink-soft">
