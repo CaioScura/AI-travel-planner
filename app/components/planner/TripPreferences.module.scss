@@ -1,0 +1,184 @@
+@use "abstracts" as *;
+
+.step {
+  animation: var(--animate-fade-up);
+}
+
+// o Button é inline-flex (fica numa "linha de texto", mais alta); aqui ele ocupa a própria linha
+.back {
+  display: flex;
+}
+
+.title {
+  margin-top: space(3);
+  @include text("xl", "semibold");
+  letter-spacing: -0.025em;
+}
+
+.place {
+  display: flex;
+  align-items: center;
+  gap: space(1.5);
+  margin-top: space(1);
+  font-size: rem(15);
+  color: color(text-muted);
+
+  svg {
+    width: space(4);
+    height: space(4);
+    color: color(danger);
+  }
+}
+
+// ---------- seções ----------
+.section {
+  margin-top: space(5);
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: space(2);
+  @include text("sm", "semibold");
+
+  span {
+    @include text("xs", "regular");
+    color: color(text-faint);
+  }
+}
+
+// ---------- dias: − 3 dias + ----------
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: space(3);
+}
+
+.days {
+  width: space(16);
+  text-align: center;
+  @include text("lg", "semibold");
+  font-variant-numeric: tabular-nums;
+}
+
+// ---------- interesses: chips liga/desliga ----------
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2);
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: space(1.5);
+  padding: space(1.5) space(3);
+  border: 1px solid rgb(0 0 0 / 0.08);
+  border-radius: radius("full");
+  background: rgb(255 255 255 / 0.7);
+  font-size: rem(13);
+  color: color(text-muted);
+  transition:
+    background-color duration(fast),
+    border-color duration(fast),
+    color duration(fast);
+
+  svg {
+    width: space(3.5);
+    height: space(3.5);
+  }
+
+  &:hover {
+    color: color(text);
+  }
+
+  &:focus-visible {
+    @include ring(30%);
+  }
+
+  &[aria-pressed="true"] {
+    border-color: color(accent);
+    background: color(accent);
+    color: color(on-accent);
+  }
+}
+
+// ---------- ritmo: seletor estilo iOS ----------
+.pace {
+  display: flex;
+  padding: space(1);
+  border-radius: radius("full");
+  background: rgb(0 0 0 / 0.05);
+}
+
+.paceOption {
+  flex: 1;
+  padding-block: space(1.5);
+  border-radius: radius("full");
+  @include text("sm", "medium");
+  color: color(text-muted);
+  transition: all 150ms;
+
+  &:focus-visible {
+    @include ring(30%);
+  }
+
+  &[aria-checked="true"] {
+    background: color(surface);
+    color: color(text);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+  }
+}
+
+.paceHint {
+  margin-top: space(1.5);
+  padding-inline: space(1);
+  font-size: rem(13);
+  color: color(text-faint);
+}
+
+// ---------- texto livre ----------
+.notes {
+  width: 100%;
+  padding: space(3) space(4);
+  border-radius: radius("2xl");
+  background: color(surface);
+  font-size: rem(15);
+  box-shadow: shadow(xs);
+  resize: none;
+  outline: none;
+
+  &::placeholder {
+    color: color(text-faint);
+  }
+
+  &:focus {
+    @include ring;
+  }
+}
+
+.counter {
+  text-align: right;
+  font-size: rem(11);
+  font-variant-numeric: tabular-nums;
+  color: color(text-faint);
+}
+
+// ---------- rodapé ----------
+.error {
+  margin-top: space(3);
+  @include text("sm");
+  color: color(danger);
+}
+
+.disclaimer {
+  margin-top: space(4);
+  font-size: rem(12);
+  line-height: 1.375;
+  color: color(text-faint);
+}
+
+.generate {
+  margin-top: space(3);
+}

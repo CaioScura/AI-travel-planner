@@ -1,0 +1,63 @@
+@use "abstracts" as *;
+
+.search {
+  position: relative;
+  margin-top: space(4);
+}
+
+// lista de sugestões, flutuando logo abaixo do campo
+.list {
+  position: absolute;
+  inset: space(14) 0 auto;
+  z-index: z(panel);
+  overflow: hidden;
+  padding-block: space(1.5);
+  border-radius: radius("2xl");
+  background: color(surface);
+  box-shadow: shadow(dropdown);
+  animation: var(--animate-fade-up);
+}
+
+.message {
+  padding: space(2.5) space(4);
+  @include text("sm");
+  color: color(text-muted);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: space(3);
+  padding: space(2.5) space(4);
+  cursor: pointer;
+
+  // a opção ativa (setas do teclado ou mouse por cima)
+  &[aria-selected="true"] {
+    background: alpha(accent, 7%);
+  }
+
+  svg {
+    flex-shrink: 0;
+    width: space(4);
+    height: space(4);
+    color: color(text-faint);
+  }
+}
+
+.optionText {
+  min-width: 0;
+
+  p {
+    @include truncate;
+  }
+
+  p:first-child {
+    font-size: rem(15);
+    font-weight: weight("medium");
+  }
+
+  p + p {
+    font-size: rem(13);
+    color: color(text-muted);
+  }
+}

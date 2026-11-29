@@ -1,0 +1,38 @@
+@use "abstracts" as *;
+
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: z(header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(3);
+  padding: space(4);
+  pointer-events: none; // o mapa continua clicável entre a logo e o "Voltar"
+
+  @include up(md) {
+    padding-inline: space(6);
+  }
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  height: space(14);
+  padding-inline: space(4);
+  font-size: rem(15);
+  color: color(text-muted);
+  pointer-events: auto;
+  transition: color duration(fast);
+
+  &:hover {
+    color: color(text);
+  }
+
+  svg {
+    width: space(4);
+    height: space(4);
+  }
+}

@@ -1,0 +1,150 @@
+@use "abstracts" as *;
+
+// ---------- o painel de vidro sobre o mapa ----------
+// celular: colado embaixo | desktop: cartão à esquerda, abaixo do header
+.panel {
+  position: absolute;
+  inset: auto space(3) space(3);
+  padding: space(5);
+  pointer-events: auto;
+
+  @include up(md) {
+    top: space(20);
+    bottom: auto;
+    left: space(4);
+    width: 380px;
+  }
+
+  // preferências e roteiro são longos: o painel rola por dentro
+  &[data-scroll] {
+    max-height: 55svh;
+    overflow-y: auto;
+
+    @include up(md) {
+      max-height: calc(100svh - 6.5rem);
+    }
+  }
+}
+
+// ---------- passo 1: escolher o destino ----------
+.step {
+  animation: var(--animate-fade-up);
+}
+
+.title {
+  @include text("xl", "semibold");
+  letter-spacing: -0.025em;
+}
+
+.lead {
+  margin-top: space(1);
+  font-size: rem(15);
+  color: color(text-muted);
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  margin-top: space(2);
+  padding-inline: space(1);
+  @include text("sm");
+  color: color(text-faint);
+
+  svg {
+    width: space(4);
+    height: space(4);
+  }
+}
+
+// cartão do destino escolhido
+.destination {
+  display: flex;
+  align-items: center;
+  gap: space(3);
+  margin-top: space(3);
+  padding: space(3);
+  border-radius: radius("2xl");
+  background: rgb(255 255 255 / 0.7);
+  animation: var(--animate-fade-up);
+}
+
+.destinationIcon {
+  @include center;
+  flex-shrink: 0;
+  width: space(10);
+  height: space(10);
+  border-radius: radius("full");
+  background: alpha(danger, 10%);
+  color: color(danger);
+
+  svg {
+    width: space(5);
+    height: space(5);
+  }
+}
+
+.destinationText {
+  flex: 1;
+  min-width: 0;
+
+  p {
+    @include truncate;
+  }
+
+  p:first-child {
+    font-weight: weight("semibold");
+  }
+
+  p + p {
+    @include text("sm");
+    color: color(text-muted);
+  }
+}
+
+// ---------- localização ----------
+.location {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  margin-top: space(4);
+  @include text("sm");
+  color: color(text-muted);
+
+  svg {
+    flex-shrink: 0;
+    width: space(4);
+    height: space(4);
+    color: color(accent);
+  }
+
+  // sem localização: ícone cinza, alinhado com a primeira linha do texto
+  &[data-tone="off"] {
+    align-items: flex-start;
+
+    svg {
+      margin-top: space(0.5);
+      color: color(text-faint);
+    }
+  }
+}
+
+// link dentro do texto ("Tentar de novo")
+.inlineLink {
+  font-weight: weight("medium");
+  color: color(accent);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.footer {
+  margin-top: space(4);
+  padding-top: space(4);
+  border-top: 1px solid rgb(0 0 0 / 0.06);
+}
+
+.continue {
+  margin-top: space(4);
+}

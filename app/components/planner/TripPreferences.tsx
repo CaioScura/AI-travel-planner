@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { ArrowLeft, LoaderCircle, MapPin, Minus, Plus, WandSparkles } from "lucide-react";
 import { Button } from "@/app/components/ui/Button";
-import { cn } from "@/app/lib/cn";
+import { IconButton } from "@/app/components/ui/IconButton";
 import { INTERESTS, MAX_DAYS, MAX_NOTES, MIN_DAYS, PACES } from "@/app/lib/trip/preferences";
 import type { Interest, Pace, TripRequest } from "@/app/lib/trip/types";
 import { usePlanner } from "./PlannerProvider";
+import styles from "./TripPreferences.module.scss";
 
 /** Passo 2: "Como vai ser a viagem?" */
 export function TripPreferences({ onBack }: { onBack: () => void }) {
@@ -42,81 +43,46 @@ export function TripPreferences({ onBack }: { onBack: () => void }) {
   }
 
   return (
-    <div className="animate-fade-up">
-      <button
-        onClick={onBack}
-        className="flex items-center gap-1.5 text-sm font-medium text-gmap-blue hover:underline"
-      >
-        <ArrowLeft className="size-4" />
+    <div className={styles.step}>
+      <Button variant="link" onClick={onBack} className={styles.back}>
+        <ArrowLeft />
         Trocar destino
-      </button>
+      </Button>
 
-      <h1 className="mt-3 text-xl font-semibold tracking-tight">Como vai ser a viagem?</h1>
-      <p className="mt-1 flex items-center gap-1.5 text-[15px] text-ink-soft">
-        <MapPin className="size-4 text-gmap-red" />
+      <h1 className={styles.title}>Como vai ser a viagem?</h1>
+      <p className={styles.place}>
+        <MapPin />
         {destination.name}
         {destination.country && `, ${destination.country}`}
       </p>
 
       {/* Dias */}
       <Section title="Quantos dias?">
-        <div className="flex items-center gap-3">
-          <StepButton label="Menos um dia" onClick={() => setDays(days - 1)} disabled={days <= MIN_DAYS}>
-            <Minus className="size-4" />
-          </StepButton>
-          <span className="w-16 text-center text-lg font-semibold tabular-nums">
+        <div className={styles.stepper}>
+          <IconButton icon={Minus} label="Menos um dia" tone="surface" size="md" onClick={() => setDays(days - 1)} disabled={days <= MIN_DAYS} />
+          <span className={styles.days}>
             {days} {days === 1 ? "dia" : "dias"}
           </span>
-          <StepButton label="Mais um dia" onClick={() => setDays(days + 1)} disabled={days >= MAX_DAYS}>
-            <Plus className="size-4" />
-          </StepButton>
+          <IconButton icon={Plus} label="Mais um dia" tone="surface" size="md" onClick={() => setDays(days + 1)} disabled={days >= MAX_DAYS} />
         </div>
       </Section>
 
       {/* Interesses */}
       <Section title="Do que você gosta?" hint="Escolha quantos quiser">
-        <div className="flex flex-wrap gap-2">
-          {INTERESTS.map(({ id, label, icon: Icon }) => {
-            const selected = interests.includes(id);
-            return (
-              <button
-                key={id}
-                onClick={() => toggleInterest(id)}
-                aria-pressed={selected}
-                className={cn(
-                  "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] transition-colors",
-                  selected
-                    ? "border-gmap-blue bg-gmap-blue text-white"
-                    : "border-black/[0.08] bg-white/70 text-ink-soft hover:text-ink",
-                )}
-              >
-                <Icon className="size-3.5" />
-                {label}
-              </button>
-            );
-          })}
+        <div className={styles.chips}>
+          {INTERESTS.map(({ id, label, icon: Icon }) => (
+            <button key={id} onClick={() => toggleInterest(id)} aria-pressed={interests.includes(id)} className={styles.chip}>
+              <Icon />
+              {label}
+            </button>
+          ))}
         </div>
       </Section>
 
       {/* Ritmo — segmented control estilo iOS */}
       <Section title="Ritmo">
-        <div role="radiogroup" className="flex rounded-full bg-black/[0.05] p-1">
-          {PACES.map((p) => (
-            <button
-              key={p.id}
-              role="radio"
-              aria-checked={pace === p.id}
-              onClick={() => setPace(p.id)}
-              className={cn(
-                "flex-1 rounded-full py-1.5 text-sm font-medium transition-all",
-                pace === p.id ? "bg-white text-ink shadow-[0_2px_8px_rgb(0_0_0/0.1)]" : "text-ink-soft",
-              )}
-            >
-              {p.label}
-            </button>
-          ))}
-        </div>
-        <p className="mt-1.5 px-1 text-[13px] text-ink-faint">{PACES.find((p) => p.id === pace)?.hint}</p>
+        <PaceSelector value={pace} onChange={setPace} />
+        <p className={styles.paceHint}>{PACES.find((p) => p.id === pace)?.hint}</p>
       </Section>
 
       {/* Texto livre */}
@@ -127,31 +93,28 @@ export function TripPreferences({ onBack }: { onBack: () => void }) {
           maxLength={MAX_NOTES}
           rows={3}
           placeholder="Ex.: quero ver o pôr do sol num templo e comer em lugares frequentados por locais"
-          className="w-full resize-none rounded-2xl bg-white px-4 py-3 text-[15px] shadow-[0_1px_3px_rgb(60_64_67/0.15)] outline-none placeholder:text-ink-faint focus:ring-4 focus:ring-gmap-blue/20"
+          className={styles.notes}
         />
-        <p className="text-right text-[11px] text-ink-faint tabular-nums">
+        <p className={styles.counter}>
           {notes.length}/{MAX_NOTES}
         </p>
       </Section>
 
-
-      {generateError && <p className="mt-3 text-sm text-gmap-red">{generateError}</p>}
-      <p className="mt-4 text-[12px] leading-snug text-ink-faint">
+      {generateError && <p className={styles.error}>{generateError}</p>}
+      <p className={styles.disclaimer}>
         O roteiro é criado por IA (Google Gemini) a partir das suas escolhas. Confira horários e
         funcionamento antes de ir.
       </p>
 
-
-
-      <Button className="mt-3 w-full" onClick={generate} disabled={generating}>
+      <Button fullWidth className={styles.generate} onClick={generate} disabled={generating}>
         {generating ? (
           <>
-            <LoaderCircle className="size-4 animate-spin" />
+            <LoaderCircle className="spin" />
             Montando seu roteiro…
           </>
         ) : (
           <>
-            <WandSparkles className="size-4" />
+            <WandSparkles />
             Gerar roteiro
           </>
         )}
@@ -163,36 +126,51 @@ export function TripPreferences({ onBack }: { onBack: () => void }) {
 /** Bloco com título (e dica opcional) */
 function Section({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
   return (
-    <section className="mt-5">
-      <h2 className="mb-2 flex items-baseline justify-between text-sm font-semibold">
+    <section className={styles.section}>
+      <h2 className={styles.sectionTitle}>
         {title}
-        {hint && <span className="text-[12px] font-normal text-ink-faint">{hint}</span>}
+        {hint && <span>{hint}</span>}
       </h2>
       {children}
     </section>
   );
 }
 
-/** Botão redondo de − / + */
-function StepButton({
-  label,
-  onClick,
-  disabled,
-  children,
-}: {
-  label: string;
-  onClick: () => void;
-  disabled: boolean;
-  children: React.ReactNode;
-}) {
+/**
+ * Seletor de ritmo com navegação pelo teclado ("roving tabindex"):
+ * só a opção marcada entra no Tab; as setas trocam a opção e movem o foco.
+ */
+function PaceSelector({ value, onChange }: { value: Pace; onChange: (pace: Pace) => void }) {
+  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+
+  function handleKeyDown(event: KeyboardEvent, index: number) {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+    if (!step) return;
+
+    event.preventDefault(); // as setas não rolam a página
+    const next = (index + step + PACES.length) % PACES.length; // dá a volta nas pontas
+    onChange(PACES[next].id);
+    buttons.current[next]?.focus();
+  }
+
   return (
-    <button
-      onClick={onClick}
-      disabled={disabled}
-      aria-label={label}
-      className="grid size-9 place-items-center rounded-full bg-white text-ink shadow-[0_1px_3px_rgb(60_64_67/0.2)] transition-opacity disabled:opacity-40"
-    >
-      {children}
-    </button>
+    <div role="radiogroup" aria-label="Ritmo" className={styles.pace}>
+      {PACES.map((p, i) => (
+        <button
+          key={p.id}
+          ref={(el) => {
+            buttons.current[i] = el;
+          }}
+          role="radio"
+          aria-checked={value === p.id}
+          tabIndex={value === p.id ? 0 : -1}
+          onClick={() => onChange(p.id)}
+          onKeyDown={(e) => handleKeyDown(e, i)}
+          className={styles.paceOption}
+        >
+          {p.label}
+        </button>
+      ))}
+    </div>
   );
 }

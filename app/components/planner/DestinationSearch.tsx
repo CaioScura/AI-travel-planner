@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState, type KeyboardEvent } from "react";
-import { LoaderCircle, MapPin, Search } from "lucide-react";
+import { MapPin } from "lucide-react";
+import { SearchField } from "@/app/components/ui/SearchField";
 import type { Place } from "@/app/lib/trip/types";
-import { cn } from "@/app/lib/cn";
 import { usePlanner } from "./PlannerProvider";
+import styles from "./DestinationSearch.module.scss";
 
 type SearchStatus = "idle" | "loading" | "done" | "error";
 
@@ -82,39 +83,27 @@ export function DestinationSearch() {
   }
 
   return (
-    <div className="relative mt-4">
-      <label className="flex h-12 items-center gap-3 rounded-full bg-white px-4 shadow-[0_1px_3px_rgb(60_64_67/0.15)] focus-within:ring-4 focus-within:ring-gmap-blue/20">
-        {isLoading ? (
-          <LoaderCircle className="size-5 shrink-0 animate-spin text-gmap-blue" />
-        ) : (
-          <Search className="size-5 shrink-0 text-ink-faint" />
-        )}
-        <input
-          value={query}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            setOpen(true);
-          }}
-          onFocus={() => setOpen(true)}
-          onBlur={() => setOpen(false)}
-          onKeyDown={handleKeyDown}
-          placeholder="Buscar cidade ou país"
-          aria-label="Buscar destino"
-          className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-ink-faint"
-        />
-      </label>
+    <div className={styles.search}>
+      <SearchField
+        loading={isLoading}
+        value={query}
+        onChange={(e) => {
+          setQuery(e.target.value);
+          setOpen(true);
+        }}
+        onFocus={() => setOpen(true)}
+        onBlur={() => setOpen(false)}
+        onKeyDown={handleKeyDown}
+        placeholder="Buscar cidade ou país"
+        aria-label="Buscar destino"
+      />
 
       {showList && (
-        <ul
-          role="listbox"
-          className="absolute inset-x-0 top-14 z-20 overflow-hidden rounded-2xl bg-white py-1.5 shadow-[0_12px_32px_-8px_rgb(60_64_67/0.35)] animate-fade-up"
-        >
-          {status === "error" && (
-            <li className="px-4 py-2.5 text-sm text-ink-soft">Busca indisponível agora. Tente de novo.</li>
-          )}
+        <ul role="listbox" className={styles.list}>
+          {status === "error" && <li className={styles.message}>Busca indisponível agora. Tente de novo.</li>}
 
           {status === "done" && results.length === 0 && (
-            <li className="px-4 py-2.5 text-sm text-ink-soft">Nenhum lugar encontrado para “{term}”.</li>
+            <li className={styles.message}>Nenhum lugar encontrado para “{term}”.</li>
           )}
 
           {status !== "error" &&
@@ -129,17 +118,12 @@ export function DestinationSearch() {
                   choose(place);
                 }}
                 onMouseEnter={() => setActiveIndex(i)}
-                className={cn(
-                  "flex cursor-pointer items-center gap-3 px-4 py-2.5",
-                  i === activeIndex && "bg-gmap-blue/[0.07]",
-                )}
+                className={styles.option}
               >
-                <MapPin className="size-4 shrink-0 text-ink-faint" />
-                <div className="min-w-0">
-                  <p className="truncate text-[15px] font-medium">{place.name}</p>
-                  <p className="truncate text-[13px] text-ink-soft">
-                    {[place.region, place.country].filter(Boolean).join(", ") || "País"}
-                  </p>
+                <MapPin />
+                <div className={styles.optionText}>
+                  <p>{place.name}</p>
+                  <p>{[place.region, place.country].filter(Boolean).join(", ") || "País"}</p>
                 </div>
               </li>
             ))}

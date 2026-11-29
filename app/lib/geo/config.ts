@@ -19,7 +19,7 @@ export const INITIAL_VIEW = {
   zoom: 1.6,
 };
 
-//visao do mapa 3D
+//visao do mapa
 export const INITIAL_VIEW_3D = {
   longitude: 0,
   latitude: 20,
