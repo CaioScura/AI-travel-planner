@@ -1,0 +1,21 @@
+@use "abstracts" as *;
+
+@layer components {
+  .root {
+    border-radius: radius("4xl");
+    color: color(text);
+
+    &[data-variant="default"] {
+      @include glass;
+    }
+
+    &[data-variant="strong"] {
+      @include glass("strong");
+    }
+
+    &[data-variant="dark"] {
+      @include glass("dark");
+      color: color(on-accent);
+    }
+  }
+}

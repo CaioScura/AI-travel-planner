@@ -52,6 +52,7 @@
 }
 
 .row {
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
   gap: space(4);
@@ -193,4 +194,50 @@
     background: none;
     animation: var(--animate-spin);
   }
+}
+
+// ---------- componentes ----------
+.components {
+  display: flex;
+  flex-direction: column;
+  gap: space(8);
+}
+
+.demo {
+  padding: space(5);
+  border-radius: radius("3xl");
+  background: color(surface-muted);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.05);
+}
+
+.demoName {
+  @include text("sm", "semibold");
+  margin-bottom: space(4);
+}
+
+.stackNarrow {
+  display: flex;
+  flex-direction: column;
+  gap: space(3);
+  max-width: 380px;
+}
+
+.accentText {
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  font-size: font-size("sm");
+  color: color(accent);
+
+  svg {
+    width: space(4);
+    height: space(4);
+  }
+}
+
+.demoPanel {
+  @include center;
+  width: 160px;
+  height: 96px;
+  font-weight: weight("medium");
 }

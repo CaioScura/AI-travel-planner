@@ -1,0 +1,38 @@
+@use "abstracts" as *;
+
+@layer components {
+  .root {
+    display: flex;
+    align-items: flex-start;
+    gap: space(2);
+    padding: space(3);
+    border-radius: radius("2xl");
+    font-size: rem(13);
+    line-height: 1.4;
+    color: color(text-muted);
+
+    // cada tom: fundo clarinho da mesma cor do ícone
+    &[data-tone="info"] {
+      --notice-color: #{color(accent)};
+      background: alpha(accent, 7%);
+    }
+
+    &[data-tone="warning"] {
+      --notice-color: #{color(warning)};
+      background: alpha(warning, 10%);
+    }
+
+    &[data-tone="danger"] {
+      --notice-color: #{color(danger)};
+      background: alpha(danger, 8%);
+    }
+  }
+
+  .icon {
+    width: space(4);
+    height: space(4);
+    margin-top: space(0.5);
+    flex-shrink: 0;
+    color: var(--notice-color);
+  }
+}

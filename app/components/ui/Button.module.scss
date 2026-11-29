@@ -1,0 +1,88 @@
+@use "abstracts" as *;
+
+// primitivos ficam na camada "components", quem usa pode ajustar por fora
+@layer components {
+  .root {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: space(2);
+    border-radius: radius("full");
+    font-weight: weight("medium");
+    white-space: nowrap;
+    transition:
+      background-color duration(base) ease(out),
+      transform duration(fast) ease(out),
+      opacity duration(fast);
+
+    svg {
+      width: space(4);
+      height: space(4);
+      flex-shrink: 0;
+    }
+
+    &:focus-visible {
+      @include ring(30%);
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+    }
+
+    &[data-full] {
+      width: 100%;
+    }
+
+    // ---------- tamanhos ----------
+    &[data-size="md"]:not([data-variant="link"]) {
+      height: space(11);
+      padding-inline: space(5);
+      font-size: rem(15);
+    }
+
+    &[data-size="lg"]:not([data-variant="link"]) {
+      height: space(13);
+      padding-inline: space(7);
+      font-size: font-size("base");
+    }
+
+    // ---------- variantes ----------
+    &[data-variant="primary"] {
+      background: color(accent);
+      color: color(on-accent);
+      box-shadow: shadow(accent);
+
+      &:hover:not(:disabled) {
+        background: color(accent-strong);
+      }
+    }
+
+    &[data-variant="glass"] {
+      @include glass;
+      color: color(text);
+
+      &:hover:not(:disabled) {
+        background: rgb(255 255 255 / 0.75);
+      }
+    }
+
+    // botão com cara de link
+    &[data-variant="link"] {
+      gap: space(1.5);
+      font-size: font-size("sm");
+      color: color(accent);
+
+      &:hover:not(:disabled) {
+        text-decoration: underline;
+      }
+
+      &:active:not(:disabled) {
+        transform: none;
+      }
+    }
+  }
+}

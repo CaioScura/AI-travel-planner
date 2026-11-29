@@ -1,0 +1,69 @@
+@use "abstracts" as *;
+
+@layer components {
+  .root {
+    display: flex;
+    align-items: center;
+    border-radius: radius("full");
+    background: color(surface);
+    box-shadow: shadow(xs);
+    transition: outline-color duration(fast);
+
+    // o foco está no <input>, mas o anel aparece no campo inteiro
+    &:focus-within {
+      @include ring;
+    }
+
+    &[data-size="md"] {
+      height: space(12);
+      gap: space(3);
+      padding-inline: space(4);
+      font-size: rem(15);
+
+      .icon,
+      .spinner {
+        width: space(5);
+        height: space(5);
+      }
+    }
+
+    &[data-size="sm"] {
+      height: space(11);
+      gap: space(2.5);
+      padding-inline: space(4);
+      font-size: font-size("sm");
+
+      .icon,
+      .spinner {
+        width: space(4);
+        height: space(4);
+      }
+    }
+  }
+
+  .icon {
+    flex-shrink: 0;
+    color: color(text-faint);
+  }
+
+  .spinner {
+    flex-shrink: 0;
+    color: color(accent);
+    animation: var(--animate-spin);
+  }
+
+  .input {
+    flex: 1;
+    min-width: 0; // deixa o input encolher dentro do flex
+    background: transparent;
+    outline: none;
+
+    &::placeholder {
+      color: color(text-faint);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+}

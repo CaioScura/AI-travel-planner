@@ -54,6 +54,7 @@ $radii: (
   "xl": 0.75rem,   // 12px
   "2xl": 1rem,     // 16px
   "3xl": 1.5rem,   // 24px
+  "4xl": 1.75rem,  // 28px (painéis)
   "full": 9999px,
 );
 
@@ -64,6 +65,8 @@ $shadows: (
   "md": 0 4px 16px -4px rgb(60 64 67 / 0.25),
   "lg": 0 10px 40px -12px rgb(60 64 67 / 0.25),
   "xl": 0 18px 50px -16px rgb(60 64 67 / 0.3),
+  "dropdown": 0 12px 32px -8px rgb(60 64 67 / 0.35), // listas que abrem
+  "accent": 0 8px 24px -8px rgb(26 115 232 / 0.6),   // brilho do botão principal
 );
 
 

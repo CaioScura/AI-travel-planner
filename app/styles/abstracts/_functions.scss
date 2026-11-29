@@ -41,6 +41,11 @@
   @return var(--color-#{$name});
 }
 
+/// alpha(accent, 10%) → a cor com transparência (sem criar outro token)
+@function alpha($name, $amount) {
+  @return color-mix(in srgb, color($name) $amount, transparent);
+}
+
 @function radius($name) {
   @return -get($radii, $name, "Raio");
 }

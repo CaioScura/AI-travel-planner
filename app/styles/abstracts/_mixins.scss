@@ -79,6 +79,12 @@ $-glass: (
   outline-offset: 2px;
 }
 
+/// anel largo e suave (campos e botões): @include ring;  @include ring(30%)
+@mixin ring($amount: 20%) {
+  outline: 4px solid alpha(accent, $amount);
+  outline-offset: 0;
+}
+
 /// esconde da tela, mas o leitor de tela continua lendo
 @mixin visually-hidden {
   position: absolute;

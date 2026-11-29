@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import styles from "./styleguide.module.scss";
+import { ComponentsDemo } from "./ComponentsDemo";
 
 export const metadata: Metadata = {
   title: "Styleguide — TripMind",
@@ -15,8 +16,8 @@ const COLORS = [
   "danger", "success", "warning",
 ];
 const SPACES = [1, 2, 3, 4, 5, 6, 8, 10, 12];
-const RADII = ["sm", "md", "lg", "xl", "2xl", "3xl", "full"];
-const SHADOWS = ["xs", "sm", "md", "lg", "xl"];
+const RADII = ["sm", "md", "lg", "xl", "2xl", "3xl", "4xl", "full"];
+const SHADOWS = ["xs", "sm", "md", "lg", "xl", "dropdown", "accent"];
 const GLASS = ["base", "strong", "dark"];
 const FONT_SIZES = ["xs", "sm", "base", "lg", "xl", "2xl", "3xl", "4xl"];
 const ANIMATIONS = ["fade-up", "pin-drop", "pulse-ring", "spin"];
@@ -29,6 +30,10 @@ export default function StyleguidePage() {
         <h1 className={styles.title}>TripMind · Design System</h1>
         <p className={styles.subtitle}>Os tokens de <code>app/styles</code>, desenhados. Mudou um token? Muda aqui também.</p>
       </header>
+
+      <Section title="Componentes" hint="app/components/ui">
+        <ComponentsDemo />
+      </Section>
 
       <Section title="Cores" hint="color(nome) → var(--color-nome)">
         <div className={styles.grid}>

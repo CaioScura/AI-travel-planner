@@ -1,0 +1,64 @@
+@use "abstracts" as *;
+
+@layer components {
+  .root {
+    @include center;
+    flex-shrink: 0;
+    border-radius: radius("full");
+    transition:
+      background-color duration(fast),
+      color duration(fast),
+      opacity duration(fast);
+
+    svg {
+      width: space(4);
+      height: space(4);
+    }
+
+    &:focus-visible {
+      @include ring(30%);
+    }
+
+    &:disabled {
+      opacity: 0.35;
+    }
+
+    &[data-size="sm"] {
+      width: space(8);
+      height: space(8);
+    }
+
+    &[data-size="md"] {
+      width: space(9);
+      height: space(9);
+    }
+
+    // cinza clarinho (controles discretos)
+    &[data-tone="soft"] {
+      background: rgb(0 0 0 / 0.05);
+      color: color(text-muted);
+
+      &:hover:not(:disabled) {
+        background: rgb(0 0 0 / 0.09);
+        color: color(text);
+      }
+    }
+
+    // branco com sombra (o − e + dos dias)
+    &[data-tone="surface"] {
+      background: color(surface);
+      color: color(text);
+      box-shadow: shadow(xs);
+    }
+
+    // ação destrutiva (remover)
+    &[data-tone="danger"] {
+      background: rgb(0 0 0 / 0.05);
+      color: color(danger);
+
+      &:hover:not(:disabled) {
+        background: alpha(danger, 10%);
+      }
+    }
+  }
+}

@@ -7,3 +7,8 @@
 .visually-hidden {
   @include visually-hidden;
 }
+
+// faz qualquer ícone girar (carregando): <LoaderCircle className="spin" />
+.spin {
+  animation: var(--animate-spin);
+}
