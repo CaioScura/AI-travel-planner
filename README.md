@@ -24,7 +24,7 @@ Este é um projeto de portfólio, com foco em Engenharia Front-end, UI/UX Design
 
 #### 🏠 Landing Page
 - Seção hero com um card de pedido de viagem sobre um mapa em tela cheia.
-- Painel "Como funciona" e um roteiro de exemplo (Lisboa) com abas por dia.
+- Painel "Como funciona" e um roteiro de exemplo (Barcelona) com abas por dia.
 - Interface em vidro (glassmorphism) sobre o mapa.
 
 #### 🧭 Escolha do Destino (`/planejar`)

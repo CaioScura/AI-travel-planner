@@ -61,32 +61,32 @@ export type ItineraryStop = {
 export const sampleItinerary: { label: string; area: string; stops: ItineraryStop[] }[] = [
   {
     label: "Dia 1",
-    area: "Belém",
+    area: "Bairro Gótico e El Born",
     stops: [
-      { time: "09:00", name: "Pastéis de Belém", note: "Chegue cedo, a fila cresce rápido", next: { mode: "walk", minutes: 6 } },
-      { time: "09:45", name: "Mosteiro dos Jerónimos", note: "Compre o ingresso online", next: { mode: "walk", minutes: 12 } },
-      { time: "12:00", name: "Torre de Belém", note: "Melhor luz para fotos", next: { mode: "transit", minutes: 22 } },
-      { time: "13:30", name: "Time Out Market", note: "Almoço — prove o bacalhau à brás" },
+      { time: "09:00", name: "Mercat de la Boqueria", note: "Café da manhã com sucos e frutas frescas", next: { mode: "walk", minutes: 8 } },
+      { time: "10:00", name: "Catedral de Barcelona", note: "Suba ao terraço para ver os telhados", next: { mode: "walk", minutes: 10 } },
+      { time: "11:30", name: "Museu Picasso", note: "Compre o ingresso online", next: { mode: "walk", minutes: 5 } },
+      { time: "13:30", name: "El Xampanyet", note: "Almoço — tapas e cava da casa" },
     ],
   },
   {
     label: "Dia 2",
-    area: "Alfama e Graça",
+    area: "Eixample",
     stops: [
-      { time: "09:30", name: "Castelo de São Jorge", note: "Vista de toda a cidade", next: { mode: "walk", minutes: 9 } },
-      { time: "11:30", name: "Miradouro de Santa Luzia", note: "Azulejos e vista do rio", next: { mode: "walk", minutes: 14 } },
-      { time: "13:00", name: "Tasca do Chico", note: "Almoço com fado à noite", next: { mode: "walk", minutes: 18 } },
-      { time: "17:00", name: "Miradouro da Graça", note: "Pôr do sol" },
+      { time: "09:00", name: "Sagrada Família", note: "Reserve horário de entrada", next: { mode: "transit", minutes: 15 } },
+      { time: "11:30", name: "Casa Batlló", note: "A fachada já vale a parada", next: { mode: "walk", minutes: 6 } },
+      { time: "12:45", name: "La Pedrera", note: "Não perca o terraço das chaminés", next: { mode: "walk", minutes: 8 } },
+      { time: "14:00", name: "Cervecería Catalana", note: "Almoço — chegue cedo, não aceita reserva" },
     ],
   },
   {
     label: "Dia 3",
-    area: "Sintra",
+    area: "Montjuïc e Barceloneta",
     stops: [
-      { time: "08:30", name: "Comboio para Sintra", note: "Saída do Rossio, ~40 min", next: { mode: "transit", minutes: 40 } },
-      { time: "10:00", name: "Palácio da Pena", note: "Reserve horário de entrada", next: { mode: "walk", minutes: 20 } },
-      { time: "13:00", name: "Quinta da Regaleira", note: "Não perca o poço iniciático", next: { mode: "car", minutes: 15 } },
-      { time: "16:30", name: "Cabo da Roca", note: "Ponto mais ocidental da Europa" },
+      { time: "09:30", name: "Castelo de Montjuïc", note: "Vista do porto e da cidade", next: { mode: "walk", minutes: 15 } },
+      { time: "11:00", name: "Fundació Joan Miró", note: "Jardim de esculturas no terraço", next: { mode: "transit", minutes: 20 } },
+      { time: "13:30", name: "La Cova Fumada", note: "Almoço — prove a bomba, criada ali", next: { mode: "walk", minutes: 8 } },
+      { time: "16:30", name: "Praia da Barceloneta", note: "Fim de tarde à beira-mar" },
     ],
   },
 ];
