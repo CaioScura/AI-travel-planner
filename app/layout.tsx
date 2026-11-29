@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { siteConfig } from "@/app/lib/content";
 import "./styles/main.scss";
-import "./globals.css"; // Tailwind: sai na etapa S7
 
 export const metadata: Metadata = {
   title: `${siteConfig.name}  ${siteConfig.tagline}`,
@@ -12,8 +11,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${GeistSans.variable} h-full`}>
-      <body className="min-h-full">{children}</body>
+    <html lang="pt-BR" className={GeistSans.variable}>
+      <body>{children}</body>
     </html>
   );
 }

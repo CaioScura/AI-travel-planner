@@ -27,8 +27,9 @@ const COLS = bands([0, ...STREETS_X, 1600]);
 const ROWS = bands([0, ...STREETS_Y, 700]);
 const BLOCK_GAP = 22;
 
+// curvas suaves: em cada parada, as alças de entrada e saída ficam alinhadas (sem "bico")
 const ROUTE =
-  "M200 622 C235 470 270 370 333 322 C420 330 520 380 640 470 C720 540 800 610 960 616 C1100 620 1230 560 1310 622 C1350 520 1385 400 1411 277";
+  "M200 622 C236 504 243 313 333 322 C683 357 1135 718 1310 622 C1415 564 1389 427 1411 277";
 
 // trecho pontilhado: a chegada vindo da origem
 const ARRIVAL = "M200 622 C170 720 110 850 -10 950";

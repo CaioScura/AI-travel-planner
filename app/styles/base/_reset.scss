@@ -1,6 +1,6 @@
 // ============================================================
 // RESET
-//zera estilização padrão do navegador, seguindo modelo do tailwind
+//zera estilização padrão do navegador
 // ============================================================
 *,
 *::before,
@@ -12,9 +12,14 @@
 }
 
 html {
+  height: 100%;
   line-height: 1.5;
   -webkit-text-size-adjust: 100%;
   tab-size: 4;
+}
+
+body {
+  min-height: 100%;
 }
 
 h1, h2, h3, h4, h5, h6 {
