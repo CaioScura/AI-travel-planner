@@ -1,12 +1,14 @@
 // ============================================================
-// MIXINS: blocos de CSS reutilizáveis (@include nome).
+// MIXINS
+//blocos reutilizaveis
 // ============================================================
 @use "sass:map";
 @use "tokens" as *;
 @use "functions" as *;
 
+
 // ---------- Telas ----------
-/// @include up(md) { ... }  → a partir de 768px (mobile-first)
+/// @include up(md) { ... } -> a partir de 768px (mobile-first)
 @mixin up($bp) {
   @if not map.has-key($breakpoints, $bp) {
     @error "Breakpoint '#{$bp}' não existe. Opções: #{map.keys($breakpoints)}";
@@ -16,18 +18,18 @@
   }
 }
 
-/// @include down(md) { ... }  → abaixo de 768px
+/// @include down(md) { ... } -> abaixo de 768px
 @mixin down($bp) {
   @if not map.has-key($breakpoints, $bp) {
     @error "Breakpoint '#{$bp}' não existe. Opções: #{map.keys($breakpoints)}";
   }
-  @media (max-width: map.get($breakpoints, $bp) - 0.02px) {
+  @media (max-width: calc(#{map.get($breakpoints, $bp)} - 0.02px)) {
     @content;
   }
 }
 
 // ---------- Vidro (o visual "iOS") ----------
-// cada variante: fundo, desfoque, borda, sombra e fundo SEM suporte a blur
+// cada variante: fundo, desfoque, borda, sombra e fundo sem suporte a blur
 $-glass: (
   "base": (
     bg: rgb(255 255 255 / 0.55),

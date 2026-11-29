@@ -1,11 +1,9 @@
 // ============================================================
-// TOKENS: todas as decisões visuais do app, num lugar só.
-// Este arquivo NÃO gera CSS: só guarda valores (mapas SCSS).
+//PADRONIZAÇÃO DO STYLE PADRAO
 // ============================================================
 @use "sass:map";
 
 // ---------- Cores ----------
-// 1) Primitivos: os valores "crus" (nunca usados direto nos componentes)
 $palette: (
   "blue-500": #1a73e8,
   "blue-600": #1765cc,
@@ -23,7 +21,7 @@ $palette: (
   "white": #ffffff,
 );
 
-// 2) Semânticos: o SIGNIFICADO de cada cor (é isto que os componentes usam)
+
 $colors: (
   "bg": map.get($palette, "gray-100"),
   "surface": map.get($palette, "white"),
@@ -44,8 +42,8 @@ $colors: (
   "warning": map.get($palette, "amber-700"),
 );
 
+
 // ---------- Espaçamento ----------
-// Base de 4px: space(1) = 4px, space(4) = 16px... (mesma escala do Tailwind)
 $space-unit: 0.25rem;
 
 // ---------- Bordas arredondadas ----------
@@ -61,12 +59,13 @@ $radii: (
 
 // ---------- Sombras ----------
 $shadows: (
-  "xs": 0 1px 3px rgb(60 64 67 / 0.15),            // cartões pequenos, campos
-  "sm": 0 1px 2px rgb(60 64 67 / 0.3),             // botões
+  "xs": 0 1px 3px rgb(60 64 67 / 0.15),
+  "sm": 0 1px 2px rgb(60 64 67 / 0.3),
   "md": 0 4px 16px -4px rgb(60 64 67 / 0.25),
-  "lg": 0 10px 40px -12px rgb(60 64 67 / 0.25),    // painéis
-  "xl": 0 18px 50px -16px rgb(60 64 67 / 0.3),     // painéis grandes
+  "lg": 0 10px 40px -12px rgb(60 64 67 / 0.25),
+  "xl": 0 18px 50px -16px rgb(60 64 67 / 0.3),
 );
+
 
 // ---------- Tipografia ----------
 $font-sizes: (
@@ -89,8 +88,8 @@ $font-weights: (
   "bold": 700,
 );
 
+
 // ---------- Camadas (z-index) ----------
-// Nomeadas: nunca mais "z-index: 9999" chutado
 $z-layers: (
   "map": 0,
   "content": 10,
@@ -99,6 +98,7 @@ $z-layers: (
   "popover": 40,
   "toast": 50,
 );
+
 
 // ---------- Telas (breakpoints) ----------
 $breakpoints: (
@@ -110,8 +110,8 @@ $breakpoints: (
 
 // ---------- Movimento ----------
 $easings: (
-  "out": cubic-bezier(0.22, 1, 0.36, 1),       // entra suave (padrão)
-  "spring": cubic-bezier(0.34, 1.56, 0.64, 1), // passa do ponto e volta (pins)
+  "out": cubic-bezier(0.22, 1, 0.36, 1),
+  "spring": cubic-bezier(0.34, 1.56, 0.64, 1),
   "in-out": cubic-bezier(0.65, 0, 0.35, 1),
 );
 

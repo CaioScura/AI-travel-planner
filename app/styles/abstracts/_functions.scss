@@ -1,10 +1,11 @@
 // ============================================================
-// FUNÇÕES: leem os tokens e devolvem valores prontos.
-// Se o nome não existir, o build PARA com um erro claro.
+// FUNÇÕES
+//vai ler os tokens e devolver os valores
 // ============================================================
 @use "sass:map";
 @use "sass:math";
 @use "tokens" as *;
+
 
 // busca a chave no mapa ou para o build avisando o erro
 @function -get($map, $key, $kind) {
@@ -14,23 +15,27 @@
   @return map.get($map, $key);
 }
 
+
 // confere se a chave existe e devolve o próprio nome (para montar var(--...))
 @function -key($map, $key, $kind) {
   $_: -get($map, $key, $kind);
   @return $key;
 }
 
+
 /// space(4) → 1rem (16px). Aceita frações: space(0.5) → 2px
 @function space($n) {
   @return $n * $space-unit;
 }
+
 
 /// rem(13) → 0.8125rem. Para tamanhos fora das escalas
 @function rem($px) {
   @return math.div($px, 16) * 1rem;
 }
 
-/// color(accent) → var(--color-accent)  (a variável CSS, não o valor)
+
+/// color(accent) → var(--color-accent)
 @function color($name) {
   $_: -get($colors, $name, "Cor");
   @return var(--color-#{$name});
