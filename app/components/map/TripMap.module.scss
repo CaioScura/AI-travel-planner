@@ -1,0 +1,14 @@
+@use "abstracts" as *;
+
+// o mapa ocupa a tela toda, atrás do painel
+.map {
+  position: fixed;
+  inset: 0;
+  z-index: z(map);
+}
+
+// enquanto o estilo carrega: só o fundo na cor do terreno
+.loading {
+  @extend .map;
+  background: color(bg);
+}

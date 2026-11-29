@@ -1,0 +1,44 @@
+@use "abstracts" as *;
+
+// a cor vem do React (--pin-color = cor da categoria)
+.pin {
+  position: relative;
+  animation: var(--animate-pin-drop); // o atraso vem do style
+}
+
+// a gota: a ponta de baixo é o ponto exato no mapa
+.drop {
+  width: rem(34);
+  height: space(11);
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.3));
+
+  path {
+    fill: var(--pin-color);
+  }
+}
+
+.icon {
+  position: absolute;
+  top: rem(9);
+  left: 50%;
+  width: space(4);
+  height: space(4);
+  color: color(on-accent);
+  transform: translateX(-50%);
+}
+
+// número da parada (bolinha branca no canto)
+.number {
+  @include center;
+  position: absolute;
+  top: calc(-1 * #{space(1.5)});
+  right: calc(-1 * #{space(2)});
+  width: rem(18);
+  height: rem(18);
+  border-radius: radius("full");
+  background: color(surface);
+  font-size: rem(10);
+  font-weight: weight("bold");
+  color: var(--pin-color);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+}

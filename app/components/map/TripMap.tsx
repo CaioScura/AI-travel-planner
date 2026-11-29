@@ -18,6 +18,7 @@ import { RouteLine } from "./RouteLine";
 import { useDestinationPicker } from "./useDestinationPicker";
 import { DestinationCard } from "./DestinationCard";
 import { DestinationPin } from "./DestinationPin";
+import styles from "./TripMap.module.scss";
 
 
 // O MapLibre processa os dados do mapa num "worker"
@@ -61,11 +62,11 @@ export function TripMap() {
 
   // Enquanto o estilo carrega, mostra só o fundo na cor do terreno
   if (!mapStyle) {
-    return <div className="fixed inset-0 z-0 bg-[#f1f3f4]" />;
+    return <div className={styles.loading} />;
   }
 
   return (
-    <div className="fixed inset-0 z-0">
+    <div className={styles.map}>
       <Map
         initialViewState={INITIAL_VIEW}
         mapStyle={mapStyle}

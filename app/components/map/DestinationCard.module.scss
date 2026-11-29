@@ -1,0 +1,71 @@
+@use "abstracts" as *;
+
+.card {
+  @include glass("strong");
+  position: relative;
+  width: space(64);
+  padding: space(4);
+  border-radius: rem(22);
+  text-align: left;
+  animation: var(--animate-fade-up);
+}
+
+// ajusta o IconButton (32px → 28px): o módulo da tela vence o primitivo
+.close {
+  position: absolute;
+  top: space(3);
+  right: space(3);
+  width: space(7);
+  height: space(7);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  padding: space(1) space(8) space(1) 0;
+  @include text("sm");
+  color: color(text-muted);
+
+  svg {
+    flex-shrink: 0;
+    width: space(4);
+    height: space(4);
+    color: color(accent);
+  }
+
+  // estado "nada encontrado": ícone cinza, alinhado no topo do texto
+  &[data-tone="empty"] {
+    align-items: flex-start;
+    padding-block: 0;
+
+    svg {
+      margin-top: space(0.5);
+      color: color(text-faint);
+    }
+  }
+}
+
+.eyebrow {
+  font-size: rem(11);
+  font-weight: weight("semibold");
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: color(accent);
+}
+
+.name {
+  margin-top: space(0.5);
+  padding-right: space(8);
+  @include text("lg", "semibold");
+  line-height: 1.25;
+}
+
+.country {
+  @include text("sm");
+  color: color(text-muted);
+}
+
+.confirm {
+  margin-top: space(3);
+}
