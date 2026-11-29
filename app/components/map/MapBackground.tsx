@@ -1,42 +1,51 @@
-// mapa estilizado estilo google maps
+// mapa ilustrado de fundo da landing (São Paulo), estilo mapa "flat"
+
+const COLORS = {
+  land: "#f3f2ef",
+  block: "#e8e7e3",
+  street: "#ffffff",
+  park: "#dcebd6",
+  parkLabel: "#3b8a3b",
+  water: "#d3e3f5",
+  waterLabel: "#5b7fb0",
+  avenue: "#fbe7a1",
+  avenueCasing: "#f1d27a",
+  label: "#a9a6a0",
+  route: "#1a73e8",
+};
+
+// ruas: quarteirões ficam entre elas
+const STREETS_X = [150, 475, 765, 1085, 1270, 1475];
+const STREETS_Y = [190, 410, 575];
+
+// faixas entre uma rua e a próxima → quarteirões (até a avenida, em y = 700)
+function bands(edges: number[]) {
+  return edges.slice(1).map((end, i) => [edges[i], end] as const);
+}
+const COLS = bands([0, ...STREETS_X, 1600]);
+const ROWS = bands([0, ...STREETS_Y, 700]);
+const BLOCK_GAP = 22;
 
 const ROUTE =
-  "M640 905 C700 860 750 820 800 790 S880 680 900 600 S960 470 1010 420 S1110 290 1160 250";
+  "M200 622 C235 470 270 370 333 322 C420 330 520 380 640 470 C720 540 800 610 960 616 C1100 620 1230 560 1310 622 C1350 520 1385 400 1411 277";
 
-const WAYPOINTS = [
-  { x: 800, y: 790, n: 1, delay: "1.2s" },
-  { x: 900, y: 600, n: 2, delay: "1.9s" },
-  { x: 1010, y: 420, n: 3, delay: "2.6s" },
-];
+// trecho pontilhado: a chegada vindo da origem
+const ARRIVAL = "M200 622 C170 720 110 850 -10 950";
 
-const POIS = [
-  { x: 470, y: 950, color: "#f29900", label: "Mercado" },
-  { x: 1000, y: 700, color: "#1a73e8", label: "Museu" },
-  { x: 560, y: 190, color: "#f29900", label: "Café" },
-  { x: 1170, y: 640, color: "#d93025", label: "Hotel" },
-  { x: 60, y: 760, color: "#1a73e8", label: "Galeria" },
-  { x: 1120, y: 120, color: "#188038", label: "Jardim" },
-];
+const STOPS = [
+  { x: 200, y: 622, n: 1, time: "09:00", name: "Padaria Bella Paulista", color: "#a0522d", side: "right" },
+  { x: 333, y: 322, n: 2, time: "09:45", name: "MASP", color: "#0d8070", side: "left" },
+  { x: 1310, y: 622, n: 3, time: "12:00", name: "Japan House", color: "#0d8070", side: "right" },
+  { x: 1411, y: 277, n: 4, time: "13:30", name: "Mercadão", color: "#e8710a", side: "right" },
+] as const;
 
-//contorno branco no label
+//contorno branco nos rótulos
 const labelHalo = {
   paintOrder: "stroke" as const,
-  stroke: "#ffffff",
+  stroke: COLORS.land,
   strokeWidth: 4,
   strokeLinejoin: "round" as const,
 };
-
-const AVENUES = [
-  "M-20 600 C300 560 600 640 900 590 S1300 520 1620 560",
-  "M700 -20 C680 200 760 400 720 600 S690 900 740 1020",
-  "M-20 300 C250 330 500 250 800 300 S1100 380 1250 330",
-  "M300 1020 C340 800 280 600 360 400 S420 100 380 -20",
-];
-
-const HIGHWAYS = [
-  "M-20 120 C300 160 700 60 1000 140 S1300 200 1620 150",
-  "M1100 -20 C1050 300 1150 600 1080 1020",
-];
 
 export function MapBackground(){
     return(
@@ -47,101 +56,84 @@ export function MapBackground(){
             preserveAspectRatio="xMidYMid slice"
             xmlns="http://www.w3.org/2000/svg"
             >
-                <defs>
-                    <pattern id="streets" width="88" height="88" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
-                        <path d="M0 0H88M0 0V88" stroke="#ffffff" strokeWidth="6" fill="none" />
-                        <path d="M44 0V88" stroke="#ffffff" strokeWidth="3" fill="none" opacity="0.7" />
-                    </pattern>
-                    </defs>
+                {/* 1. Terreno + quarteirões */}
+                <rect width="1600" height="1000" fill={COLORS.land} />
+                <g fill={COLORS.block}>
+                    {COLS.flatMap(([x1, x2]) =>
+                    ROWS.map(([y1, y2]) => (
+                        <rect key={`${x1}-${y1}`} x={x1 + BLOCK_GAP} y={y1 + BLOCK_GAP}
+                        width={x2 - x1 - BLOCK_GAP * 2} height={y2 - y1 - BLOCK_GAP * 2} rx="10" />
+                    )),
+                    )}
+                </g>
 
-                    {/* 1-2. Terreno + ruas */}
-                    <rect width="1600" height="1000" fill="#eceef1" />
-                    <rect width="1600" height="1000" fill="url(#streets)" />
+                {/* 2. Parques */}
+                <g fill={COLORS.park}>
+                    <path d="M525 215 L815 205 L830 398 L540 405 Z" />
+                    <path d="M1290 222 L1448 212 L1458 372 L1300 380 Z" />
+                    <path d="M585 595 L860 588 L866 690 L592 696 Z" />
+                </g>
 
-                    {/* 3. Parques (stroke da mesma cor arredonda os cantos) */}
-                    <g fill="#c8e6c9" stroke="#c8e6c9" strokeWidth="24" strokeLinejoin="round">
-                    <path d="M220 190 L450 170 L470 340 L230 370 Z" />
-                    <path d="M430 380 L590 350 L625 470 L480 515 Z" />
-                    <path d="M880 140 L1020 120 L1050 230 L890 250 Z" />
-                    <path d="M1000 540 L1120 530 L1140 630 L1010 640 Z" />
+                {/* 3. Ruas */}
+                <g stroke={COLORS.street} strokeLinecap="round" fill="none">
+                    <g strokeWidth="10">
+                    {STREETS_X.map((x) => <line key={x} x1={x} y1="-20" x2={x + 12} y2="760" />)}
+                    {STREETS_Y.map((y) => <line key={y} x1="-20" y1={y} x2="1620" y2={y - 14} />)}
                     </g>
-
-                    {/* 4. Água */}
-                    <g fill="#aadaff">
-                    <path d="M1260 0 C1210 180 1320 330 1240 500 C1170 650 1300 800 1250 1000 L1600 1000 L1600 0 Z" />
-                    <ellipse cx="335" cy="270" rx="70" ry="42" />
+                    <g strokeWidth="6">
+                    <path d="M560 770 L900 525" />
+                    <path d="M920 770 L1180 560" />
                     </g>
-                    <path
-                    d="M-20 820 C180 770 330 870 520 820 S840 700 1000 760 S1180 860 1250 800"
-                    stroke="#aadaff" strokeWidth="46" strokeLinecap="round" fill="none"
-                    />
+                </g>
 
-                    {/* 5. Vias: contorno largo embaixo + via mais fina em cima */}
-                    <g fill="none" strokeLinecap="round">
-                    <g stroke="#dadce0" strokeWidth="18">{AVENUES.map((d) => <path key={d} d={d} />)}</g>
-                    <g stroke="#ffffff" strokeWidth="13">{AVENUES.map((d) => <path key={d} d={d} />)}</g>
-                    <g stroke="#f6c344" strokeWidth="22">{HIGHWAYS.map((d) => <path key={d} d={d} />)}</g>
-                    <g stroke="#fde293" strokeWidth="16">{HIGHWAYS.map((d) => <path key={d} d={d} />)}</g>
-                    </g>
+                {/* 4. Avenida (amarela) + trilho */}
+                <g fill="none">
+                    <path d="M-20 714 C400 708 900 704 1620 668" stroke={COLORS.avenueCasing} strokeWidth="26" />
+                    <path d="M-20 714 C400 708 900 704 1620 668" stroke={COLORS.avenue} strokeWidth="20" />
+                    <path d="M-20 752 C400 746 900 742 1620 708" stroke="#c4c2bd" strokeWidth="2" strokeDasharray="14 10" />
+                </g>
 
-                    {/* 6. Rótulos + pontos de interesse */}
-                    <text x="290" y="858" fill="#4a7fae" fontSize="15" fontStyle="italic" letterSpacing="2">Rio Chespirito</text>
-                    <text x="1350" y="480" fill="#4a7fae" fontSize="16" fontStyle="italic" letterSpacing="3">Oceano Atlântico</text>
-                    <text x="905" y="200" fill="#188038" fontSize="13" fontWeight="500" style={labelHalo}>Parque Caio Scura</text>
-                    <text x="150" y="975" fill="#5f6368" fontSize="12" fontWeight="600" letterSpacing="2.5" style={labelHalo}>CENTRO HISTÓRICO</text>
-                    <text x="60" y="585" fill="#5f6368" fontSize="12" style={labelHalo}>Av. da Liberdade</text>
+                {/* 5. Rio */}
+                <path d="M-20 795 C300 775 600 785 900 790 S1400 740 1620 728 L1620 1020 L-20 1020 Z" fill={COLORS.water} />
 
-                    {POIS.map((p) => (
-                    <g key={p.label} transform={`translate(${p.x} ${p.y})`}>
-                        <circle r="9" fill={p.color} stroke="#ffffff" strokeWidth="2.5" />
-                        <text x="15" y="4.5" fontSize="12" fill={p.color} fontWeight="500" style={labelHalo}>{p.label}</text>
-                    </g>
-                    ))}
+                {/* 6. Rótulos */}
+                <text x="800" y="102" textAnchor="middle" fill={COLORS.label} fontSize="26" fontWeight="600" letterSpacing="12">SÃO PAULO</text>
+                <text x="66" y="702" fill="#8a8781" fontSize="13" style={labelHalo} transform="rotate(-2 66 702)">Av. Paulista</text>
+                <text x="606" y="663" fill={COLORS.parkLabel} fontSize="15" style={labelHalo}>Praça do Ciclista</text>
+                <text x="1080" y="880" fill={COLORS.waterLabel} fontSize="19" fontStyle="italic" letterSpacing="8">Rio Pinheiros</text>
 
-                    {/* 7. Rota: contorno branco + linha azul, "desenhada" na entrada */}
-                    {[{ c: "#ffffff", w: 14 }, { c: "#1a73e8", w: 8 }].map(({ c, w }) => (
-                    <path
-                        key={c} d={ROUTE} pathLength={1} strokeDasharray="1"
-                        className="animate-route-draw"
-                        stroke={c} strokeWidth={w} strokeLinecap="round" fill="none"
-                    />
-                    ))}
+                {/* 7. Chegada pontilhada + rota "desenhada" na entrada */}
+                <path d={ARRIVAL} stroke={COLORS.route} strokeWidth="4" strokeDasharray="0.1 11" strokeLinecap="round" fill="none" />
+                <path
+                    d={ROUTE} pathLength={1} strokeDasharray="1"
+                    className="animate-route-draw"
+                    stroke={COLORS.route} strokeWidth="5" strokeLinecap="round" fill="none"
+                />
 
-                    {/* Partida: bolinha azul pulsando ("você está aqui") */}
-                    <g transform="translate(640 905)">
-                    <circle r="11" fill="#1a73e8" className="animate-pulse-ring"
-                        style={{ transformBox: "fill-box", transformOrigin: "center" }} />
-                    <circle r="11" fill="#1a73e8" stroke="#ffffff" strokeWidth="3.5" />
-                    </g>
-
-                    {/* Paradas numeradas */}
-                    {WAYPOINTS.map((w) => (
-                    <g key={w.n} transform={`translate(${w.x} ${w.y})`}>
+                {/* 8. Paradas numeradas com horário */}
+                {STOPS.map((s, i) => {
+                    const labelWidth = 22 + (s.time.length + 1 + s.name.length) * 7.4;
+                    const labelX = s.side === "right" ? 34 : -34 - labelWidth;
+                    return (
+                    <g key={s.n} transform={`translate(${s.x} ${s.y})`}>
                         <g className="animate-pin-drop"
-                        style={{ animationDelay: w.delay, transformBox: "fill-box", transformOrigin: "center bottom" }}>
-                        <circle r="14" fill="#ffffff" stroke="#1a73e8" strokeWidth="3" />
-                        <text y="4.5" textAnchor="middle" fontSize="13" fontWeight="700" fill="#1a73e8">{w.n}</text>
+                        style={{ animationDelay: `${1 + i * 0.6}s`, transformBox: "fill-box", transformOrigin: "center" }}>
+                        <rect x={labelX} y="-16" width={labelWidth} height="32" rx="7" fill="#ffffff" opacity="0.92" />
+                        <text x={labelX + 11} y="5" fontSize="14">
+                            <tspan fill="#6b6b6b">{s.time}</tspan>
+                            <tspan fill="#1f1f1f"> {s.name}</tspan>
+                        </text>
+                        <circle r="17" fill={s.color} stroke="#ffffff" strokeWidth="3.5" />
+                        <text y="5" textAnchor="middle" fontSize="14" fontWeight="700" fill="#ffffff">{s.n}</text>
                         </g>
                     </g>
-                    ))}
-
-                    {/* Destino: pin vermelho */}
-                    <g transform="translate(1160 250)">
-                    <g className="animate-pin-drop"
-                        style={{ animationDelay: "3.4s", transformBox: "fill-box", transformOrigin: "center bottom" }}>
-                        <ellipse cy="2" rx="7" ry="2.5" fill="#000" opacity="0.18" />
-                        <path d="M0 0 C-4 -10 -18 -20 -18 -33 A18 18 0 1 1 18 -33 C18 -20 4 -10 0 0 Z"
-                        fill="#ea4335" stroke="#b31412" strokeWidth="1" />
-                        <circle cy="-33" r="6.5" fill="#a50e0e" />
-                    </g>
-                    </g>
-
+                    );
+                })}
             </svg>
 
             {/* Véus para dar leitura ao texto */}
-            <div className="absolute inset-0 bg-gradient-to-r from-white/60 via-white/20 to-transparent" />
-            <div className="absolute inset-0 bg-white/45 lg:hidden" />
-
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_50%_42%,rgb(243_242_239/0.75),transparent)]" />
+            <div className="absolute inset-0 bg-[#f3f2ef]/55 md:hidden" />
         </div>
     );
 }

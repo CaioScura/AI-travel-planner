@@ -3,20 +3,23 @@ import { navLinks } from "@/app/lib/content";
 import { ButtonLink } from "../ui/Button";
 import { Logo } from "../ui/Logo";
 
+//sombra dos "cartões" brancos da navbar
+const card = "rounded-2xl bg-white shadow-[0_1px_3px_rgb(60_64_67/0.12),0_8px_24px_-12px_rgb(60_64_67/0.25)]";
+
 export function NavBar(){
     return(
-        <header className="fixed inset-x-0 top-4 z-50 px-4">
-            <nav className="glass mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full pr-2 pl-5">
-                <Link href="/" aria-label="Inicio">
-                    <Logo/>
-                </Link>
+        <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-3 p-4 md:px-6">
+            <Link href="/" aria-label="Início" className={`${card} flex h-14 items-center px-4`}>
+                <Logo/>
+            </Link>
 
-                <ul className="hidden items-center gap-1 md:flex">
+            <nav className={`${card} flex h-14 items-center gap-1 p-1.5`}>
+                <ul className="hidden items-center md:flex">
                     {navLinks.map((l) => (
                         <li key={l.panel}>
                         <button
                             popoverTarget={l.panel}
-                            className="rounded-full px-4 py-2 text-[15px] text-ink-soft transition-colors hover:bg-white/60 hover:text-ink"
+                            className="rounded-xl px-4 py-2 text-[15px] text-ink-soft transition-colors hover:bg-black/[0.04] hover:text-ink"
                         >
                             {l.label}
                         </button>
@@ -24,19 +27,10 @@ export function NavBar(){
                     ))}
                 </ul>
 
-                <div className="flex items-center gap-1">
-                    <a href="#" className="hidden rounded-full px-4 py-2 text-[15px] text-ink-soft hover:text-ink sm:block">
-                        Entrar
-                    </a>
-                    
-                    <ButtonLink href="/planejar" className="h-10 px-4 text-sm">
-                        Começar grátis
-                    </ButtonLink>
-
-                </div>
-
+                <ButtonLink href="/planejar" className="rounded-xl!">
+                    Começar
+                </ButtonLink>
             </nav>
-
         </header>
     );
 }
