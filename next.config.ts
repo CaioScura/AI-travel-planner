@@ -1,7 +1,11 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // SCSS: permite "@use "abstracts" as *;" em qualquer arquivo, sem caminho relativo
+  sassOptions: {
+    loadPaths: [path.join(process.cwd(), "app/styles")],
+  },
   experimental: {
     agentFeedback: true,
   },
@@ -9,7 +13,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   turbopack: {
     rules: {
-      "*.css": {
+      "globals.css": {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },

@@ -1,0 +1,12 @@
+// ============================================================
+// TIPOGRAFIA e corpo da página
+// ============================================================
+@use "../abstracts" as *;
+
+body {
+  font-family: var(--font-sans);
+  background: color(bg);
+  color: color(text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

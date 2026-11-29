@@ -1,0 +1,10 @@
+// ============================================================
+// UTILITÁRIOS globais: poucos e bem específicos.
+// (o visual mora nos componentes, não aqui)
+// ============================================================
+@use "../abstracts" as *;
+
+// texto só para leitores de tela
+.visually-hidden {
+  @include visually-hidden;
+}

@@ -1,0 +1,120 @@
+// ============================================================
+// MIXINS: blocos de CSS reutilizáveis (@include nome).
+// ============================================================
+@use "sass:map";
+@use "tokens" as *;
+@use "functions" as *;
+
+// ---------- Telas ----------
+/// @include up(md) { ... }  → a partir de 768px (mobile-first)
+@mixin up($bp) {
+  @if not map.has-key($breakpoints, $bp) {
+    @error "Breakpoint '#{$bp}' não existe. Opções: #{map.keys($breakpoints)}";
+  }
+  @media (min-width: map.get($breakpoints, $bp)) {
+    @content;
+  }
+}
+
+/// @include down(md) { ... }  → abaixo de 768px
+@mixin down($bp) {
+  @if not map.has-key($breakpoints, $bp) {
+    @error "Breakpoint '#{$bp}' não existe. Opções: #{map.keys($breakpoints)}";
+  }
+  @media (max-width: map.get($breakpoints, $bp) - 0.02px) {
+    @content;
+  }
+}
+
+// ---------- Vidro (o visual "iOS") ----------
+// cada variante: fundo, desfoque, borda, sombra e fundo SEM suporte a blur
+$-glass: (
+  "base": (
+    bg: rgb(255 255 255 / 0.55),
+    blur: blur(24px) saturate(180%),
+    border: rgb(255 255 255 / 0.7),
+    shadow: (0 1px 0 0 rgb(255 255 255 / 0.9) inset, 0 10px 40px -12px rgb(60 64 67 / 0.25)),
+    fallback: rgb(255 255 255 / 0.9),
+  ),
+  "strong": (
+    bg: rgb(255 255 255 / 0.78),
+    blur: blur(32px) saturate(190%),
+    border: rgb(255 255 255 / 0.85),
+    shadow: (0 1px 0 0 rgb(255 255 255 / 1) inset, 0 18px 50px -16px rgb(60 64 67 / 0.3)),
+    fallback: rgb(255 255 255 / 0.95),
+  ),
+  "dark": (
+    bg: rgb(32 33 36 / 0.72),
+    blur: blur(24px) saturate(160%),
+    border: rgb(255 255 255 / 0.12),
+    shadow: 0 1px 0 0 rgb(255 255 255 / 0.15) inset,
+    fallback: rgb(32 33 36 / 0.95),
+  ),
+);
+
+/// @include glass;  @include glass(strong);  @include glass(dark);
+@mixin glass($variant: "base") {
+  @if not map.has-key($-glass, $variant) {
+    @error "Vidro '#{$variant}' não existe. Opções: #{map.keys($-glass)}";
+  }
+  $g: map.get($-glass, $variant);
+
+  background: map.get($g, bg);
+  backdrop-filter: map.get($g, blur);
+  border: 1px solid map.get($g, border);
+  box-shadow: map.get($g, shadow);
+
+  // navegador sem blur: fundo quase opaco para o texto continuar legível
+  @supports not (backdrop-filter: blur(1px)) {
+    background: map.get($g, fallback);
+  }
+}
+
+// ---------- Acessibilidade ----------
+/// anel de foco visível (só quando navega pelo teclado: use em :focus-visible)
+@mixin focus-ring($color: color(accent)) {
+  outline: 2px solid $color;
+  outline-offset: 2px;
+}
+
+/// esconde da tela, mas o leitor de tela continua lendo
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/// só para quem NÃO pediu "reduzir movimento" no sistema
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+// ---------- Texto ----------
+/// corta com "…" quando não cabe numa linha
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/// atalho para tamanho + peso de fonte
+@mixin text($size, $weight: "regular") {
+  font-size: font-size($size);
+  font-weight: weight($weight);
+}
+
+// ---------- Layout ----------
+/// centraliza o conteúdo (flex)
+@mixin center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

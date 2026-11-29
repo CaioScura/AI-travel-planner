@@ -1,0 +1,122 @@
+// ============================================================
+// TOKENS: todas as decisões visuais do app, num lugar só.
+// Este arquivo NÃO gera CSS: só guarda valores (mapas SCSS).
+// ============================================================
+@use "sass:map";
+
+// ---------- Cores ----------
+// 1) Primitivos: os valores "crus" (nunca usados direto nos componentes)
+$palette: (
+  "blue-500": #1a73e8,
+  "blue-600": #1765cc,
+  "blue-700": #1557b0,
+  "red-500": #ea4335,
+  "green-600": #188038,
+  "amber-700": #b45309,
+  "gray-50": #f8f9fa,
+  "gray-100": #f1f3f4,
+  "gray-300": #dadce0,
+  "gray-500": #80868b,
+  "gray-700": #5f6368,
+  "gray-900": #1f1f1f,
+  "dark-800": #202124,
+  "white": #ffffff,
+);
+
+// 2) Semânticos: o SIGNIFICADO de cada cor (é isto que os componentes usam)
+$colors: (
+  "bg": map.get($palette, "gray-100"),
+  "surface": map.get($palette, "white"),
+  "surface-muted": map.get($palette, "gray-50"),
+  "border": map.get($palette, "gray-300"),
+
+  "text": map.get($palette, "gray-900"),
+  "text-muted": map.get($palette, "gray-700"),
+  "text-faint": map.get($palette, "gray-500"),
+
+  "accent": map.get($palette, "blue-500"),
+  "accent-hover": map.get($palette, "blue-600"),
+  "accent-strong": map.get($palette, "blue-700"),
+  "on-accent": map.get($palette, "white"),
+
+  "danger": map.get($palette, "red-500"),
+  "success": map.get($palette, "green-600"),
+  "warning": map.get($palette, "amber-700"),
+);
+
+// ---------- Espaçamento ----------
+// Base de 4px: space(1) = 4px, space(4) = 16px... (mesma escala do Tailwind)
+$space-unit: 0.25rem;
+
+// ---------- Bordas arredondadas ----------
+$radii: (
+  "sm": 0.25rem,   // 4px
+  "md": 0.375rem,  // 6px
+  "lg": 0.5rem,    // 8px
+  "xl": 0.75rem,   // 12px
+  "2xl": 1rem,     // 16px
+  "3xl": 1.5rem,   // 24px
+  "full": 9999px,
+);
+
+// ---------- Sombras ----------
+$shadows: (
+  "xs": 0 1px 3px rgb(60 64 67 / 0.15),            // cartões pequenos, campos
+  "sm": 0 1px 2px rgb(60 64 67 / 0.3),             // botões
+  "md": 0 4px 16px -4px rgb(60 64 67 / 0.25),
+  "lg": 0 10px 40px -12px rgb(60 64 67 / 0.25),    // painéis
+  "xl": 0 18px 50px -16px rgb(60 64 67 / 0.3),     // painéis grandes
+);
+
+// ---------- Tipografia ----------
+$font-sizes: (
+  "xs": 0.75rem,    // 12px
+  "sm": 0.875rem,   // 14px
+  "base": 1rem,     // 16px
+  "lg": 1.125rem,   // 18px
+  "xl": 1.25rem,    // 20px
+  "2xl": 1.5rem,    // 24px
+  "3xl": 1.875rem,  // 30px
+  "4xl": 2.25rem,   // 36px
+  "5xl": 3rem,      // 48px
+  "6xl": 3.75rem,   // 60px
+);
+
+$font-weights: (
+  "regular": 400,
+  "medium": 500,
+  "semibold": 600,
+  "bold": 700,
+);
+
+// ---------- Camadas (z-index) ----------
+// Nomeadas: nunca mais "z-index: 9999" chutado
+$z-layers: (
+  "map": 0,
+  "content": 10,
+  "panel": 20,
+  "header": 30,
+  "popover": 40,
+  "toast": 50,
+);
+
+// ---------- Telas (breakpoints) ----------
+$breakpoints: (
+  "sm": 640px,
+  "md": 768px,
+  "lg": 1024px,
+  "xl": 1280px,
+);
+
+// ---------- Movimento ----------
+$easings: (
+  "out": cubic-bezier(0.22, 1, 0.36, 1),       // entra suave (padrão)
+  "spring": cubic-bezier(0.34, 1.56, 0.64, 1), // passa do ponto e volta (pins)
+  "in-out": cubic-bezier(0.65, 0, 0.35, 1),
+);
+
+$durations: (
+  "fast": 150ms,
+  "base": 250ms,
+  "slow": 400ms,
+);

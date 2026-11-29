@@ -1,0 +1,27 @@
+// ============================================================
+// ROOT: transforma os tokens em VARIÁVEIS CSS (existem no navegador).
+// Laços @each geram uma variável para cada item dos mapas.
+// ============================================================
+@use "../abstracts" as *;
+
+:root {
+  // --color-accent: #1a73e8;  --color-text: #1f1f1f; ...
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+
+  // --shadow-xs ... --shadow-xl
+  @each $name, $value in $shadows {
+    --shadow-#{$name}: #{$value};
+  }
+
+  // --ease-out, --ease-spring, --ease-in-out
+  @each $name, $value in $easings {
+    --ease-#{$name}: #{$value};
+  }
+
+  // fonte do iOS, com a Geist (carregada no layout) como reserva
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    var(--font-geist-sans), system-ui, sans-serif;
+}

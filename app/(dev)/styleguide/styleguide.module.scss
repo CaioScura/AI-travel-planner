@@ -1,0 +1,196 @@
+// Vitrine do design system: também serve de EXEMPLO de como usar
+// funções, mixins, variantes com data-* e variáveis CSS num módulo.
+@use "sass:map";
+@use "abstracts" as *;
+
+.root {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: space(10) space(5) space(16);
+}
+
+.header {
+  margin-bottom: space(10);
+}
+
+.title {
+  @include text("3xl", "bold");
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin-top: space(1);
+  color: color(text-muted);
+}
+
+.section {
+  margin-top: space(10);
+  animation: var(--animate-fade-up);
+}
+
+.sectionTitle {
+  @include text("lg", "semibold");
+  margin-bottom: space(4);
+}
+
+.hint {
+  margin-left: space(2);
+  font-size: font-size("xs");
+  font-weight: weight("regular");
+  color: color(text-faint);
+}
+
+.muted {
+  font-size: font-size("xs");
+  color: color(text-faint);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: space(4);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(4);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: space(3);
+}
+
+// ---------- cores ----------
+.swatch {
+  font-size: font-size("xs");
+  color: color(text-muted);
+}
+
+.swatchColor {
+  display: block;
+  height: 64px;
+  margin-bottom: space(2);
+  border-radius: radius("xl");
+  background: var(--swatch); // valor vindo do React (style={{ "--swatch": ... }})
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+}
+
+// ---------- espaçamento ----------
+.spaceRow {
+  display: grid;
+  grid-template-columns: 80px 1fr 48px;
+  align-items: center;
+  gap: space(3);
+  font-size: font-size("sm");
+}
+
+.spaceBar {
+  height: space(3);
+  width: var(--size);
+  border-radius: radius("full");
+  background: color(accent);
+}
+
+// ---------- bordas e sombras: variantes geradas por laço ----------
+%tile {
+  @include center;
+  width: 88px;
+  height: 88px;
+  background: color(surface);
+  font-size: font-size("sm");
+  color: color(text-muted);
+}
+
+.radius {
+  @extend %tile;
+  border: 2px solid color(accent);
+
+  // um seletor [data-radius="..."] para cada raio dos tokens
+  @each $name, $value in $radii {
+    &[data-radius="#{$name}"] { border-radius: $value; }
+  }
+}
+
+.shadow {
+  @extend %tile;
+  border-radius: radius("2xl");
+
+  @each $name, $_ in $shadows {
+    &[data-shadow="#{$name}"] { box-shadow: shadow($name); }
+  }
+}
+
+// ---------- vidro: precisa de algo colorido atrás para aparecer ----------
+.glassStage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(5);
+  padding: space(8);
+  border-radius: radius("3xl");
+  background:
+    radial-gradient(circle at 20% 30%, #aadaff 0 18%, transparent 19%),
+    radial-gradient(circle at 70% 60%, #c8e6c9 0 22%, transparent 23%),
+    linear-gradient(135deg, #fde293, #f8bbd0);
+}
+
+.glass {
+  @include center;
+  width: 200px;
+  height: 120px;
+  border-radius: radius("3xl");
+  font-weight: weight("medium");
+
+  &[data-glass="base"] { @include glass; }
+  &[data-glass="strong"] { @include glass("strong"); }
+  &[data-glass="dark"] {
+    @include glass("dark");
+    color: color(on-accent);
+  }
+}
+
+// ---------- tipografia ----------
+.type {
+  @include truncate;
+
+  @each $name, $value in $font-sizes {
+    &[data-size="#{$name}"] { font-size: $value; }
+  }
+
+  code {
+    display: inline-block;
+    width: 64px;
+    font-size: font-size("xs");
+    color: color(text-faint);
+  }
+}
+
+// ---------- animações ----------
+.animation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: space(2);
+  font-size: font-size("xs");
+}
+
+.animationDot {
+  display: block;
+  width: space(6);
+  height: space(6);
+  border-radius: radius("full");
+  background: color(accent);
+
+  // repete para dar para ver (as animações reais tocam uma vez)
+  &[data-animation="fade-up"] { animation: var(--animate-fade-up); animation-iteration-count: infinite; }
+  &[data-animation="pin-drop"] { animation: var(--animate-pin-drop); animation-iteration-count: infinite; }
+  &[data-animation="pulse-ring"] { animation: var(--animate-pulse-ring); }
+  &[data-animation="spin"] {
+    border: 3px solid color(accent);
+    border-top-color: transparent;
+    background: none;
+    animation: var(--animate-spin);
+  }
+}

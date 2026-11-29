@@ -1,0 +1,34 @@
+// ============================================================
+// PONTO DE ENTRADA dos estilos globais (importado no app/layout.tsx).
+//
+// @layer define a ORDEM DE PRIORIDADE: a última camada vence.
+//   reset < theme < base < components < utilities
+// Os CSS Modules dos componentes ficam FORA das camadas, então
+// sempre vencem os estilos globais (sem precisar de !important).
+// (são os mesmos nomes de camada do Tailwind: enquanto ele existir,
+// as duas estruturas se encaixam)
+// ============================================================
+@use "sass:meta";
+
+@layer reset, theme, base, components, utilities;
+
+// meta.load-css = "cole aqui o CSS daquele arquivo" (o @import moderno)
+@layer reset {
+  @include meta.load-css("base/reset");
+}
+
+@layer theme {
+  @include meta.load-css("base/root");
+  @include meta.load-css("animations/keyframes");
+}
+
+@layer base {
+  @include meta.load-css("base/typography");
+}
+
+@layer utilities {
+  @include meta.load-css("utilities/helpers");
+}
+
+// fora das camadas: precisa valer sobre tudo
+@include meta.load-css("animations/motion");
