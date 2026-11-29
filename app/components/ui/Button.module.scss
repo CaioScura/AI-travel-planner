@@ -47,7 +47,7 @@
     &[data-size="lg"]:not([data-variant="link"]) {
       height: space(13);
       padding-inline: space(7);
-      font-size: font-size("base");
+      @include text("base");
     }
 
     // ---------- variantes ----------
@@ -73,7 +73,7 @@
     // botão com cara de link
     &[data-variant="link"] {
       gap: space(1.5);
-      font-size: font-size("sm");
+      @include text("sm");
       color: color(accent);
 
       &:hover:not(:disabled) {

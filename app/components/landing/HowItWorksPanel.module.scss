@@ -1,0 +1,52 @@
+@use "abstracts" as *;
+
+.step {
+  position: relative;
+  display: flex;
+  gap: space(4);
+  padding-bottom: space(5);
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+// linha pontilhada ligando um passo ao próximo
+.line {
+  position: absolute;
+  top: space(11);
+  bottom: space(1);
+  left: rem(19);
+  border-left: 3px dotted alpha(accent, 40%);
+}
+
+.icon {
+  @include center;
+  flex-shrink: 0;
+  width: space(10);
+  height: space(10);
+  border-radius: radius("full");
+  background: color(accent);
+  color: color(on-accent);
+  box-shadow: 0 6px 16px -6px rgb(26 115 232 / 0.7);
+
+  svg {
+    width: rem(18);
+    height: rem(18);
+  }
+}
+
+.text {
+  padding-top: space(1);
+
+  h3 {
+    font-weight: weight("semibold");
+  }
+
+  p {
+    margin-top: space(0.5);
+    font-size: rem(15);
+    line-height: 1.625;
+    color: color(text-muted);
+  }
+}

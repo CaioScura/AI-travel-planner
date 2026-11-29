@@ -113,10 +113,13 @@ $-glass: (
   white-space: nowrap;
 }
 
-/// atalho para tamanho + peso de fonte
-@mixin text($size, $weight: "regular") {
+/// tamanho + altura de linha (+ peso, se passar): @include text("sm");  @include text("lg", "semibold")
+@mixin text($size, $weight: null) {
   font-size: font-size($size);
-  font-weight: weight($weight);
+  line-height: map.get($line-heights, $size);
+  @if $weight {
+    font-weight: weight($weight);
+  }
 }
 
 // ---------- Layout ----------

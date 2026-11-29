@@ -84,6 +84,20 @@ $font-sizes: (
   "6xl": 3.75rem,   // 60px
 );
 
+// altura da linha de cada tamanho (a mesma do Tailwind: títulos mais "apertados")
+$line-heights: (
+  "xs": 1.333,
+  "sm": 1.429,
+  "base": 1.5,
+  "lg": 1.556,
+  "xl": 1.4,
+  "2xl": 1.333,
+  "3xl": 1.2,
+  "4xl": 1.111,
+  "5xl": 1,
+  "6xl": 1,
+);
+
 $font-weights: (
   "regular": 400,
   "medium": 500,

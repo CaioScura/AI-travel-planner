@@ -1,0 +1,134 @@
+@use "abstracts" as *;
+
+// ---------- abas dos dias (estilo "segmented control") ----------
+.tabs {
+  display: flex;
+  padding: space(1);
+  border-radius: radius("full");
+  background: rgb(0 0 0 / 0.05);
+}
+
+.tab {
+  flex: 1;
+  padding-block: space(2);
+  border-radius: radius("full");
+  @include text("sm");
+  font-weight: weight("medium");
+  color: color(text-muted);
+  transition: all 200ms;
+
+  &:hover {
+    color: color(text);
+  }
+
+  &[aria-selected="true"] {
+    background: color(surface);
+    color: color(text);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+  }
+}
+
+.area {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  margin-top: space(4);
+  padding-inline: space(2);
+  font-size: rem(13);
+  color: color(text-muted);
+
+  svg {
+    width: space(4);
+    height: space(4);
+    color: color(danger);
+  }
+}
+
+// ---------- paradas ----------
+.stops {
+  margin-top: space(3);
+  padding-inline: space(2);
+}
+
+.stop {
+  animation: var(--animate-fade-up); // o atraso vem do style, uma parada depois da outra
+}
+
+.row {
+  display: flex;
+  gap: space(4);
+  padding-block: space(2.5);
+}
+
+.number {
+  @include center;
+  flex-shrink: 0;
+  width: space(8);
+  height: space(8);
+  border: 2.5px solid color(accent);
+  border-radius: radius("full");
+  background: color(surface);
+  font-size: rem(13);
+  font-weight: weight("bold");
+  color: color(accent);
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: space(3);
+
+  p {
+    @include truncate;
+    font-weight: weight("medium");
+  }
+
+  span {
+    font-size: rem(13);
+    font-variant-numeric: tabular-nums; // números com a mesma largura (horários alinhados)
+    color: color(text-faint);
+  }
+}
+
+.note {
+  @include text("sm");
+  color: color(text-muted);
+}
+
+// trecho até a próxima parada: linha pontilhada + "12 min a pé"
+.leg {
+  display: flex;
+  align-items: center;
+  gap: space(4);
+}
+
+.legLine {
+  display: flex;
+  justify-content: center;
+  width: space(8);
+
+  &::before {
+    content: "";
+    height: space(8);
+    border-left: 3px dotted alpha(accent, 50%);
+  }
+}
+
+.legInfo {
+  display: flex;
+  align-items: center;
+  gap: space(1.5);
+  font-size: rem(13);
+  color: color(text-faint);
+
+  svg {
+    width: space(4);
+    height: space(4);
+  }
+}

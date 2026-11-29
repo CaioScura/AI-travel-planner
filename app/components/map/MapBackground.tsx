@@ -1,4 +1,5 @@
 // mapa ilustrado de fundo da landing (São Paulo), estilo mapa "flat"
+import styles from "./MapBackground.module.scss";
 
 const COLORS = {
   land: "#f3f2ef",
@@ -49,9 +50,9 @@ const labelHalo = {
 
 export function MapBackground(){
     return(
-        <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div aria-hidden className={styles.root}>
             <svg
-            className="h-full w-full"
+            className={styles.svg}
             viewBox="0 0 1600 1000"
             preserveAspectRatio="xMidYMid slice"
             xmlns="http://www.w3.org/2000/svg"
@@ -106,7 +107,7 @@ export function MapBackground(){
                 <path d={ARRIVAL} stroke={COLORS.route} strokeWidth="4" strokeDasharray="0.1 11" strokeLinecap="round" fill="none" />
                 <path
                     d={ROUTE} pathLength={1} strokeDasharray="1"
-                    className="animate-route-draw"
+                    className={styles.route}
                     stroke={COLORS.route} strokeWidth="5" strokeLinecap="round" fill="none"
                 />
 
@@ -116,7 +117,7 @@ export function MapBackground(){
                     const labelX = s.side === "right" ? 34 : -34 - labelWidth;
                     return (
                     <g key={s.n} transform={`translate(${s.x} ${s.y})`}>
-                        <g className="animate-pin-drop"
+                        <g className={styles.pin}
                         style={{ animationDelay: `${1 + i * 0.6}s`, transformBox: "fill-box", transformOrigin: "center" }}>
                         <rect x={labelX} y="-16" width={labelWidth} height="32" rx="7" fill="#ffffff" opacity="0.92" />
                         <text x={labelX + 11} y="5" fontSize="14">
@@ -132,8 +133,8 @@ export function MapBackground(){
             </svg>
 
             {/* Véus para dar leitura ao texto */}
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_50%_42%,rgb(243_242_239/0.75),transparent)]" />
-            <div className="absolute inset-0 bg-[#f3f2ef]/55 md:hidden" />
+            <div className={styles.veil} />
+            <div className={styles.veilMobile} />
         </div>
     );
 }

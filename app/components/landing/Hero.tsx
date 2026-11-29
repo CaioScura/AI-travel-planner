@@ -1,23 +1,21 @@
 import Link from "next/link";
 import { TripTicket } from "./TripTicket";
+import styles from "./Hero.module.scss";
 
-export function Hero(){
-    return(
-        <section className="mx-auto flex min-h-svh max-w-5xl flex-col items-center justify-center px-4 pt-28 pb-16 text-center">
-            <h1 className="animate-fade-up text-[clamp(2.4rem,7vw,5.2rem)] leading-[1.02] font-semibold tracking-[-0.045em]">
-                Diga o destino,
-                <br />
-                a gente traça o <span className="text-gmap-blue">caminho.</span>
-            </h1>
+export function Hero() {
+  return (
+    <section className={styles.hero}>
+      <h1 className={styles.title}>
+        Diga o destino,
+        <br />
+        a gente traça o <span className={styles.accent}>caminho.</span>
+      </h1>
 
-            <TripTicket />
+      <TripTicket />
 
-            <p className="mt-5 text-[15px] text-ink-soft">
-                Grátis, sem cadastro. Ainda sem destino?{" "}
-                <Link href="/planejar" className="font-medium text-gmap-blue">
-                    Me ajude a escolher
-                </Link>
-            </p>
-        </section>
-    );
+      <p className={styles.footnote}>
+        Grátis, sem cadastro. Ainda sem destino? <Link href="/planejar">Me ajude a escolher</Link>
+      </p>
+    </section>
+  );
 }

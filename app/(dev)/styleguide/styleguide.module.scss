@@ -35,13 +35,13 @@
 
 .hint {
   margin-left: space(2);
-  font-size: font-size("xs");
+  @include text("xs");
   font-weight: weight("regular");
   color: color(text-faint);
 }
 
 .muted {
-  font-size: font-size("xs");
+  @include text("xs");
   color: color(text-faint);
 }
 
@@ -66,7 +66,7 @@
 
 // ---------- cores ----------
 .swatch {
-  font-size: font-size("xs");
+  @include text("xs");
   color: color(text-muted);
 }
 
@@ -85,7 +85,7 @@
   grid-template-columns: 80px 1fr 48px;
   align-items: center;
   gap: space(3);
-  font-size: font-size("sm");
+  @include text("sm");
 }
 
 .spaceBar {
@@ -101,7 +101,7 @@
   width: 88px;
   height: 88px;
   background: color(surface);
-  font-size: font-size("sm");
+  @include text("sm");
   color: color(text-muted);
 }
 
@@ -163,7 +163,7 @@
   code {
     display: inline-block;
     width: 64px;
-    font-size: font-size("xs");
+    @include text("xs");
     color: color(text-faint);
   }
 }
@@ -174,7 +174,7 @@
   flex-direction: column;
   align-items: center;
   gap: space(2);
-  font-size: font-size("xs");
+  @include text("xs");
 }
 
 .animationDot {
@@ -226,7 +226,7 @@
   display: inline-flex;
   align-items: center;
   gap: space(2);
-  font-size: font-size("sm");
+  @include text("sm");
   color: color(accent);
 
   svg {

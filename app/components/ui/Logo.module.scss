@@ -1,0 +1,25 @@
+@use "abstracts" as *;
+
+@layer components {
+  // cartão branco flutuante (logo, navbar, "Voltar")
+  .card {
+    border-radius: radius("2xl");
+    background: color(surface);
+    box-shadow:
+      0 1px 3px rgb(60 64 67 / 0.12),
+      0 8px 24px -12px rgb(60 64 67 / 0.25);
+  }
+
+  .link {
+    display: flex;
+    align-items: center;
+    height: space(14);
+    padding-inline: space(4);
+    pointer-events: auto;
+  }
+
+  .image {
+    width: auto;
+    height: space(9);
+  }
+}
