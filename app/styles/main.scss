@@ -1,12 +1,6 @@
 // ============================================================
-// PONTO DE ENTRADA dos estilos globais (importado no app/layout.tsx).
-//
-// @layer define a ORDEM DE PRIORIDADE: a última camada vence.
+// @layer define a ORDEM DE PRIORIDADE
 //   reset < theme < base < components < utilities
-// Os CSS Modules dos componentes ficam FORA das camadas, então
-// sempre vencem os estilos globais (sem precisar de !important).
-// (são os mesmos nomes de camada do Tailwind: enquanto ele existir,
-// as duas estruturas se encaixam)
 // ============================================================
 @use "sass:meta";
 

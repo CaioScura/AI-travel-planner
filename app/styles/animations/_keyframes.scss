@@ -1,9 +1,8 @@
 // ============================================================
 // ANIMAÇÕES
 // Os @keyframes ficam GLOBAIS, e cada animação pronta vira uma
-// variável CSS (--animate-*). Nos módulos use:
-//   animation: var(--animate-fade-up);
-// (CSS Modules renomeia nomes de @keyframes; a variável evita isso)
+// variável CSS (--animate-*)
+//usar -> animation: var(--animate-fade-up);
 // ============================================================
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(16px); }

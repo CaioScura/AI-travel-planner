@@ -5,10 +5,10 @@ import {
   type LucideIcon } from "lucide-react";
 
 export const siteConfig = {
-  name: "TripMind",
+  name: "Kamino",
   tagline: "AI travel planner",
-  logo: "/images/logo/logo-tripmind.svg", // ícone da aba do navegador
-  logoWithName: "/images/logo/tripmind-name.png", // logo das páginas (ícone + nome)
+  logo: "/images/logo/logo.svg", // ícone da aba do navegador
+  logoWithName: "/images/logo/logo.png", // logo das páginas (ícone + nome)
   description:
     "Conte para onde quer ir e o que gosta. Montamos o roteiro do seu dia a dia para você!",
 };

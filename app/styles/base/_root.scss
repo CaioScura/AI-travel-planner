@@ -1,6 +1,7 @@
 // ============================================================
-// ROOT: transforma os tokens em VARIÁVEIS CSS (existem no navegador).
-// Laços @each geram uma variável para cada item dos mapas.
+// ROOT
+//transforma os tokens nas variaveis css
+//laços @each geram uma variável para cada item dos mapas.
 // ============================================================
 @use "../abstracts" as *;
 
