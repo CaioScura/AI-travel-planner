@@ -13,7 +13,7 @@ const COLORS = [
   "bg", "surface", "surface-muted", "border",
   "text", "text-muted", "text-faint",
   "accent", "accent-hover", "accent-strong", "on-accent",
-  "danger", "success", "warning",
+  "danger", "success", "warning", "attention",
 ];
 const SPACES = [1, 2, 3, 4, 5, 6, 8, 10, 12];
 const RADII = ["sm", "md", "lg", "xl", "2xl", "3xl", "4xl", "full"];

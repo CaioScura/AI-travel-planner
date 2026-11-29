@@ -10,6 +10,7 @@ $palette: (
   "blue-700": #1557b0,
   "red-500": #ea4335,
   "green-600": #188038,
+  "amber-600": #d97706,
   "amber-700": #b45309,
   "gray-50": #f8f9fa,
   "gray-100": #f1f3f4,
@@ -39,7 +40,8 @@ $colors: (
 
   "danger": map.get($palette, "red-500"),
   "success": map.get($palette, "green-600"),
-  "warning": map.get($palette, "amber-700"),
+  "warning": map.get($palette, "amber-700"), // texto de alerta
+  "attention": map.get($palette, "amber-600"), // ícone/fundo de aviso
 );
 
 

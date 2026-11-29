@@ -8,7 +8,6 @@
     padding: space(3);
     border-radius: radius("2xl");
     font-size: rem(13);
-    line-height: 1.4;
     color: color(text-muted);
 
     // cada tom: fundo clarinho da mesma cor do ícone
@@ -18,8 +17,8 @@
     }
 
     &[data-tone="warning"] {
-      --notice-color: #{color(warning)};
-      background: alpha(warning, 10%);
+      --notice-color: #{color(attention)};
+      background: alpha(attention, 10%);
     }
 
     &[data-tone="danger"] {

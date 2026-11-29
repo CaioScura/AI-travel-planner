@@ -1,0 +1,240 @@
+@use "abstracts" as *;
+
+.view {
+  animation: var(--animate-fade-up);
+}
+
+// o Button é inline-flex; aqui ele ocupa a própria linha (igual ao TripPreferences)
+.back {
+  display: flex;
+}
+
+.title {
+  margin-top: space(3);
+  @include text("xl", "semibold");
+  letter-spacing: -0.025em;
+}
+
+.subtitle {
+  font-size: rem(15);
+  color: color(text-muted);
+}
+
+.saved {
+  display: flex;
+  align-items: center;
+  gap: space(1);
+  margin-top: space(0.5);
+  font-size: rem(12);
+  color: color(text-faint);
+
+  svg {
+    width: space(3.5);
+    height: space(3.5);
+  }
+}
+
+.notice {
+  margin-top: space(3);
+}
+
+.regenerate {
+  display: flex;
+  margin-top: space(3);
+}
+
+.error {
+  margin-top: space(2);
+  @include text("sm");
+  color: color(danger);
+}
+
+// ---------- abas dos dias ----------
+.tabs {
+  display: flex;
+  gap: space(1.5);
+  margin: space(4) calc(-1 * #{space(1)}) 0;
+  padding: 0 space(1) space(1);
+  overflow-x: auto;
+  scrollbar-width: none; // rola na horizontal, sem barra
+}
+
+.tab {
+  flex-shrink: 0;
+  padding: space(1.5) space(4);
+  border-radius: radius("full");
+  background: rgb(0 0 0 / 0.05);
+  @include text("sm", "medium");
+  color: color(text-muted);
+  transition:
+    background-color duration(fast),
+    color duration(fast);
+
+  &:hover {
+    color: color(text);
+  }
+
+  &:focus-visible {
+    @include ring(30%);
+  }
+
+  &[aria-selected="true"] {
+    background: color(accent);
+    color: color(on-accent);
+  }
+}
+
+// ---------- cabeçalho do dia ----------
+.dayHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(2);
+  margin-top: space(3);
+
+  > p {
+    @include text("sm", "semibold");
+  }
+
+  > p span {
+    font-weight: weight("regular");
+    color: color(text-faint);
+  }
+}
+
+.edit {
+  gap: space(1);
+
+  .pencil {
+    width: space(3.5);
+    height: space(3.5);
+  }
+}
+
+.routeStatus {
+  display: flex;
+  align-items: center;
+  gap: space(1.5);
+  margin-top: space(1);
+  font-size: rem(12);
+  color: color(text-faint);
+
+  svg {
+    width: space(3.5);
+    height: space(3.5);
+  }
+}
+
+// ---------- paradas ----------
+.stops {
+  margin-top: space(2);
+}
+
+.stop {
+  position: relative;
+  display: flex;
+  gap: space(3);
+  padding-bottom: space(4);
+  animation: var(--animate-fade-up); // o atraso vem do style
+}
+
+// linha pontilhada até a próxima parada
+.line {
+  position: absolute;
+  top: space(10);
+  bottom: 0;
+  left: rem(17);
+  border-left: 3px dotted rgb(0 0 0 / 0.1);
+}
+
+// ícone na cor da categoria (igual ao pin do mapa)
+.badge {
+  @include center;
+  position: relative;
+  flex-shrink: 0;
+  width: space(9);
+  height: space(9);
+  border-radius: radius("full");
+  background: var(--category-color);
+  color: color(on-accent);
+
+  > svg {
+    width: space(4);
+    height: space(4);
+  }
+}
+
+.number {
+  @include center;
+  position: absolute;
+  top: calc(-1 * #{space(1)});
+  right: calc(-1 * #{space(1)});
+  width: space(4);
+  height: space(4);
+  border-radius: radius("full");
+  background: color(surface);
+  font-size: rem(9);
+  font-weight: weight("bold");
+  color: var(--category-color);
+  box-shadow:
+    0 1px 3px 0 rgb(0 0 0 / 0.1),
+    0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding-top: space(0.5);
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: space(2);
+
+  p {
+    @include truncate;
+    font-weight: weight("medium");
+  }
+
+  span {
+    flex-shrink: 0;
+    font-size: rem(13);
+    font-variant-numeric: tabular-nums;
+    color: color(text-faint);
+  }
+}
+
+.note {
+  font-size: rem(13);
+  line-height: 1.375;
+  color: color(text-muted);
+}
+
+// trecho até a próxima parada: "🚶 18 min · 1,3 km"
+.leg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: space(1.5);
+  margin-top: space(1.5);
+  font-size: rem(12);
+  color: color(text-faint);
+
+  svg {
+    width: space(3.5);
+    height: space(3.5);
+  }
+
+  // mais de 40 min andando: alerta
+  &[data-far] {
+    color: color(warning);
+  }
+}
+
+.credits {
+  margin-top: space(2);
+  font-size: rem(11);
+  color: color(text-faint);
+}

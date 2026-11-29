@@ -1,0 +1,12 @@
+@use "abstracts" as *;
+
+.controls {
+  display: flex;
+  gap: space(1);
+  margin-top: space(1.5);
+
+  // aqui o "desativado" fica um pouco mais apagado que o padrão do IconButton
+  > button:disabled {
+    opacity: 0.3;
+  }
+}

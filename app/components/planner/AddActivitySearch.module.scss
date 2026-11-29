@@ -1,0 +1,70 @@
+@use "abstracts" as *;
+
+.search {
+  margin-top: space(1);
+}
+
+// a lista fica DENTRO do painel (e não flutuando), pois o painel rola
+.list {
+  margin-top: space(2);
+  overflow: hidden;
+  padding-block: space(1);
+  border-radius: radius("2xl");
+  background: color(surface);
+  box-shadow: shadow(xs);
+  animation: var(--animate-fade-up);
+}
+
+.message {
+  padding: space(2.5) space(4);
+  @include text("sm");
+  color: color(text-muted);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: space(3);
+  width: 100%;
+  padding: space(2) space(4);
+  text-align: left;
+
+  &:hover {
+    background: alpha(accent, 7%);
+  }
+}
+
+// bolinha com a cor e o ícone da categoria (a mesma do pin)
+.badge {
+  @include center;
+  flex-shrink: 0;
+  width: space(7);
+  height: space(7);
+  border-radius: radius("full");
+  background: var(--category-color);
+  color: color(on-accent);
+
+  svg {
+    width: space(3.5);
+    height: space(3.5);
+  }
+}
+
+.text {
+  min-width: 0;
+
+  span {
+    display: block;
+    @include truncate;
+  }
+}
+
+.name {
+  font-size: rem(14);
+  font-weight: weight("medium");
+}
+
+.address {
+  font-size: rem(12);
+  color: color(text-muted);
+}

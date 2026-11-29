@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { LoaderCircle, Plus } from "lucide-react";
+import { useEffect, useState, type CSSProperties } from "react";
+import { Plus } from "lucide-react";
+import { SearchField } from "@/app/components/ui/SearchField";
 import { categories } from "@/app/lib/trip/categories";
 import type { LngLat, PlaceSuggestion } from "@/app/lib/trip/types";
 import { usePlanner } from "./PlannerProvider";
+import styles from "./AddActivitySearch.module.scss";
 
 type SearchStatus = "idle" | "loading" | "done" | "error";
 
@@ -60,33 +62,28 @@ export function AddActivitySearch({ near }: { near: LngLat }) {
 
   
   return (
-    <div className="mt-1">
-      <label className="flex h-11 items-center gap-2.5 rounded-full bg-white px-4 shadow-[0_1px_3px_rgb(60_64_67/0.15)] focus-within:ring-4 focus-within:ring-gmap-blue/20">
-        {status === "loading" && term.length >= MIN_CHARS ? (
-          <LoaderCircle className="size-4 shrink-0 animate-spin text-gmap-blue" />
-        ) : (
-          <Plus className="size-4 shrink-0 text-ink-faint" />
-        )}
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={(e) => {
-            // Enter escolhe o primeiro resultado
-            if (e.key === "Enter" && results[0]) choose(results[0]);
-            if (e.key === "Escape") setQuery("");
-          }}
-          placeholder="Adicionar parada (ex.: ramen, templo)"
-          aria-label="Adicionar parada"
-          className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-ink-faint"
-        />
-      </label>
+    <div className={styles.search}>
+      <SearchField
+        size="sm"
+        icon={Plus}
+        loading={status === "loading" && term.length >= MIN_CHARS}
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        onKeyDown={(e) => {
+          // Enter escolhe o primeiro resultado
+          if (e.key === "Enter" && results[0]) choose(results[0]);
+          if (e.key === "Escape") setQuery("");
+        }}
+        placeholder="Adicionar parada (ex.: ramen, templo)"
+        aria-label="Adicionar parada"
+      />
 
       {/* a lista fica DENTRO do painel (e não flutuando), pois o painel rola */}
       {showList && (
-        <ul className="mt-2 overflow-hidden rounded-2xl bg-white py-1 shadow-[0_1px_3px_rgb(60_64_67/0.15)] animate-fade-up">
-          {status === "error" && <li className="px-4 py-2.5 text-sm text-ink-soft">Busca indisponível agora.</li>}
+        <ul className={styles.list}>
+          {status === "error" && <li className={styles.message}>Busca indisponível agora.</li>}
           {status === "done" && results.length === 0 && (
-            <li className="px-4 py-2.5 text-sm text-ink-soft">Nada encontrado por perto para “{term}”.</li>
+            <li className={styles.message}>Nada encontrado por perto para “{term}”.</li>
           )}
 
           {status !== "error" &&
@@ -94,20 +91,13 @@ export function AddActivitySearch({ near }: { near: LngLat }) {
               const { color, icon: Icon, label } = categories[place.category];
               return (
                 <li key={`${place.name}-${place.coordinates.join(",")}`}>
-                  <button
-                    onClick={() => choose(place)}
-                    className="flex w-full items-center gap-3 px-4 py-2 text-left hover:bg-gmap-blue/[0.07]"
-                  >
-                    <span
-                      className="grid size-7 shrink-0 place-items-center rounded-full text-white"
-                      style={{ backgroundColor: color }}
-                      title={label}
-                    >
-                      <Icon className="size-3.5" />
+                  <button onClick={() => choose(place)} className={styles.option}>
+                    <span className={styles.badge} style={{ "--category-color": color } as CSSProperties} title={label}>
+                      <Icon />
                     </span>
-                    <span className="min-w-0">
-                      <span className="block truncate text-[14px] font-medium">{place.name}</span>
-                      {place.address && <span className="block truncate text-[12px] text-ink-soft">{place.address}</span>}
+                    <span className={styles.text}>
+                      <span className={styles.name}>{place.name}</span>
+                      {place.address && <span className={styles.address}>{place.address}</span>}
                     </span>
                   </button>
                 </li>
