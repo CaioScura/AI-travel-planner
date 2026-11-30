@@ -1,35 +1,18 @@
 @use "abstracts" as *;
 
-$land: #f3f2ef; // cor do "chão" do mapa ilustrado (os furos do bilhete imitam o fundo)
+$land: #f3f2ef;
 
+// só o que é do hero: tamanho, posição, animação e a cor dos furos
 .ticket {
-  display: grid;
+  --ticket-hole: #{$land}; // o Ticket usa essa cor nos furos
   width: 100%;
   max-width: 56rem;
   margin-top: space(12);
-  border-radius: rem(20);
-  background: color(surface);
-  text-align: left;
-  box-shadow:
-    0 1px 3px rgb(60 64 67 / 0.12),
-    0 24px 60px -24px rgb(60 64 67 / 0.35);
   animation: var(--animate-fade-up);
   animation-delay: 120ms;
-
-  @include up(md) {
-    grid-template-columns: 1fr 17rem; // parte principal + canhoto
-  }
 }
 
-// ---------- parte principal ----------
-.main {
-  padding: space(6);
-
-  @include up(md) {
-    padding: space(8);
-  }
-}
-
+// ---------- rota: De → Para ----------
 .route {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -43,6 +26,7 @@ $land: #f3f2ef; // cor do "chão" do mapa ilustrado (os furos do bilhete imitam 
   }
 }
 
+// seta pontilhada entre as cidades
 .arrow {
   display: flex;
   align-items: center;
@@ -67,6 +51,7 @@ $land: #f3f2ef; // cor do "chão" do mapa ilustrado (os furos do bilhete imitam 
   }
 }
 
+// ---------- detalhes: Quando / Quem / Curte ----------
 .details {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -79,31 +64,14 @@ $land: #f3f2ef; // cor do "chão" do mapa ilustrado (os furos do bilhete imitam 
 }
 
 .wide {
-  grid-column: span 2;
+  grid-column: span 2; // no mobile, "Curte" ocupa a linha inteira
 
   @include up(sm) {
     grid-column: span 1;
   }
 }
 
-// ---------- campos ----------
-.field {
-  min-width: 0;
-}
-
-.label {
-  font-size: rem(11);
-  font-weight: weight("semibold");
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: color(text-muted);
-}
-
-.value {
-  margin-top: space(1);
-  font-size: rem(17);
-}
-
+// ---------- textos ----------
 .city {
   @include text("xl");
   font-weight: weight("semibold");
@@ -128,41 +96,6 @@ $land: #f3f2ef; // cor do "chão" do mapa ilustrado (os furos do bilhete imitam 
 .hint {
   font-size: rem(13);
   color: color(text-muted);
-}
-
-// ---------- canhoto ----------
-.stub {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: space(6);
-  padding: space(6);
-  border-top: 2px dashed rgb(0 0 0 / 0.1);
-
-  @include up(md) {
-    padding: space(8);
-    border-top: 0;
-    border-left: 2px dashed rgb(0 0 0 / 0.1);
-  }
-}
-
-// os "furos" do bilhete, em cima e embaixo da linha tracejada
-.notch {
-  position: absolute;
-  left: rem(-13);
-  display: none;
-  width: space(6);
-  height: space(6);
-  border-radius: radius("full");
-  background: $land;
-
-  @include up(md) {
-    display: block;
-  }
-
-  &[data-side="top"] { top: calc(-1 * #{space(3)}); }
-  &[data-side="bottom"] { bottom: calc(-1 * #{space(3)}); }
 }
 
 .cta {

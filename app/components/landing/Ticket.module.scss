@@ -1,0 +1,94 @@
+@use "abstracts" as *;
+
+
+.ticket{
+    --ticket-bg: #{color(surface)};
+    --ticket-fg: #{color(text)};
+    --ticket-muted: #{color(text-muted)};
+    --ticket-line: rgb(0 0 0 / 0.1);
+
+    display: grid;
+    border-radius: rem(20);
+    background: var(--ticket-bg);
+    color: var(--ticket-fg);
+    text-align: left;
+    box-shadow:
+        0 1px 3px rgb(60 64 67 / 0.12),
+        0 24px 60px -24px rgb(60 64 67 / 0.35);
+
+    @include up(md) {
+        grid-template-columns: 1fr 17rem; // parte principal + canhoto
+    }
+
+    &[data-tone="dark"] {
+    --ticket-bg: #{color(text)};
+    --ticket-fg: #{color(surface)};
+    --ticket-muted: #{alpha(surface, 60%)};
+    --ticket-line: rgb(255 255 255 / 0.18);
+  }
+
+
+  .main {
+  padding: space(6);
+
+  @include up(md) {
+    padding: space(8);
+  }
+}
+
+.stub {
+  position: relative; 
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: space(6);
+  padding: space(6);
+  border-top: 2px dashed var(--ticket-line); //no mobile fica embaixo
+
+  @include up(md) {
+    padding: space(8);
+    border-top: 0;
+    border-left: 2px dashed var(--ticket-line); //no desktop fica do lado
+  }
+}
+
+
+//os furos do bilhete
+.notch {
+  position: absolute;
+  left: rem(-13);
+  display: none;
+  width: space(6);
+  height: space(6);
+  border-radius: radius("full");
+  background: var(--ticket-hole, #{color(paper)});
+
+  @include up(md) {
+    display: block;
+  }
+
+  &[data-side="top"] { top: calc(-1 * #{space(3)}); }
+  &[data-side="bottom"] { bottom: calc(-1 * #{space(3)}); }
+}
+
+
+// ---------- campos ----------
+.field {
+  min-width: 0;
+}
+
+.label {
+  font-size: rem(11);
+  font-weight: weight("semibold");
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ticket-muted);
+}
+
+.value {
+  margin-top: space(1);
+  font-size: rem(17);
+}
+
+}
+
