@@ -12,7 +12,6 @@
 .title {
   margin-top: space(3);
   @include text("xl", "semibold");
-  letter-spacing: -0.025em;
 }
 
 .subtitle {

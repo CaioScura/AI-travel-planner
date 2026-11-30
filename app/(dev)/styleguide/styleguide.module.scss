@@ -15,7 +15,6 @@
 
 .title {
   @include text("3xl", "bold");
-  letter-spacing: -0.02em;
 }
 
 .subtitle {

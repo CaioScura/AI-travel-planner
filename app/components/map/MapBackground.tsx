@@ -121,10 +121,10 @@ export function MapBackground({ embedded = false }: { embedded?: boolean }){
                 <path d={`${COAST} L1620 1020 L-20 1020 Z`} fill={COLORS.water} />
 
                 {/* 5. Rótulos */}
-                <text x="800" y="102" textAnchor="middle" fill={COLORS.label} fontSize="26" fontWeight="600" letterSpacing="12">BARCELONA</text>
+                <text x="800" y="102" textAnchor="middle" fill={COLORS.label} fontSize="26" fontWeight="600">Barcelona</text>
                 <text x="60" y="526" fill="#8a8781" fontSize="13" style={labelHalo} transform="rotate(-13.7 60 526)">Av. Diagonal</text>
                 <text x="1010" y="676" fill={COLORS.parkLabel} fontSize="15" style={labelHalo}>Parc de la Ciutadella</text>
-                <text x="1040" y="880" fill={COLORS.waterLabel} fontSize="19" fontStyle="italic" letterSpacing="8">Mar Mediterrani</text>
+                <text x="1040" y="880" fill={COLORS.waterLabel} fontSize="19" fontStyle="italic">Mar Mediterrani</text>
 
                 {/* 6. Chegada pontilhada + rota "desenhada" na entrada */}
                 {layout.arrival && (

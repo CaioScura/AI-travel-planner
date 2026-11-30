@@ -16,10 +16,6 @@ export function Hero() {
         </h1>
 
         <TripTicket />
-
-        <p className={styles.footnote}>
-          Grátis, sem cadastro. Ainda sem destino? <Link href="/planejar">Me ajude a escolher</Link>
-        </p>
       </div>
       
     </section>

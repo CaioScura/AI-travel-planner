@@ -36,8 +36,6 @@
     gap: space(2);
     font-size: rem(11);
     font-weight: weight("semibold");
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
     color: color(text-muted);
     
     &::before {
@@ -53,7 +51,6 @@
     font-size: clamp(1.75rem, 3.6vw, 2.5rem);
     font-weight: weight("semibold");
     line-height: 1.1;
-    letter-spacing: -0.03em;
 }
 
 

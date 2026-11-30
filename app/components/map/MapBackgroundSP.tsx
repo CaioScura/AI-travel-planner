@@ -99,10 +99,10 @@ export function MapBackground(){
                 <path d="M-20 795 C300 775 600 785 900 790 S1400 740 1620 728 L1620 1020 L-20 1020 Z" fill={COLORS.water} />
 
                 {/* 6. Rótulos */}
-                <text x="800" y="102" textAnchor="middle" fill={COLORS.label} fontSize="26" fontWeight="600" letterSpacing="12">SÃO PAULO</text>
+                <text x="800" y="102" textAnchor="middle" fill={COLORS.label} fontSize="26" fontWeight="600">São Paulo</text>
                 <text x="66" y="702" fill="#8a8781" fontSize="13" style={labelHalo} transform="rotate(-2 66 702)">Av. Paulista</text>
                 <text x="606" y="663" fill={COLORS.parkLabel} fontSize="15" style={labelHalo}>Praça do Ciclista</text>
-                <text x="1080" y="880" fill={COLORS.waterLabel} fontSize="19" fontStyle="italic" letterSpacing="8">Rio Pinheiros</text>
+                <text x="1080" y="880" fill={COLORS.waterLabel} fontSize="19" fontStyle="italic">Rio Pinheiros</text>
 
                 {/* 7. Chegada pontilhada + rota "desenhada" na entrada */}
                 <path d={ARRIVAL} stroke={COLORS.route} strokeWidth="4" strokeDasharray="0.1 11" strokeLinecap="round" fill="none" />

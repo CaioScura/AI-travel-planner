@@ -22,7 +22,6 @@
   font-size: clamp(2.4rem, 7vw, 5.2rem); // cresce com a tela, entre um mínimo e um máximo
   font-weight: weight("semibold");
   line-height: 1.02;
-  letter-spacing: -0.045em;
   animation: var(--animate-fade-up);
 }
 

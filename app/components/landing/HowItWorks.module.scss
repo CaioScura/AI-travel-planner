@@ -97,15 +97,12 @@ $ink: color-mix(in srgb, var(--stop-color) 70%, black); // texto escuro (rótulo
 .eyebrow {
   font-size: rem(12);
   font-weight: weight("semibold");
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: $ink;
 }
 
 .title {
   margin-top: space(2);
   @include text("2xl", "semibold");
-  letter-spacing: -0.02em;
 }
 
 .text {
@@ -129,10 +126,8 @@ $ink: color-mix(in srgb, var(--stop-color) 70%, black); // texto escuro (rótulo
 }
 
 .ticketLabel {
-  font-size: rem(11);
+  font-size: rem(12);
   font-weight: weight("semibold");
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: $ink;
 }
 
