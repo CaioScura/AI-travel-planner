@@ -22,7 +22,6 @@ export function Section({ id, eyebrow, title, aside, media, children, className 
         <div>
           <header className={styles.header}>
             <div>
-              <p className={styles.eyebrow}>{eyebrow}</p>
               <h2 id={titleId} className={styles.title}>
                 {title}
               </h2>

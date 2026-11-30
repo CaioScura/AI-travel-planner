@@ -65,7 +65,6 @@ export function HowItWorks() {
           </div>
 
           <div className={styles.card}>
-            <p className={styles.eyebrow}>Parada {i + 1}</p>
             <h3 className={styles.title}>{step.title}</h3>
             <p className={styles.text}>{step.text}</p>
             <div aria-hidden className={styles.preview}>{previews[i]}</div>

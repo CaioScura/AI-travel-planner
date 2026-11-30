@@ -89,7 +89,7 @@ $ink: color-mix(in srgb, var(--stop-color) 70%, black); // texto escuro (rótulo
   flex: 1; // os 3 cards ficam da mesma altura
   display: flex;
   flex-direction: column;
-  padding: space(8);
+  padding: space(6);
   border-radius: radius("3xl");
   background: color(surface);
 }
@@ -101,7 +101,6 @@ $ink: color-mix(in srgb, var(--stop-color) 70%, black); // texto escuro (rótulo
 }
 
 .title {
-  margin-top: space(2);
   @include text("2xl", "semibold");
 }
 

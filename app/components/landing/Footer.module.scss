@@ -1,25 +1,23 @@
 @use "abstracts" as *;
 
-// a faixa do rodapé: espaço vertical + linha fina em cima
+
 .footer {
     padding-block: space(10);
     border-top: 1px solid rgb(0 0 0 / 0.06);
 }
 
-// mesma "caixa" das seções (largura máxima, centralizada, padding lateral)
-// + flex: marca à esquerda, links/créditos à direita; quebra linha no celular
+
 .container {
   display: flex;
-  max-width: 72rem;
+//   max-width: 72rem;
   margin-inline: auto;
-  padding-inline: space(5);
+  padding-inline: space(8);
   flex-wrap: wrap;
   justify-content: space-between;
   gap: space(6);
 }
 
-
-// logo + "Projeto de portfólio · Caio Scura" (texto pequeno, cor secundária)
+//logo e projeto portfolio
 .brand {
     @include text("sm");
     color: color(text-muted);
@@ -34,8 +32,7 @@
     height: space(7);
 }
 
-// coluna da direita: links em cima, créditos embaixo
-// no desktop, alinhada à direita (align-items: flex-end dentro do up(md))
+//coluna de creditos
 .meta {
     display: flex;
     flex-direction: column;
@@ -57,7 +54,7 @@
     }
 }
 
-// "Mapas © OpenStreetMap · ..." bem pequeno e apagado
+//creditos
 .credits {
     @include text("xs");
     color: color(text-faint);

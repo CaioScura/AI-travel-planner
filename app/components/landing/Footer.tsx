@@ -3,6 +3,7 @@ import { Logo } from "@/app/components/ui/Logo";
 import styles from "./Footer.module.scss";
 
 const GITHUB_URL = "https://github.com/CaioScura/AI-travel-planner";
+const PORTFOLIO_URL = "https://caio-scura-dev.vercel.app/";
 
 /** Rodapé da landing: logo, links e créditos dos serviços usados */
 export function Footer() {
@@ -11,7 +12,10 @@ export function Footer() {
       <div className={styles.container}>
         <div className={styles.brand}>
           <Logo className={styles.logo} />
-          <p>Projeto de portfólio · Caio Scura</p>
+
+          <a href={PORTFOLIO_URL} target="_blank" rel="noreferrer">
+            Projeto de portfólio · Caio Scura
+          </a>
         </div>
 
         <div className={styles.meta}>
