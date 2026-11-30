@@ -8,8 +8,10 @@ import styles from "./Logo.module.scss";
 export const floatingCard = styles.card;
 
 //imagem com o ícone + nome
-export function Logo() {
-  return <Image src={siteConfig.logoWithName} alt={siteConfig.name} width={286} height={101} priority className={styles.image} />;
+export function Logo({ className }: { className?: string }) {
+  return (
+    <Image src={siteConfig.logoWithName} alt={siteConfig.name} width={286} height={101} priority className={cn(styles.image, className)} />
+  );
 }
 
 //cartão branco com a logo, que leva para a página inicial

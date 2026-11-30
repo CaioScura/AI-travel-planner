@@ -14,8 +14,8 @@ export const siteConfig = {
 };
 
 export const navLinks = [
-  { label: "Como funciona", panel: "como-funciona" },
-  { label: "Exemplo", panel: "exemplo" },
+  { label: "Como funciona", href: "#como-funciona" },
+  { label: "Exemplo", href: "#exemplo" },
 ];
 
 

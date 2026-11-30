@@ -1,0 +1,39 @@
+@use "abstracts" as *;
+
+// a faixa da seção inteira
+// - espaço em cima e embaixo (padding-block); um pouco mais a partir do tablet: @include up(md)
+// - uma linha fina separando da seção de cima (border-top, preto bem transparente)
+// - scroll-margin-top: quanto "parar antes" ao chegar pela âncora (a navbar fixa tem ~72px)
+.section {
+}
+
+// a "caixa" centralizada do conteúdo
+// - largura máxima (~72rem), centralizada (margin-inline: auto)
+// - respiro nas laterais para o celular (padding-inline)
+.container {
+}
+
+// eyebrow + título à esquerda, "aside" à direita (só na seção Roteiros prontos)
+// - flex, quebrando linha no celular (flex-wrap)
+// - alinhados por baixo (align-items: flex-end) e separados (justify-content: space-between)
+// - espaço até o conteúdo da seção (margin-bottom)
+.header {
+}
+
+// "······ COMO FUNCIONA"
+// - texto pequeno (11px), semibold, MAIÚSCULAS (text-transform), letras espaçadas (letter-spacing)
+// - a linha pontilhada azul vem de um ::before (content: "", largura fixa, border-top dotted)
+// - flex + gap para alinhar a linha com o texto
+.eyebrow {
+}
+
+// título grande da seção
+// - tamanho que acompanha a tela: font-size: clamp(mínimo, vw, máximo)
+// - semibold, line-height curto (~1.1), letter-spacing negativo (as letras "abraçam")
+.title {
+}
+
+// texto opcional da direita ("Comece de um roteiro pronto...")
+// - largura máxima (para não virar uma linha enorme), cor secundária
+.aside {
+}

@@ -12,10 +12,10 @@ export function NavBar() {
       <nav className={cn(floatingCard, styles.nav)}>
         <ul className={styles.links}>
           {navLinks.map((l) => (
-            <li key={l.panel}>
-              <button popoverTarget={l.panel} className={styles.link}>
+            <li key={l.href}>
+              <a href={l.href} className={styles.link}>
                 {l.label}
-              </button>
+              </a>
             </li>
           ))}
         </ul>

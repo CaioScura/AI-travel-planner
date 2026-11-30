@@ -1,0 +1,31 @@
+@use "abstracts" as *;
+
+// a faixa do rodapé: espaço vertical + linha fina em cima
+.footer {
+}
+
+// mesma "caixa" das seções (largura máxima, centralizada, padding lateral)
+// + flex: marca à esquerda, links/créditos à direita; quebra linha no celular
+.container {
+}
+
+// logo + "Projeto de portfólio · Caio Scura" (texto pequeno, cor secundária)
+.brand {
+}
+
+// a logo é a mesma da navbar, só que menor: ajuste a altura (a largura acompanha)
+.logo {
+}
+
+// coluna da direita: links em cima, créditos embaixo
+// no desktop, alinhada à direita (align-items: flex-end dentro do up(md))
+.meta {
+}
+
+// os links lado a lado; hover com a cor de destaque
+.links {
+}
+
+// "Mapas © OpenStreetMap · ..." bem pequeno e apagado
+.credits {
+}

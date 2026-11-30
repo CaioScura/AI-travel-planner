@@ -6,7 +6,6 @@ import { Button, ButtonLink } from "@/app/components/ui/Button";
 import { GlassPanel } from "@/app/components/ui/GlassPanel";
 import { IconButton } from "@/app/components/ui/IconButton";
 import { Notice } from "@/app/components/ui/Notice";
-import { Panel } from "@/app/components/ui/Panel";
 import { SearchField } from "@/app/components/ui/SearchField";
 import styles from "./styleguide.module.scss";
 
@@ -61,20 +60,6 @@ export function ComponentsDemo() {
         <span className={styles.accentText}>
           <LoaderCircle className="spin" /> Calculando os caminhos a pé…
         </span>
-      </Demo>
-
-      <Demo name="GlassPanel + Panel" hint='variant="default | strong | dark" · Panel = popover nativo'>
-        <div className={styles.glassStage}>
-          <GlassPanel className={styles.demoPanel}>default</GlassPanel>
-          <GlassPanel variant="strong" className={styles.demoPanel}>strong</GlassPanel>
-          <GlassPanel variant="dark" className={styles.demoPanel}>dark</GlassPanel>
-          <Button variant="glass" popoverTarget="demo-panel">
-            Abrir Panel
-          </Button>
-        </div>
-        <Panel id="demo-panel" title="Painel de exemplo" subtitle="Fecha com Esc, clicando fora ou no X">
-          <p>Conteúdo do painel. Abre e fecha sem nenhum JavaScript nosso.</p>
-        </Panel>
       </Demo>
     </div>
   );

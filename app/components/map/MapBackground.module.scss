@@ -1,9 +1,9 @@
 @use "abstracts" as *;
 
 .root {
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: -10; // atrás de todo o conteúdo
+  z-index: -1; // atrás de todo o conteúdo
   overflow: hidden;
   pointer-events: none;
 }

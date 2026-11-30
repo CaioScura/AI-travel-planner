@@ -12,6 +12,7 @@ $palette: (
   "green-600": #188038,
   "amber-600": #d97706,
   "amber-700": #b45309,
+  "sand-50": #f7f6f3,
   "gray-50": #f8f9fa,
   "gray-100": #f1f3f4,
   "gray-300": #dadce0,
@@ -24,6 +25,7 @@ $palette: (
 
 
 $colors: (
+  "paper": map.get($palette, "sand-50"), // fundo "papel" das seções da landing
   "bg": map.get($palette, "gray-100"),
   "surface": map.get($palette, "white"),
   "surface-muted": map.get($palette, "gray-50"),

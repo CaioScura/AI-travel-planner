@@ -1,23 +1,38 @@
-import { MapBackground } from "@/app/components/map/MapBackground";
 import { NavBar } from "@/app/components/landing/NavBar";
 import { Hero } from "@/app/components/landing/Hero";
-import { HowItWorksPanel } from "@/app/components/landing/HowItWorksPanel";
-import { ExamplePanel } from "@/app/components/landing/ExamplePanel";
-
+import styles from "./page.module.scss";
+import { Footer } from "../components/landing/Footer";
+import { Section } from "../components/landing/Section";
 
 export default function Home() {
   return (
-    <>
-      <MapBackground/>
+    <div className={styles.page}>
       <NavBar />
 
       <main>
-        <Hero/>
+        <Hero />
+
+        <Section id="como-funciona" eyebrow="Como funciona" title="Três paradas até o seu roteiro">
+          {/* L5: a linha com as 3 paradas e os cartões */}
+        </Section>
+
+        <Section id="exemplo" eyebrow="Exemplo" title="Barcelona em 5 dias, do jeito que a gente montaria">
+          {/* L6: os dias e o mini mapa */}
+        </Section>
+
+        <Section
+          id="roteiros"
+          eyebrow="Roteiros prontos"
+          title="Pegue um bilhete e ajuste"
+          aside="Comece de um roteiro pronto e mude o que quiser."
+        >
+          {/* L3: os 4 bilhetes */}
+        </Section>
+
+        {/* L4: o CTA final ("Sua próxima viagem começa no mapa.") */}
       </main>
 
-      {/* painéis abertos pelos links da navbar */}
-      <HowItWorksPanel />
-      <ExamplePanel />
-    </>
+      <Footer />
+    </div>
   );
 }
