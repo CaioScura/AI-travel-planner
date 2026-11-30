@@ -1,59 +1,65 @@
 @use "abstracts" as *;
 
+// ---------- casca ----------
+.ticket {
+  // tema e tamanho em variáveis: data-tone e data-size só trocam os valores
+  --ticket-bg: #{color(surface)};
+  --ticket-fg: #{color(text)};
+  --ticket-muted: #{color(text-muted)};
+  --ticket-line: rgb(0 0 0 / 0.1);
+  --ticket-pad: #{space(6)}; // espaçamento interno
+  --ticket-stub: 17rem; // largura do canhoto no desktop
 
-.ticket{
-    --ticket-bg: #{color(surface)};
-    --ticket-fg: #{color(text)};
-    --ticket-muted: #{color(text-muted)};
-    --ticket-line: rgb(0 0 0 / 0.1);
+  display: grid;
+  border-radius: rem(20);
+  background: var(--ticket-bg);
+  color: var(--ticket-fg);
+  text-align: left;
+  box-shadow:
+    0 1px 3px rgb(60 64 67 / 0.12),
+    0 24px 60px -24px rgb(60 64 67 / 0.35);
 
-    display: grid;
-    border-radius: rem(20);
-    background: var(--ticket-bg);
-    color: var(--ticket-fg);
-    text-align: left;
-    box-shadow:
-        0 1px 3px rgb(60 64 67 / 0.12),
-        0 24px 60px -24px rgb(60 64 67 / 0.35);
+  @include up(md) {
+    --ticket-pad: #{space(8)};
+    grid-template-columns: 1fr var(--ticket-stub); // parte principal + canhoto
+  }
 
-    @include up(md) {
-        grid-template-columns: 1fr 17rem; // parte principal + canhoto
-    }
-
-    &[data-tone="dark"] {
+  &[data-tone="dark"] {
     --ticket-bg: #{color(text)};
     --ticket-fg: #{color(surface)};
     --ticket-muted: #{alpha(surface, 60%)};
     --ticket-line: rgb(255 255 255 / 0.18);
   }
 
-
-  .main {
-  padding: space(6);
-
-  @include up(md) {
-    padding: space(8);
+  // bilhete compacto: menos espaço e canhoto mais estreito.
+  // .ticket[data-size] é mais específico que .ticket, então vence até o up(md) acima
+  &[data-size="sm"] {
+    --ticket-pad: #{space(5)};
+    --ticket-stub: 11rem;
   }
+} // ← o .ticket fecha AQUI
+
+.main {
+  padding: var(--ticket-pad);
 }
 
+// ---------- canhoto ----------
 .stub {
-  position: relative; 
+  position: relative; // referência para os furos (position: absolute)
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: space(6);
-  padding: space(6);
-  border-top: 2px dashed var(--ticket-line); //no mobile fica embaixo
+  padding: var(--ticket-pad);
+  border-top: 2px dashed var(--ticket-line); // no mobile fica embaixo
 
   @include up(md) {
-    padding: space(8);
     border-top: 0;
-    border-left: 2px dashed var(--ticket-line); //no desktop fica do lado
+    border-left: 2px dashed var(--ticket-line); // no desktop fica do lado
   }
 }
 
-
-//os furos do bilhete
+// os furos do bilhete: a cor vem de quem usa (--ticket-hole), imitando o fundo
 .notch {
   position: absolute;
   left: rem(-13);
@@ -70,7 +76,6 @@
   &[data-side="top"] { top: calc(-1 * #{space(3)}); }
   &[data-side="bottom"] { bottom: calc(-1 * #{space(3)}); }
 }
-
 
 // ---------- campos ----------
 .field {
@@ -89,6 +94,3 @@
   margin-top: space(1);
   font-size: rem(17);
 }
-
-}
-

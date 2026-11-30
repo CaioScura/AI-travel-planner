@@ -3,6 +3,7 @@ import { Hero } from "@/app/components/landing/Hero";
 import styles from "./page.module.scss";
 import { Footer } from "../components/landing/Footer";
 import { Section } from "../components/landing/Section";
+import { ReadyTrips } from "@/app/components/landing/ReadyTrips";
 
 export default function Home() {
   return (
@@ -26,7 +27,8 @@ export default function Home() {
           title="Pegue um bilhete e ajuste"
           aside="Comece de um roteiro pronto e mude o que quiser."
         >
-          {/* L3: os 4 bilhetes */}
+          <ReadyTrips />
+          
         </Section>
 
         {/* L4: o CTA final ("Sua próxima viagem começa no mapa.") */}

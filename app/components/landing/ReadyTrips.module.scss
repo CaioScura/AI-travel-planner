@@ -1,0 +1,50 @@
+@use "abstracts" as *;
+
+// 1 coluna no mobile/tablet, 2 colunas em telas grandes
+.grid {
+  display: grid;
+  gap: space(6);
+
+  @include up(lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+// o bilhete estica até a altura do vizinho da mesma linha
+.ticket {
+  height: 100%;
+}
+
+.city {
+  display: inline-block; // a linha colorida fica do tamanho do nome
+  padding-bottom: space(1);
+  border-bottom: 2px solid var(--trip-color);
+  @include text("2xl");
+  font-weight: weight("semibold");
+}
+
+.country {
+  margin-top: space(1);
+  font-size: rem(13);
+  color: color(text-muted);
+}
+
+// Duração e Ritmo lado a lado, com linha fina em cima
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: space(4);
+  margin-top: space(5);
+  padding-top: space(4);
+  border-top: 1px solid rgb(0 0 0 / 0.07);
+}
+
+.link {
+  align-self: flex-start; // não estica na largura do canhoto
+  color: var(--trip-color);
+
+  svg {
+    width: space(4);
+    height: space(4);
+  }
+}

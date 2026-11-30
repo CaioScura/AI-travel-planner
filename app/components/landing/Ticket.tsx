@@ -1,17 +1,19 @@
 import type { ReactNode } from "react";
+import { cn } from "@/app/lib/cn";
 import styles from "./Ticket.module.scss";
 
 type TicketProps = {
-  children: ReactNode;
-  stub: ReactNode;
+  children: ReactNode; // parte principal do bilhete
+  stub: ReactNode; // conteúdo do canhoto
   tone?: "light" | "dark";
+  size?: "md" | "sm"; // sm = compacto (Roteiros prontos)
   className?: string;
 };
 
-
-export function Ticket({ children, stub, tone = "light", className }: TicketProps) {
+// "casca" do bilhete: parte principal + linha picotada + canhoto com furos
+export function Ticket({ children, stub, tone = "light", size = "md", className }: TicketProps) {
   return (
-    <div className={[styles.ticket, className].filter(Boolean).join(" ")} data-tone={tone}>
+    <div className={cn(styles.ticket, className)} data-tone={tone} data-size={size}>
       <div className={styles.main}>{children}</div>
 
       <div className={styles.stub}>
@@ -23,7 +25,7 @@ export function Ticket({ children, stub, tone = "light", className }: TicketProp
   );
 }
 
-//rotulo pequeno em cima de cada campo
+// rótulo pequeno em cima de cada campo (DE, PARA, QUANDO...)
 export function TicketField({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className={styles.field}>

@@ -92,3 +92,12 @@ export const sampleItinerary: { label: string; area: string; stops: ItinerarySto
     ],
   },
 ];
+
+
+// ROTEIROS PRONTOS
+export const readyTrips = [
+  { city: "Barcelona", country: "Espanha", days: 5, pace: "Equilibrado", likes: "Gaudí, tapas, praia", color: "#e8590c" },
+  { city: "Buenos Aires", country: "Argentina", days: 4, pace: "Tranquilo", likes: "Parrilla, tango, livrarias", color: "#1971c2" },
+  { city: "Rio de Janeiro", country: "Brasil", days: 4, pace: "Intenso", likes: "Praias, trilhas, samba", color: "#2f9e44" },
+  { city: "Tóquio", country: "Japão", days: 7, pace: "Intenso", likes: "Templos, ramen, neon", color: "#c2255c" },
+];
