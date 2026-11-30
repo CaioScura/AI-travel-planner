@@ -9,9 +9,13 @@
 // mesma "caixa" das seções (largura máxima, centralizada, padding lateral)
 // + flex: marca à esquerda, links/créditos à direita; quebra linha no celular
 .container {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: space(6);
+  display: flex;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: space(5);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: space(6);
 }
 
 
