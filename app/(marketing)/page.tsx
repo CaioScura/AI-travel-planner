@@ -4,6 +4,7 @@ import styles from "./page.module.scss";
 import { Footer } from "../components/landing/Footer";
 import { Section } from "../components/landing/Section";
 import { ReadyTrips } from "@/app/components/landing/ReadyTrips";
+import { FinalTicket } from "../components/landing/FinalTicket";
 
 export default function Home() {
   return (
@@ -28,10 +29,10 @@ export default function Home() {
           aside="Comece de um roteiro pronto e mude o que quiser."
         >
           <ReadyTrips />
-          
+
         </Section>
 
-        {/* L4: o CTA final ("Sua próxima viagem começa no mapa.") */}
+        <FinalTicket/>
       </main>
 
       <Footer />

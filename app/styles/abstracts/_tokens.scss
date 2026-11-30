@@ -12,6 +12,10 @@ $palette: (
   "green-600": #188038,
   "amber-600": #d97706,
   "amber-700": #b45309,
+
+  "yellow-300": #fde047,
+  "yellow-400": #facc15,
+
   "sand-50": #f7f6f3,
   "gray-50": #f8f9fa,
   "gray-100": #f1f3f4,
@@ -44,6 +48,9 @@ $colors: (
   "success": map.get($palette, "green-600"),
   "warning": map.get($palette, "amber-700"), // texto de alerta
   "attention": map.get($palette, "amber-600"), // ícone/fundo de aviso
+
+  "highlight": map.get($palette, "yellow-400"), // botão amarelo do ticket final
+  "highlight-hover": map.get($palette, "yellow-300"),
 );
 
 
