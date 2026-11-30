@@ -1,39 +1,66 @@
 @use "abstracts" as *;
 
-// a faixa da seção inteira
-// - espaço em cima e embaixo (padding-block); um pouco mais a partir do tablet: @include up(md)
-// - uma linha fina separando da seção de cima (border-top, preto bem transparente)
-// - scroll-margin-top: quanto "parar antes" ao chegar pela âncora (a navbar fixa tem ~72px)
+
 .section {
+    padding-block: space(20);
+    border-top: 1px solid rgb(0 0 0 / 0.06);
+    scroll-margin-top: space(20);
+
+    //tablet
+    @include up(md) {
+    padding-block: space(24);
+    }
 }
 
-// a "caixa" centralizada do conteúdo
-// - largura máxima (~72rem), centralizada (margin-inline: auto)
-// - respiro nas laterais para o celular (padding-inline)
+
 .container {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: space(5);
 }
 
-// eyebrow + título à esquerda, "aside" à direita (só na seção Roteiros prontos)
-// - flex, quebrando linha no celular (flex-wrap)
-// - alinhados por baixo (align-items: flex-end) e separados (justify-content: space-between)
-// - espaço até o conteúdo da seção (margin-bottom)
+
 .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: space(3) space(8);
+    margin-bottom: space(10);
 }
 
-// "······ COMO FUNCIONA"
-// - texto pequeno (11px), semibold, MAIÚSCULAS (text-transform), letras espaçadas (letter-spacing)
-// - a linha pontilhada azul vem de um ::before (content: "", largura fixa, border-top dotted)
-// - flex + gap para alinhar a linha com o texto
+// COMO FUNCIONA
 .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    font-size: rem(11);
+    font-weight: weight("semibold");
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: color(text-muted);
+    
+    &::before {
+        content: "";
+        width: space(6);
+        border-top: 3px dotted color(accent);
+    }
 }
 
 // título grande da seção
-// - tamanho que acompanha a tela: font-size: clamp(mínimo, vw, máximo)
-// - semibold, line-height curto (~1.1), letter-spacing negativo (as letras "abraçam")
 .title {
+    margin-top: space(2);
+    font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+    font-weight: weight("semibold");
+    line-height: 1.1;
+    letter-spacing: -0.03em;
 }
 
-// texto opcional da direita ("Comece de um roteiro pronto...")
-// - largura máxima (para não virar uma linha enorme), cor secundária
+
+// texto opcional da direita
 .aside {
+    max-width: 22rem;
+    font-size: rem(15);
+    color: color(text-muted);
 }
+
