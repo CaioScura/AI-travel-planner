@@ -1,8 +1,3 @@
-import {
-    MessageSquareText,
-    Sparkles,
-    SlidersHorizontal,
-  type LucideIcon } from "lucide-react";
 
 export const siteConfig = {
   name: "Kamino",
@@ -29,21 +24,24 @@ export const heroTrip = {
 };
 
 
-export const steps: { title: string; text: string; icon: LucideIcon }[] = [
+export const steps = [
   {
-    title: "Conte sua viagem",
-    text: "Destino, datas, ritmo e o que você curte. Do jeito que você falaria com um amigo.",
-    icon: MessageSquareText,
+    title: "Preencha o bilhete",
+    text: "Para onde, quando, com quem e o que você curte. Escreva do seu jeito.",
+    color: "#1a73e8", // azul
+    onColor: "#ffffff", // cor do número dentro da bolinha
   },
   {
-    title: "A IA monta o roteiro",
-    text: "Paradas organizadas por dia, na ordem que faz sentido, com tempo de deslocamento entre elas.",
-    icon: Sparkles,
+    title: "A gente monta o roteiro",
+    text: "Paradas por dia, agrupadas por bairro, na ordem que faz sentido a pé.",
+    color: "#fbbc04", // amarelo
+    onColor: "#1f1f1f", // amarelo pede número escuro
   },
   {
     title: "Ajuste no mapa",
-    text: "Arraste, troque ou remova lugares. O roteiro se recalcula na hora.",
-    icon: SlidersHorizontal,
+    text: "Troque, remova ou peça um dia mais leve. O caminho se recalcula na hora.",
+    color: "#ea4335", // vermelho
+    onColor: "#ffffff",
   },
 ];
 

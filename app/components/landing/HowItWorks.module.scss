@@ -1,0 +1,183 @@
+@use "abstracts" as *;
+
+$stop-size: space(14); // diâmetro da bolinha numerada (56px)
+
+// variações da cor de cada parada, calculadas a partir de --stop-color
+$tint: color-mix(in srgb, var(--stop-color) 12%, white); // fundo clarinho das prévias
+$ink: color-mix(in srgb, var(--stop-color) 70%, black); // texto escuro (rótulos)
+
+// ---------- lista: 3 colunas ----------
+.list {
+  display: grid;
+  gap: space(6);
+
+  @include up(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.step {
+  display: flex; // trilho em cima, card embaixo ocupando o resto
+  flex-direction: column;
+  gap: space(10);
+}
+
+// ---------- trilho ----------
+.track {
+  position: relative;
+  display: grid;
+  place-items: center; // bolinha no meio da coluna
+  height: $stop-size;
+
+  // a linha pontilhada atravessa a coluna inteira, por trás da bolinha
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0; // = left: 0 + right: 0
+    top: 50%;
+    border-top: 3px dotted var(--stop-color);
+  }
+}
+
+.stop {
+  position: relative; // fica por cima da linha
+  display: grid;
+  place-items: center;
+  width: $stop-size;
+  height: $stop-size;
+  border-radius: radius("full");
+  background: var(--stop-color);
+  color: var(--stop-on-color);
+  @include text("xl", "semibold");
+  box-shadow: 0 0 0 space(2) color(paper); // anel da cor do fundo: "corta" a linha
+}
+
+// bolinha de partida (só na 1ª coluna)
+.start {
+  position: absolute;
+  left: 0;
+  width: space(4);
+  height: space(4);
+  border-radius: radius("full");
+  background: var(--stop-color);
+  // duas sombras: um anel da cor do fundo + o halo azul transparente
+  box-shadow:
+    0 0 0 3px color(paper),
+    0 0 0 space(2) color-mix(in srgb, var(--stop-color) 25%, transparent);
+
+  // onda que sai da bolinha e some, repetindo (efeito "piscando")
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--stop-color);
+    animation: var(--animate-pulse-ring);
+  }
+}
+
+// "K" do Kamino no fim da linha (só na última coluna)
+.end {
+  position: absolute;
+  right: 0;
+  padding-left: space(1);
+  background: color(paper); // esconde a linha atrás da logo
+}
+
+// ---------- card ----------
+.card {
+  flex: 1; // os 3 cards ficam da mesma altura
+  display: flex;
+  flex-direction: column;
+  padding: space(8);
+  border-radius: radius("3xl");
+  background: color(surface);
+}
+
+.eyebrow {
+  font-size: rem(12);
+  font-weight: weight("semibold");
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $ink;
+}
+
+.title {
+  margin-top: space(2);
+  @include text("2xl", "semibold");
+  letter-spacing: -0.02em;
+}
+
+.text {
+  margin-top: space(3);
+  color: color(text-muted);
+}
+
+.preview {
+  margin-top: auto; // empurra a prévia para o pé do card
+  padding-top: space(8);
+}
+
+// ---------- prévia 1: bilhete resumido ----------
+.ticket {
+  display: flex;
+  align-items: center;
+  gap: space(3);
+  padding: space(3) space(4);
+  border-radius: radius("xl");
+  background: $tint;
+}
+
+.ticketLabel {
+  font-size: rem(11);
+  font-weight: weight("semibold");
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $ink;
+}
+
+.ticketMeta {
+  margin-left: auto; // joga para a direita
+  color: color(text-muted);
+}
+
+// ---------- prévia 2: paradas ----------
+.plan {
+  display: grid;
+  gap: space(2);
+  padding: space(3) space(4);
+  border-radius: radius("xl");
+  background: $tint;
+
+  li {
+    display: flex;
+    gap: space(5);
+  }
+}
+
+.time {
+  font-variant-numeric: tabular-nums; // números com a mesma largura
+  color: color(text-muted);
+}
+
+// ---------- prévia 3: conversa ----------
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+}
+
+.ask {
+  align-self: flex-end; // balão do usuário, à direita
+  padding: space(2) space(4);
+  border-radius: radius("lg");
+  background: var(--stop-color);
+  color: var(--stop-on-color);
+}
+
+.answer {
+  align-self: flex-start; // resposta, à esquerda
+  padding: space(2) space(4);
+  border-radius: radius("lg");
+  background: $tint;
+}
