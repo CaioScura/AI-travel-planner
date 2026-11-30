@@ -6,6 +6,9 @@ import { Section } from "../components/landing/Section";
 import { ReadyTrips } from "@/app/components/landing/ReadyTrips";
 import { FinalTicket } from "../components/landing/FinalTicket";
 import { HowItWorks } from "@/app/components/landing/HowItWorks";
+import { ExampleDays } from "@/app/components/landing/ExampleDays";
+import { ExampleMap } from "@/app/components/landing/ExampleMap";
+import { exampleRequest } from "@/app/lib/content";
 
 export default function Home() {
   return (
@@ -19,8 +22,14 @@ export default function Home() {
           <HowItWorks />
         </Section>
 
-        <Section id="exemplo" eyebrow="Exemplo" title="Barcelona em 5 dias, do jeito que a gente montaria">
-          {/* L6: os dias e o mini mapa */}
+        <Section
+          id="exemplo"
+          eyebrow="Exemplo"
+          title="Barcelona em 5 dias, do jeito que a gente montaria"
+          aside={exampleRequest}
+          media={<ExampleMap />}
+        >
+          <ExampleDays />
         </Section>
 
         <Section

@@ -38,20 +38,43 @@ const DIAGONAL = "M-20 560 L1620 160";
 // litoral: o mar fica embaixo
 const COAST = "M-20 795 C300 775 600 785 900 790 S1400 740 1620 728";
 
-// curvas suaves: em cada parada, as alças de entrada e saída ficam alinhadas (sem "bico")
-const ROUTE =
-  "M200 622 C236 504 243 313 333 322 C683 357 1135 718 1310 622 C1415 564 1389 427 1411 277";
-
-// trecho pontilhado: a chegada vindo da origem
-const ARRIVAL = "M200 622 C170 720 110 850 -10 950";
-
 // dia 1 do roteiro de exemplo (Eixample)
 const STOPS = [
-  { x: 200, y: 622, n: 1, time: "09:00", name: "Sagrada Família", color: "#0d8070", side: "right" },
-  { x: 333, y: 322, n: 2, time: "11:30", name: "La Pedrera", color: "#0d8070", side: "left" },
-  { x: 1310, y: 622, n: 3, time: "12:30", name: "Casa Batlló", color: "#0d8070", side: "right" },
-  { x: 1411, y: 277, n: 4, time: "14:00", name: "Can Solé", color: "#e8710a", side: "right" },
+  { n: 1, time: "09:00", name: "Sagrada Família", color: "#0d8070" },
+  { n: 2, time: "11:30", name: "La Pedrera", color: "#0d8070" },
+  { n: 3, time: "12:30", name: "Casa Batlló", color: "#0d8070" },
+  { n: 4, time: "14:00", name: "Can Solé", color: "#e8710a" },
 ] as const;
+
+type Pin = { x: number; y: number; side: "left" | "right" };
+
+// o mesmo mapa em dois enquadramentos:
+// page = fundo da landing (paradas nas bordas, longe do texto do centro)
+// card = cartão do Exemplo (recorte do centro com zoom, paradas mais juntas)
+// nas rotas, as curvas são suaves: em cada parada as alças de entrada e saída ficam alinhadas
+const LAYOUTS: Record<"page" | "card", { viewBox: string; route: string; arrival?: string; pins: Pin[] }> = {
+  page: {
+    viewBox: "0 0 1600 1000",
+    route: "M200 622 C236 504 243 313 333 322 C683 357 1135 718 1310 622 C1415 564 1389 427 1411 277",
+    arrival: "M200 622 C170 720 110 850 -10 950", // trecho pontilhado: a chegada vindo da origem
+    pins: [
+      { x: 200, y: 622, side: "right" },
+      { x: 333, y: 322, side: "left" },
+      { x: 1310, y: 622, side: "right" },
+      { x: 1411, y: 277, side: "right" },
+    ],
+  },
+  card: {
+    viewBox: "420 60 760 840",
+    route: "M560 640 C560 520 600 330 630 300 C750 180 920 710 980 620 C1020 560 1070 380 1080 300",
+    pins: [
+      { x: 560, y: 640, side: "right" },
+      { x: 630, y: 300, side: "left" },
+      { x: 980, y: 620, side: "right" },
+      { x: 1080, y: 300, side: "left" },
+    ],
+  },
+};
 
 //contorno branco nos rótulos
 const labelHalo = {
@@ -61,12 +84,15 @@ const labelHalo = {
   strokeLinejoin: "round" as const,
 };
 
-export function MapBackground(){
+// embedded: dentro de um cartão (ex.: seção Exemplo), em vez de fundo da página
+export function MapBackground({ embedded = false }: { embedded?: boolean }){
+    const layout = LAYOUTS[embedded ? "card" : "page"];
+
     return(
-        <div aria-hidden className={styles.root}>
+        <div aria-hidden className={styles.root} data-embedded={embedded || undefined}>
             <svg
             className={styles.svg}
-            viewBox="0 0 1600 1000"
+            viewBox={layout.viewBox}
             preserveAspectRatio="xMidYMid slice"
             xmlns="http://www.w3.org/2000/svg"
             >
@@ -101,19 +127,22 @@ export function MapBackground(){
                 <text x="1040" y="880" fill={COLORS.waterLabel} fontSize="19" fontStyle="italic" letterSpacing="8">Mar Mediterrani</text>
 
                 {/* 6. Chegada pontilhada + rota "desenhada" na entrada */}
-                <path d={ARRIVAL} stroke={COLORS.route} strokeWidth="4" strokeDasharray="0.1 11" strokeLinecap="round" fill="none" />
+                {layout.arrival && (
+                    <path d={layout.arrival} stroke={COLORS.route} strokeWidth="4" strokeDasharray="0.1 11" strokeLinecap="round" fill="none" />
+                )}
                 <path
-                    d={ROUTE} pathLength={1} strokeDasharray="1"
+                    d={layout.route} pathLength={1} strokeDasharray="1"
                     className={styles.route}
                     stroke={COLORS.route} strokeWidth="5" strokeLinecap="round" fill="none"
                 />
 
                 {/* 7. Paradas numeradas com horário */}
                 {STOPS.map((s, i) => {
+                    const pin = layout.pins[i];
                     const labelWidth = 22 + (s.time.length + 1 + s.name.length) * 7.4;
-                    const labelX = s.side === "right" ? 34 : -34 - labelWidth;
+                    const labelX = pin.side === "right" ? 34 : -34 - labelWidth;
                     return (
-                    <g key={s.n} transform={`translate(${s.x} ${s.y})`}>
+                    <g key={s.n} transform={`translate(${pin.x} ${pin.y})`}>
                         <g className={styles.pin}
                         style={{ animationDelay: `${1 + i * 0.6}s`, transformBox: "fill-box", transformOrigin: "center" }}>
                         <rect x={labelX} y="-16" width={labelWidth} height="32" rx="7" fill="#ffffff" opacity="0.92" />
@@ -129,9 +158,13 @@ export function MapBackground(){
                 })}
             </svg>
 
-            {/* Véus para dar leitura ao texto */}
-            <div className={styles.veil} />
-            <div className={styles.veilMobile} />
+            {/* Véus para dar leitura ao texto (só no fundo da página) */}
+            {!embedded && (
+                <>
+                    <div className={styles.veil} />
+                    <div className={styles.veilMobile} />
+                </>
+            )}
         </div>
     );
 }

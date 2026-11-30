@@ -6,6 +6,12 @@
   z-index: -1; // atrás de todo o conteúdo
   overflow: hidden;
   pointer-events: none;
+
+  // dentro de um cartão: ocupa só o cartão
+  &[data-embedded] {
+    position: absolute;
+    z-index: auto;
+  }
 }
 
 .svg {
