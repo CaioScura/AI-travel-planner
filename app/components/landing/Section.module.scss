@@ -64,3 +64,32 @@
     color: color(text-muted);
 }
 
+
+// ---------- layout de 2 colunas (quando tem media) ----------
+.container[data-split] {
+  @include up(lg) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); // texto | mapa
+    gap: space(12);
+  }
+
+  // cabeçalho empilhado: o aside vai para baixo do título
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: space(8);
+  }
+
+  .aside {
+    max-width: 34rem;
+    font-size: rem(17);
+  }
+}
+
+.media {
+  margin-top: space(10); // no mobile o mapa fica embaixo da lista
+
+  @include up(lg) {
+    margin-top: 0;
+  }
+}

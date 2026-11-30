@@ -47,49 +47,67 @@ export const steps = [
 
 
 
-//EXEMPLO
-export type TravelMode = "walk" | "transit" | "car";
-
-export type ItineraryStop = {
+// EXEMPLO (seção "Barcelona em 5 dias")
+export type ExampleStop = {
   time: string;
   name: string;
-  note: string;
-  //proxima parada
-  next?: { mode: TravelMode; minutes: number };
+  next: string; // como chegar na próxima parada (ou o que fazer, na última)
+  transit?: boolean; // true = transporte público (fica destacado)
 };
 
-export const sampleItinerary: { label: string; area: string; stops: ItineraryStop[] }[] = [
+export type ExampleDay = {
+  label: string;
+  area: string;
+  summary: string; // aparece com o dia fechado
+  details: string; // aparece com o dia aberto
+  stops: ExampleStop[];
+};
+
+export const exampleRequest =
+  'Pedido: "5 dias em Barcelona, casal, curte comida local e museus, orçamento médio".';
+
+export const exampleDays: ExampleDay[] = [
   {
     label: "Dia 1",
-    area: "Bairro Gótico e El Born",
+    area: "Eixample",
+    summary: "4 paradas · metrô",
+    details: "3,2 km a pé · ~€60",
     stops: [
-      { time: "09:00", name: "Mercat de la Boqueria", note: "Café da manhã com sucos e frutas frescas", next: { mode: "walk", minutes: 8 } },
-      { time: "10:00", name: "Catedral de Barcelona", note: "Suba ao terraço para ver os telhados", next: { mode: "walk", minutes: 10 } },
-      { time: "11:30", name: "Museu Picasso", note: "Compre o ingresso online", next: { mode: "walk", minutes: 5 } },
-      { time: "13:30", name: "El Xampanyet", note: "Almoço — tapas e cava da casa" },
+      { time: "09:00", name: "Sagrada Família", next: "metrô L5", transit: true },
+      { time: "11:30", name: "La Pedrera", next: "6 min a pé" },
+      { time: "12:30", name: "Casa Batlló", next: "metrô L3", transit: true },
+      { time: "14:00", name: "Can Solé", next: "almoço" },
     ],
   },
   {
     label: "Dia 2",
-    area: "Eixample",
+    area: "Gótico e El Born",
+    summary: "4 paradas",
+    details: "2,4 km a pé · ~€45",
     stops: [
-      { time: "09:00", name: "Sagrada Família", note: "Reserve horário de entrada", next: { mode: "transit", minutes: 15 } },
-      { time: "11:30", name: "Casa Batlló", note: "A fachada já vale a parada", next: { mode: "walk", minutes: 6 } },
-      { time: "12:45", name: "La Pedrera", note: "Não perca o terraço das chaminés", next: { mode: "walk", minutes: 8 } },
-      { time: "14:00", name: "Cervecería Catalana", note: "Almoço — chegue cedo, não aceita reserva" },
+      { time: "09:00", name: "Mercat de la Boqueria", next: "8 min a pé" },
+      { time: "10:00", name: "Catedral de Barcelona", next: "10 min a pé" },
+      { time: "11:30", name: "Museu Picasso", next: "5 min a pé" },
+      { time: "13:30", name: "El Xampanyet", next: "almoço" },
     ],
   },
   {
     label: "Dia 3",
-    area: "Montjuïc e Barceloneta",
+    area: "Montjuïc",
+    summary: "4 paradas · teleférico",
+    details: "2,8 km a pé · ~€50",
     stops: [
-      { time: "09:30", name: "Castelo de Montjuïc", note: "Vista do porto e da cidade", next: { mode: "walk", minutes: 15 } },
-      { time: "11:00", name: "Fundació Joan Miró", note: "Jardim de esculturas no terraço", next: { mode: "transit", minutes: 20 } },
-      { time: "13:30", name: "La Cova Fumada", note: "Almoço — prove a bomba, criada ali", next: { mode: "walk", minutes: 8 } },
-      { time: "16:30", name: "Praia da Barceloneta", note: "Fim de tarde à beira-mar" },
+      { time: "09:30", name: "Castelo de Montjuïc", next: "15 min a pé" },
+      { time: "11:00", name: "Fundació Joan Miró", next: "teleférico", transit: true },
+      { time: "13:30", name: "La Cova Fumada", next: "8 min a pé" },
+      { time: "16:30", name: "Praia da Barceloneta", next: "pôr do sol" },
     ],
   },
 ];
+
+// os dias que não aparecem na lista
+export const exampleMore = { label: "+ 2 dias", areas: "Gràcia · Sitges" };
+
 
 
 // ROTEIROS PRONTOS

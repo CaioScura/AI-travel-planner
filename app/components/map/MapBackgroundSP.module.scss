@@ -1,0 +1,41 @@
+@use "abstracts" as *;
+
+.root {
+  position: absolute;
+  inset: 0;
+  z-index: -1; // atrás de todo o conteúdo
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+}
+
+// a rota "se desenha" (pathLength=1 + dasharray=1 no SVG)
+.route {
+  animation: var(--animate-route-draw);
+}
+
+// pins caem um depois do outro (atraso vem do style)
+.pin {
+  animation: var(--animate-pin-drop);
+}
+
+// véus para o texto ficar legível em cima do mapa
+.veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 45% at 50% 42%, rgb(243 242 239 / 0.75), transparent);
+}
+
+.veilMobile {
+  position: absolute;
+  inset: 0;
+  background: rgb(243 242 239 / 0.55);
+
+  @include up(md) {
+    display: none;
+  }
+}

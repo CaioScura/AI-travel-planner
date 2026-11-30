@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
-import { siteConfig, steps, sampleItinerary } from "@/app/lib/content";
+import { siteConfig, steps, exampleDays } from "@/app/lib/content";
 import styles from "./HowItWorks.module.scss";
 
 // ---------- prévias (mini telas no pé de cada card) ----------
@@ -18,7 +18,8 @@ function TicketPreview() {
 
 // parada 2: as primeiras paradas do Dia 2 do exemplo
 function PlanPreview() {
-  const stops = sampleItinerary[1].stops.slice(0, 3);
+  const stops = exampleDays[0].stops.slice(0, 3);
+  
   return (
     <ol className={styles.plan}>
       {stops.map((stop) => (
