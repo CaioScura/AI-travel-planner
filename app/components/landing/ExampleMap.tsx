@@ -8,7 +8,9 @@ export function ExampleMap() {
   return (
     <Reveal className={styles.reveal}>
       <figure className={styles.map}>
-        <MapBackground />
+        
+        <MapBackground playOnView />
+        
         <figcaption className={styles.badge}>{exampleDays[0].label} no mapa</figcaption>
       </figure>
     </Reveal>
