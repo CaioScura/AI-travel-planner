@@ -1,21 +1,34 @@
 @use "abstracts" as *;
 
-// celular: mapa em cima, painel embaixo | tablet+: mapa à esquerda, painel à direita
+// celular: mapa em cima, painel embaixo
+// tablet+: mapa na tela toda, painel por cima, colado à direita
 .hero {
+  --panel-width: clamp(22rem, 32vw, 28rem);
+  --panel-pad: #{space(6)};
+
+  position: relative;
   display: grid;
   min-height: 100svh;
 
   @include up(md) {
-    grid-template-columns: minmax(0, 1fr) clamp(22rem, 32vw, 28rem);
+    --panel-pad: #{space(8)};
+    grid-template-columns: minmax(0, 1fr) var(--panel-width);
   }
 }
 
-// ---------- coluna do mapa ----------
+// ---------- mapa ----------
 .map {
   position: relative; // o MapBackground ocupa este espaço todo
   isolation: isolate;
   min-height: 55svh;
   overflow: hidden;
+
+  // tablet+: fica atrás de tudo, ocupando a tela inteira
+  @include up(md) {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+  }
 }
 
 // cartão da logo, flutuando no canto do mapa
@@ -36,31 +49,39 @@
   background: color(surface);
   box-shadow: shadow(xs);
 
+  // tablet+: o painel cobre a direita, então a bússola fica antes dele
+  @include up(md) {
+    right: calc(var(--panel-width) + #{space(4)});
+  }
+
   svg {
     width: space(9);
     height: space(9);
   }
 }
 
-// ---------- coluna do bilhete ----------
-// fundo "papel": os furos do bilhete usam essa mesma cor e parecem recortes
+// ---------- painel ----------
 .panel {
+  position: relative; // fica por cima do mapa
   display: flex;
-  // padding: space(4);
-  background: color(paper);
+  flex-direction: column;
+  padding: var(--panel-pad);
+  border-radius: rem(20) rem(20) 0 0; // celular: cantos de cima
+  background: color(surface);
+  box-shadow: 0 -8px 32px -16px rgb(60 64 67 / 0.3);
+
+  @include up(md) {
+    grid-column: 2;
+    border-radius: rem(20) 0 0 rem(20); // tablet+: cantos do lado do mapa
+    box-shadow: -8px 0 32px -16px rgb(60 64 67 / 0.3);
+  }
 }
 
-.form {
-  display: flex;
+// parte de cima: links, título e campos (estica e empurra o botão para baixo)
+.top {
   flex: 1;
 }
 
-// o bilhete estica na altura toda da coluna
-.ticket {
-  flex: 1;
-}
-
-// parte de cima do bilhete: links, título e campos
 .nav {
   display: flex;
   justify-content: flex-end;
@@ -77,7 +98,6 @@
   }
 }
 
-// título + campos, logo abaixo dos links
 .content {
   margin-top: space(10);
 }
@@ -101,6 +121,7 @@
   grid-template-columns: 1fr 1fr; // "Quando" e "Quem" lado a lado
   gap: space(4) space(3);
   margin-top: space(8);
+  padding-bottom: space(8);
 }
 
 .field {
@@ -112,11 +133,10 @@
     grid-column: 1 / -1;
   }
 
-  // mesmo estilo dos rótulos do bilhete (Ticket)
   span {
     font-size: rem(11);
     font-weight: weight("semibold");
-    color: var(--ticket-muted);
+    color: color(text-muted);
   }
 
   input {
@@ -137,17 +157,25 @@
   }
 }
 
-// ---------- canhoto: botão + legenda ----------
+// ---------- parte de baixo: linha tracejada + botão + legenda ----------
+.bottom {
+  display: grid;
+  gap: space(8);
+  // a linha tracejada vai de uma borda à outra do painel
+  margin-inline: calc(-1 * var(--panel-pad));
+  padding: var(--panel-pad) var(--panel-pad) 0;
+  border-top: 2px dashed rgb(0 0 0 / 0.1);
+}
+
 .cta {
   border-radius: radius("lg"); // ajusta o Button (pílula → cantos arredondados)
 }
 
-// ---------- legenda ----------
 .legend {
   p {
     font-size: rem(11);
     font-weight: weight("semibold");
-    color: var(--ticket-muted);
+    color: color(text-muted);
   }
 
   ul {

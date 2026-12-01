@@ -3,10 +3,9 @@ import { hero, mapLegend, navLinks } from "@/app/lib/content";
 import { Button } from "@/app/components/ui/Button";
 import { LogoLink } from "@/app/components/ui/Logo";
 import { MapBackground } from "../map/MapBackground";
-import { Ticket } from "./Ticket";
 import styles from "./Hero.module.scss";
 
-// hero em 2 colunas: mapa de Barcelona | bilhete com o formulário
+// hero: mapa de Barcelona na tela toda + painel branco com o formulário à direita
 export function Hero() {
   return (
     <section className={styles.hero}>
@@ -20,47 +19,41 @@ export function Hero() {
         <Compass />
       </div>
 
-      <div className={styles.panel}>
-        {/* o form envolve o bilhete todo: os campos ficam em cima e o botão no canhoto.
-            GET para o planejador: os campos vão na URL (?destino=...&quando=...&quem=...) */}
-        <form action="/planejar" className={styles.form}>
-          <Ticket
-            orientation="vertical"
-            className={styles.ticket}
-            stub={
-              <>
-                <Button type="submit" size="lg" fullWidth className={styles.cta}>
-                  Traçar roteiro
-                </Button>
-                <Legend />
-              </>
-            }
-          >
-            <nav aria-label="Principal" className={styles.nav}>
-              {navLinks.map((l) => (
-                <a key={l.href} href={l.href}>
-                  {l.label}
-                </a>
-              ))}
-            </nav>
+      {/* painel branco: o form envolve tudo (campos em cima, botão embaixo da linha tracejada).
+          GET para o planejador: os campos vão na URL (?destino=...&quando=...&quem=...) */}
+      <form action="/planejar" className={styles.panel}>
+        <div className={styles.top}>
+          <nav aria-label="Principal" className={styles.nav}>
+            {navLinks.map((l) => (
+              <a key={l.href} href={l.href}>
+                {l.label}
+              </a>
+            ))}
+          </nav>
 
-            <div className={styles.content}>
-              <h1 className={styles.title}>
-                {hero.title[0]}
-                <br />
-                {hero.title[1]}
-              </h1>
-              <p className={styles.lead}>{hero.lead}</p>
+          <div className={styles.content}>
+            <h1 className={styles.title}>
+              {hero.title[0]}
+              <br />
+              {hero.title[1]}
+            </h1>
+            <p className={styles.lead}>{hero.lead}</p>
 
-              <div className={styles.fields}>
-                <Field label="Para onde" name="destino" defaultValue={hero.form.to} wide />
-                <Field label="Quando" name="quando" defaultValue={hero.form.when} />
-                <Field label="Quem" name="quem" defaultValue={hero.form.who} />
-              </div>
+            <div className={styles.fields}>
+              <Field label="Para onde" name="destino" defaultValue={hero.form.to} wide />
+              <Field label="Quando" name="quando" defaultValue={hero.form.when} />
+              <Field label="Quem" name="quem" defaultValue={hero.form.who} />
             </div>
-          </Ticket>
-        </form>
-      </div>
+          </div>
+        </div>
+
+        <div className={styles.bottom}>
+          <Button type="submit" size="lg" fullWidth className={styles.cta}>
+            Traçar roteiro
+          </Button>
+          <Legend />
+        </div>
+      </form>
     </section>
   );
 }
