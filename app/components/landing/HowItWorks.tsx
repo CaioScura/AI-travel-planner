@@ -61,7 +61,11 @@ export function HowItWorks() {
           {/* trilho: linha pontilhada da cor da parada, com a bolinha no meio */}
           <div aria-hidden className={styles.track}>
             {i === 0 && <span className={styles.start} />}
-            <span className={styles.stop}>{i + 1}</span>
+            
+            <Reveal delay={i * 150} effect="pop">
+              <span className={styles.stop}>{i + 1}</span>
+            </Reveal>  
+
             {i === last && <Image src={siteConfig.logo} alt="" width={20} height={29} className={styles.end} />}
           </div>
 

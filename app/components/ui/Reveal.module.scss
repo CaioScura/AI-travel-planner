@@ -1,12 +1,16 @@
 // estado inicial: invisível e um pouco abaixo
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  // o --delay vem do componente: cada item pode entrar um pouco depois do outro
+  transform: translateY(24px);//efeito up padrao
+  
   transition:
     opacity 0.7s var(--ease-out) var(--delay, 0ms),
     transform 0.7s var(--ease-out) var(--delay, 0ms);
 
+  &[data-effect="pop"] {
+    transform: scale(0.4);
+    transition-timing-function: var(--ease-spring);
+  }  
   // quando o observer marca data-visible, volta ao lugar
   &[data-visible] {
     opacity: 1;

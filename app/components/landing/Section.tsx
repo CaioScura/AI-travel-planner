@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/app/lib/cn";
 import styles from "./Section.module.scss";
+import { Reveal } from "../ui/Reveal";
 
 type SectionProps = {
   id: string;
@@ -20,15 +21,18 @@ export function Section({ id, eyebrow, title, aside, media, children, className 
       {/* data-split liga o layout de 2 colunas no SCSS */}
       <div className={styles.container} data-split={media ? "" : undefined}>
         <div>
-          <header className={styles.header}>
-            <div>
-              <h2 id={titleId} className={styles.title}>
-                {title}
-              </h2>
-            </div>
+          
+          <Reveal>
+            <header className={styles.header}>
+              <div>
+                <h2 id={titleId} className={styles.title}>
+                  {title}
+                </h2>
+              </div>
 
-            {aside && <p className={styles.aside}>{aside}</p>}
-          </header>
+              {aside && <p className={styles.aside}>{aside}</p>}
+            </header>
+          </Reveal>
 
           {children}
         </div>

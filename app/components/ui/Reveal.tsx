@@ -7,11 +7,12 @@ import styles from "./Reveal.module.scss";
 type RevealProps = {
   children: ReactNode;
   delay?: number;
+  effect?: "up" | "pop";
   className?: string;
 };
 
 // envolve qualquer conteúdo e faz ele "subir" quando entra na tela
-export function Reveal({ children, delay = 0, className }: RevealProps) {
+export function Reveal({ children, delay = 0, effect = "up", className }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -34,7 +35,11 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
   }, []);
 
   return (
-    <div ref={ref} className={cn(styles.reveal, className)} style={{ "--delay": `${delay}ms` } as CSSProperties}>
+    <div 
+    ref={ref}
+    data-effect={effect} 
+    className={cn(styles.reveal, className)} 
+    style={{ "--delay": `${delay}ms` } as CSSProperties}>
       {children}
     </div>
   );
