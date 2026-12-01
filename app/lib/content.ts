@@ -15,14 +15,19 @@ export const navLinks = [
 ];
 
 
-//viagem de exemplo do card da landing (bilhete)
-export const heroTrip = {
-  from: { city: "São Paulo", hint: "sua localização" },
-  to: { city: "Barcelona", country: "Espanha" },
-  when: "12–16 mar · 5 dias",
-  who: "Sozinho",
-  likes: "Comida, museus",
+// HERO: textos do painel e valores iniciais do formulário
+export const hero = {
+  title: ["Diga o destino,", "a gente traça o caminho."], // cada item = uma linha
+  lead: "Um roteiro do seu dia a dia, com seus interesses, seu ritmo e o seu orçamento.",
+  form: { to: "Barcelona", when: "02–10 jun", who: "Sozinho" },
 };
+
+// legenda do mapa: cor de cada tipo de parada (as mesmas cores do sistema)
+export const mapLegend = [
+  { label: "Atração", color: "#1a73e8" },
+  { label: "Café", color: "#fbbc04" },
+  { label: "Comida", color: "#ea4335" },
+];
 
 
 export const steps = [
@@ -63,8 +68,8 @@ export type ExampleDay = {
 
 // cabeçalho do roteiro de exemplo
 export const exampleTrip = {
-  city: "Barcelona",
-  meta: "12–16 mar · Casal · Ritmo tranquilo",
+  city: "Roteiro",
+  meta: "12–16 mar · Sozinho · Ritmo tranquilo",
 };
 
 export const exampleRequest =

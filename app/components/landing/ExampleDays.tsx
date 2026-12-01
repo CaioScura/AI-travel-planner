@@ -24,7 +24,7 @@ export function ExampleDays() {
 
   return (
     <div>
-      <h3 className={styles.city}>{exampleTrip.city}</h3>
+      {/* <h3 className={styles.city}>{exampleTrip.city}</h3> */}
       <p className={styles.meta}>{exampleTrip.meta}</p>
 
       <div role="tablist" aria-label="Dias do roteiro" className={styles.tabs} onKeyDown={handleKeyDown}>

@@ -1,4 +1,3 @@
-import { NavBar } from "@/app/components/landing/NavBar";
 import { Hero } from "@/app/components/landing/Hero";
 import styles from "./page.module.scss";
 import { Footer } from "../components/landing/Footer";
@@ -13,8 +12,6 @@ import { exampleRequest } from "@/app/lib/content";
 export default function Home() {
   return (
     <div className={styles.page}>
-      <NavBar />
-
       <main>
         <Hero />
 

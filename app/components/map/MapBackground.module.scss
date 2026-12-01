@@ -1,17 +1,11 @@
 @use "abstracts" as *;
 
+// ocupa todo o espaço do pai (o pai precisa ter position: relative)
 .root {
   position: absolute;
   inset: 0;
-  z-index: -1; // atrás de todo o conteúdo
   overflow: hidden;
   pointer-events: none;
-
-  // dentro de um cartão: ocupa só o cartão
-  &[data-embedded] {
-    position: absolute;
-    z-index: auto;
-  }
 }
 
 .svg {
@@ -27,21 +21,4 @@
 // pins caem um depois do outro (atraso vem do style)
 .pin {
   animation: var(--animate-pin-drop);
-}
-
-// véus para o texto ficar legível em cima do mapa
-.veil {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 60% 45% at 50% 42%, rgb(243 242 239 / 0.75), transparent);
-}
-
-.veilMobile {
-  position: absolute;
-  inset: 0;
-  background: rgb(243 242 239 / 0.55);
-
-  @include up(md) {
-    display: none;
-  }
 }

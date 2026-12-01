@@ -1,23 +1,98 @@
-import Link from "next/link";
-import { TripTicket } from "./TripTicket";
-import styles from "./Hero.module.scss";
+import type { CSSProperties } from "react";
+import { hero, mapLegend, navLinks } from "@/app/lib/content";
+import { Button } from "@/app/components/ui/Button";
+import { LogoLink } from "@/app/components/ui/Logo";
 import { MapBackground } from "../map/MapBackground";
+import styles from "./Hero.module.scss";
 
+// hero em 2 colunas: mapa de Barcelona | painel com o formulário
 export function Hero() {
   return (
     <section className={styles.hero}>
-      <MapBackground />
-      
-      <div className={styles.content}>
-        <h1 className={styles.title}>
-          Diga o destino,
-          <br />
-          a gente traça o <span className={styles.accent}>caminho.</span>
-        </h1>
+      <div className={styles.map}>
+        <MapBackground />
 
-        <TripTicket />
+        <div className={styles.logo}>
+          <LogoLink />
+        </div>
+
+        <Compass />
       </div>
-      
+
+      <div className={styles.panel}>
+        <nav aria-label="Principal" className={styles.nav}>
+          {navLinks.map((l) => (
+            <a key={l.href} href={l.href}>
+              {l.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className={styles.content}>
+          <h1 className={styles.title}>
+            {hero.title[0]}
+            <br />
+            {hero.title[1]}
+          </h1>
+          <p className={styles.lead}>{hero.lead}</p>
+
+          {/* GET para o planejador: os campos vão na URL (?destino=...&quando=...&quem=...) */}
+          <form action="/planejar" className={styles.form}>
+            <Field label="Para onde" name="destino" defaultValue={hero.form.to} wide />
+            <Field label="Quando" name="quando" defaultValue={hero.form.when} />
+            <Field label="Quem" name="quem" defaultValue={hero.form.who} />
+
+            <Button type="submit" size="lg" fullWidth className={styles.cta}>
+              Traçar roteiro
+            </Button>
+          </form>
+        </div>
+
+        <Legend />
+      </div>
     </section>
+  );
+}
+
+// campo do formulário: rótulo pequeno em cima + caixa
+function Field({ label, name, defaultValue, wide }: { label: string; name: string; defaultValue: string; wide?: boolean }) {
+  return (
+    <label className={styles.field} data-wide={wide || undefined}>
+      <span>{label}</span>
+      <input name={name} defaultValue={defaultValue} />
+    </label>
+  );
+}
+
+// legenda do mapa: tipos de parada + o trecho a pé
+function Legend() {
+  return (
+    <div className={styles.legend}>
+      <p>Legenda</p>
+      <ul>
+        {mapLegend.map((item) => (
+          <li key={item.label}>
+            <span aria-hidden className={styles.dot} style={{ "--dot": item.color } as CSSProperties} />
+            {item.label}
+          </li>
+        ))}
+        <li>
+          <span aria-hidden className={styles.walk} />A pé
+        </li>
+      </ul>
+    </div>
+  );
+}
+
+// rosa dos ventos no canto do mapa (só enfeite)
+function Compass() {
+  return (
+    <span aria-hidden className={styles.compass}>
+      <svg viewBox="0 0 40 40">
+        <text x="20" y="11" textAnchor="middle" fontSize="8" fontWeight="700" fill="#3c4043">N</text>
+        <path d="M20 13 L23.5 24 L16.5 24 Z" fill="#ea4335" />
+        <path d="M16.5 24 L23.5 24 L20 35 Z" fill="#3c4043" />
+      </svg>
+    </span>
   );
 }

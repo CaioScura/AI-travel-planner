@@ -1,41 +1,178 @@
 @use "abstracts" as *;
 
-.hero{
-  position: relative; 
+// celular: mapa em cima, painel embaixo | tablet+: mapa à esquerda, painel à direita
+.hero {
+  display: grid;
+  min-height: 100svh;
+
+  @include up(md) {
+    grid-template-columns: minmax(0, 1fr) clamp(22rem, 32vw, 28rem);
+  }
+}
+
+// ---------- coluna do mapa ----------
+.map {
+  position: relative; // o MapBackground ocupa este espaço todo
   isolation: isolate;
+  min-height: 55svh;
   overflow: hidden;
 }
 
-.content {
+// cartão da logo, flutuando no canto do mapa
+.logo {
+  position: absolute;
+  top: space(4);
+  left: space(4);
+}
+
+.compass {
+  @include center;
+  position: absolute;
+  right: space(4);
+  bottom: space(4);
+  width: space(11);
+  height: space(11);
+  border-radius: radius("full");
+  background: color(surface);
+  box-shadow: shadow(xs);
+
+  svg {
+    width: space(9);
+    height: space(9);
+  }
+}
+
+// ---------- painel ----------
+.panel {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  gap: space(10);
+  padding: space(6) space(6) space(8);
+  background: color(surface);
+
+  @include up(md) {
+    padding-inline: space(8);
+    border-left: 1px solid color(border);
+  }
+}
+
+.nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: space(5);
+
+  a {
+    @include text("sm");
+    color: color(text-muted);
+    transition: color duration(fast);
+
+    &:hover {
+      color: color(text);
+    }
+  }
+}
+
+// título + formulário, centralizados na altura que sobra
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   justify-content: center;
-  max-width: 64rem;
-  min-height: 100svh;
-  margin-inline: auto;
-  padding: space(28) space(4) space(16);
-  text-align: center;
 }
 
 .title {
-  font-size: clamp(2.4rem, 7vw, 5.2rem); // cresce com a tela, entre um mínimo e um máximo
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
   font-weight: weight("semibold");
-  line-height: 1.02;
+  line-height: 1.1;
   animation: var(--animate-fade-up);
 }
 
-.accent {
-  color: color(accent);
+.lead {
+  margin-top: space(4);
+  @include text("base");
+  color: color(text-muted);
 }
 
-.footnote {
-  margin-top: space(5);
-  font-size: rem(15);
-  color: color(text-muted);
+// ---------- formulário ----------
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr; // "Quando" e "Quem" lado a lado
+  gap: space(4) space(3);
+  margin-top: space(6);
+  padding-top: space(6);
+  border-top: 1px dashed color(border);
+}
 
-  a {
-    font-weight: weight("medium");
-    color: color(accent);
+.field {
+  display: grid;
+  gap: space(1.5);
+
+  // "Para onde" ocupa a linha toda
+  &[data-wide] {
+    grid-column: 1 / -1;
   }
+
+  span {
+    @include text("xs", "medium");
+    color: color(text-faint);
+  }
+
+  input {
+    width: 100%;
+    height: space(12);
+    padding-inline: space(3);
+    border: 1px solid color(border);
+    border-radius: radius("lg");
+    background: color(surface);
+    @include text("base");
+    outline: none;
+    transition: border-color duration(fast);
+
+    &:focus {
+      border-color: color(accent);
+      @include ring;
+    }
+  }
+}
+
+.cta {
+  grid-column: 1 / -1;
+  margin-top: space(2);
+  border-radius: radius("lg"); // ajusta o Button (pílula → cantos arredondados)
+}
+
+// ---------- legenda ----------
+.legend {
+  p {
+    @include text("xs", "medium");
+    color: color(text-faint);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(2) space(4);
+    margin-top: space(2);
+    @include text("sm");
+    color: color(text-muted);
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: space(1.5);
+  }
+}
+
+.dot {
+  width: space(2.5);
+  height: space(2.5);
+  border-radius: radius("full");
+  background: var(--dot);
+}
+
+// "A pé": linha pontilhada azul, igual à rota a pé
+.walk {
+  width: space(4);
+  border-top: 2px dotted color(accent);
 }

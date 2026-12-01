@@ -6,7 +6,7 @@ import styles from "./ExampleMap.module.scss";
 export function ExampleMap() {
   return (
     <figure className={styles.map}>
-      <MapBackground embedded />
+      <MapBackground />
       <figcaption className={styles.badge}>{exampleDays[0].label} no mapa</figcaption>
     </figure>
   );
