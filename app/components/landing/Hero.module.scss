@@ -42,20 +42,25 @@
   }
 }
 
-// ---------- painel ----------
+// ---------- coluna do bilhete ----------
+// fundo "papel": os furos do bilhete usam essa mesma cor e parecem recortes
 .panel {
   display: flex;
-  flex-direction: column;
-  gap: space(10);
-  padding: space(6) space(6) space(8);
-  background: color(surface);
-
-  @include up(md) {
-    padding-inline: space(8);
-    border-left: 1px solid color(border);
-  }
+  // padding: space(4);
+  background: color(paper);
 }
 
+.form {
+  display: flex;
+  flex: 1;
+}
+
+// o bilhete estica na altura toda da coluna
+.ticket {
+  flex: 1;
+}
+
+// parte de cima do bilhete: links, título e campos
 .nav {
   display: flex;
   justify-content: flex-end;
@@ -72,12 +77,9 @@
   }
 }
 
-// título + formulário, centralizados na altura que sobra
+// título + campos, logo abaixo dos links
 .content {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: center;
+  margin-top: space(10);
 }
 
 .title {
@@ -93,14 +95,12 @@
   color: color(text-muted);
 }
 
-// ---------- formulário ----------
-.form {
+// ---------- campos ----------
+.fields {
   display: grid;
   grid-template-columns: 1fr 1fr; // "Quando" e "Quem" lado a lado
   gap: space(4) space(3);
-  margin-top: space(6);
-  padding-top: space(6);
-  border-top: 1px dashed color(border);
+  margin-top: space(8);
 }
 
 .field {
@@ -112,9 +112,11 @@
     grid-column: 1 / -1;
   }
 
+  // mesmo estilo dos rótulos do bilhete (Ticket)
   span {
-    @include text("xs", "medium");
-    color: color(text-faint);
+    font-size: rem(11);
+    font-weight: weight("semibold");
+    color: var(--ticket-muted);
   }
 
   input {
@@ -135,17 +137,17 @@
   }
 }
 
+// ---------- canhoto: botão + legenda ----------
 .cta {
-  grid-column: 1 / -1;
-  margin-top: space(2);
   border-radius: radius("lg"); // ajusta o Button (pílula → cantos arredondados)
 }
 
 // ---------- legenda ----------
 .legend {
   p {
-    @include text("xs", "medium");
-    color: color(text-faint);
+    font-size: rem(11);
+    font-weight: weight("semibold");
+    color: var(--ticket-muted);
   }
 
   ul {

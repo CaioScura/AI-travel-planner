@@ -73,8 +73,31 @@
     display: block;
   }
 
-  &[data-side="top"] { top: calc(-1 * #{space(3)}); }
-  &[data-side="bottom"] { bottom: calc(-1 * #{space(3)}); }
+  // horizontal: picote em pé → furos em cima e embaixo
+  &[data-side="start"] { top: calc(-1 * #{space(3)}); }
+  &[data-side="end"] { bottom: calc(-1 * #{space(3)}); }
+}
+
+// ---------- bilhete vertical: canhoto embaixo, em qualquer tela ----------
+// (.ticket[data-orientation] é mais específico, então vence as regras do up(md) acima)
+.ticket[data-orientation="vertical"] {
+  grid-template-columns: none;
+  grid-template-rows: 1fr auto; // a parte principal estica, o canhoto fica no pé
+
+  .stub {
+    border-top: 2px dashed var(--ticket-line);
+    border-left: 0;
+  }
+
+  // picote deitado → furos nas bordas da esquerda e da direita
+  .notch {
+    display: block;
+    top: rem(-13);
+    bottom: auto;
+
+    &[data-side="start"] { left: rem(-13); }
+    &[data-side="end"] { right: rem(-13); left: auto; }
+  }
 }
 
 // ---------- campos ----------
