@@ -4,6 +4,7 @@ export const siteConfig = {
   tagline: "AI travel planner",
   logo: "/images/logo/logo.svg", // ícone da aba do navegador
   logoWithName: "/images/logo/logo.png", // logo das páginas (ícone + nome)
+  logoNameOnly: "/images/logo/nome.png",
   description:
     "Conte para onde quer ir e o que gosta. Montamos o roteiro do seu dia a dia para você!",
 };
@@ -64,14 +65,14 @@ export type ExampleDay = {
 };
 
 export const exampleRequest =
-  'Pedido: "5 dias em Barcelona, casal, curte comida local e museus, orçamento médio".';
+  'Pedido: "5 dias em Barcelona, quero comida local, visitar parques e museus".';
 
 export const exampleDays: ExampleDay[] = [
   {
     label: "Dia 1",
     area: "Eixample",
     summary: "4 paradas · metrô",
-    details: "3,2 km a pé · ~€60",
+    details: "3,2 km a pé",
     stops: [
       { time: "09:00", name: "Sagrada Família", next: "metrô L5", transit: true },
       { time: "11:30", name: "La Pedrera", next: "6 min a pé" },
@@ -83,7 +84,7 @@ export const exampleDays: ExampleDay[] = [
     label: "Dia 2",
     area: "Gótico e El Born",
     summary: "4 paradas",
-    details: "2,4 km a pé · ~€45",
+    details: "2,4 km a pé",
     stops: [
       { time: "09:00", name: "Mercat de la Boqueria", next: "8 min a pé" },
       { time: "10:00", name: "Catedral de Barcelona", next: "10 min a pé" },
@@ -95,7 +96,7 @@ export const exampleDays: ExampleDay[] = [
     label: "Dia 3",
     area: "Montjuïc",
     summary: "4 paradas · teleférico",
-    details: "2,8 km a pé · ~€50",
+    details: "2,8 km a pé",
     stops: [
       { time: "09:30", name: "Castelo de Montjuïc", next: "15 min a pé" },
       { time: "11:00", name: "Fundació Joan Miró", next: "teleférico", transit: true },

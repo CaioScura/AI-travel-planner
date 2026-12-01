@@ -7,10 +7,23 @@ import styles from "./Logo.module.scss";
 //classe do cartão branco flutuante (usada também pela navbar e pelo header do app)
 export const floatingCard = styles.card;
 
-//imagem com o ícone + nome
-export function Logo({ className }: { className?: string }) {
+// versões da logo: arquivo + tamanho real da imagem (o Next usa para a proporção)
+const LOGOS = {
+  withName: { src: siteConfig.logoWithName, width: 365, height: 98 }, // ícone + nome
+  nameOnly: { src: siteConfig.logoNameOnly, width: 279, height: 65 }, // só o nome
+};
+
+type LogoProps = {
+  variant?: keyof typeof LOGOS; // padrão: "withName"
+  className?: string;
+};
+
+//imagem da logo
+export function Logo({ variant = "withName", className }: LogoProps) {
+  const { src, width, height } = LOGOS[variant];
+
   return (
-    <Image src={siteConfig.logoWithName} alt={siteConfig.name} width={286} height={101} priority className={cn(styles.image, className)} />
+    <Image src={src} alt={siteConfig.name} width={width} height={height} priority className={cn(styles.image, className)} />
   );
 }
 

@@ -11,7 +11,7 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className={styles.container}>
         <div className={styles.brand}>
-          <Logo className={styles.logo} />
+          <Logo variant="nameOnly" className={styles.logo} />
 
           <a href={PORTFOLIO_URL} target="_blank" rel="noreferrer">
             Projeto de portfólio · Caio Scura
