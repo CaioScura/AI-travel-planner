@@ -84,6 +84,14 @@ $ink: color-mix(in srgb, var(--stop-color) 70%, black); // texto escuro (rótulo
   background: color(paper); // esconde a linha atrás da logo
 }
 
+// o Reveal fica entre o .step e o .card: ele ocupa o espaço que era do card
+// e repassa o flex para dentro, assim os 3 cards continuam com a mesma altura
+.reveal {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
 // ---------- card ----------
 .card {
   flex: 1; // os 3 cards ficam da mesma altura

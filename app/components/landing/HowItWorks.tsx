@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import { siteConfig, steps, exampleDays } from "@/app/lib/content";
 import styles from "./HowItWorks.module.scss";
+import { Reveal } from "@/app/components/ui/Reveal";
 
 // ---------- prévias (mini telas no pé de cada card) ----------
 
@@ -64,11 +65,14 @@ export function HowItWorks() {
             {i === last && <Image src={siteConfig.logo} alt="" width={20} height={29} className={styles.end} />}
           </div>
 
+        <Reveal delay={i * 120} className={styles.reveal}>
           <div className={styles.card}>
             <h3 className={styles.title}>{step.title}</h3>
             <p className={styles.text}>{step.text}</p>
             <div aria-hidden className={styles.preview}>{previews[i]}</div>
           </div>
+        </Reveal>
+          
         </li>
       ))}
     </ol>
