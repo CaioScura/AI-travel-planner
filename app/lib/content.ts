@@ -20,7 +20,7 @@ export const heroTrip = {
   from: { city: "São Paulo", hint: "sua localização" },
   to: { city: "Barcelona", country: "Espanha" },
   when: "12–16 mar · 5 dias",
-  who: "Casal",
+  who: "Sozinho",
   likes: "Comida, museus",
 };
 
@@ -52,16 +52,19 @@ export const steps = [
 export type ExampleStop = {
   time: string;
   name: string;
-  next: string; // como chegar na próxima parada (ou o que fazer, na última)
-  transit?: boolean; // true = transporte público (fica destacado)
+  note: string; // frase curta embaixo do nome
 };
 
 export type ExampleDay = {
   label: string;
   area: string;
-  summary: string; // aparece com o dia fechado
-  details: string; // aparece com o dia aberto
   stops: ExampleStop[];
+};
+
+// cabeçalho do roteiro de exemplo
+export const exampleTrip = {
+  city: "Barcelona",
+  meta: "12–16 mar · Casal · Ritmo tranquilo",
 };
 
 export const exampleRequest =
@@ -71,43 +74,49 @@ export const exampleDays: ExampleDay[] = [
   {
     label: "Dia 1",
     area: "Eixample",
-    summary: "4 paradas · metrô",
-    details: "3,2 km a pé",
     stops: [
-      { time: "09:00", name: "Sagrada Família", next: "metrô L5", transit: true },
-      { time: "11:30", name: "La Pedrera", next: "6 min a pé" },
-      { time: "12:30", name: "Casa Batlló", next: "metrô L3", transit: true },
-      { time: "14:00", name: "Can Solé", next: "almoço" },
+      { time: "09:00", name: "Sagrada Família", note: "Arquitetura que faz olhar para cima." },
+      { time: "11:30", name: "La Pedrera", note: "O terraço com as chaminés de Gaudí." },
+      { time: "12:30", name: "Casa Batlló", note: "A fachada de escamas no Passeig de Gràcia." },
     ],
   },
   {
     label: "Dia 2",
     area: "Gótico e El Born",
-    summary: "4 paradas",
-    details: "2,4 km a pé",
     stops: [
-      { time: "09:00", name: "Mercat de la Boqueria", next: "8 min a pé" },
-      { time: "10:00", name: "Catedral de Barcelona", next: "10 min a pé" },
-      { time: "11:30", name: "Museu Picasso", next: "5 min a pé" },
-      { time: "13:30", name: "El Xampanyet", next: "almoço" },
+      { time: "09:00", name: "Mercat de la Boqueria", note: "Frutas, jamón e café no balcão." },
+      { time: "11:30", name: "Museu Picasso", note: "Os primeiros anos do pintor, em palácios góticos." },
+      { time: "13:30", name: "El Xampanyet", note: "Cava e tapas num bar de 1929." },
     ],
   },
   {
     label: "Dia 3",
     area: "Montjuïc",
-    summary: "4 paradas · teleférico",
-    details: "2,8 km a pé",
     stops: [
-      { time: "09:30", name: "Castelo de Montjuïc", next: "15 min a pé" },
-      { time: "11:00", name: "Fundació Joan Miró", next: "teleférico", transit: true },
-      { time: "13:30", name: "La Cova Fumada", next: "8 min a pé" },
-      { time: "16:30", name: "Praia da Barceloneta", next: "pôr do sol" },
+      { time: "09:30", name: "Castelo de Montjuïc", note: "Vista do porto e da cidade inteira." },
+      { time: "11:00", name: "Fundació Joan Miró", note: "Cores fortes num prédio todo branco." },
+      { time: "16:30", name: "Praia da Barceloneta", note: "Fim de tarde na areia." },
+    ],
+  },
+  {
+    label: "Dia 4",
+    area: "Gràcia",
+    stops: [
+      { time: "09:30", name: "Park Güell", note: "Os mosaicos de Gaudí com a cidade ao fundo." },
+      { time: "13:30", name: "La Pubilla", note: "Menu do dia de mercado, como os locais." },
+      { time: "17:00", name: "Bunkers del Carmel", note: "O pôr do sol mais bonito da cidade." },
+    ],
+  },
+  {
+    label: "Dia 5",
+    area: "Sitges",
+    stops: [
+      { time: "10:00", name: "Trem para Sitges", note: "Uns 40 minutos pela costa." },
+      { time: "11:00", name: "Centro histórico", note: "Ruas brancas e a igreja sobre o mar." },
+      { time: "13:30", name: "Almoço na orla", note: "Peixe grelhado de frente para a praia." },
     ],
   },
 ];
-
-// os dias que não aparecem na lista
-export const exampleMore = { label: "+ 2 dias", areas: "Gràcia · Sitges" };
 
 
 

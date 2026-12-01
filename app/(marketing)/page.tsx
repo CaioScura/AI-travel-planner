@@ -25,7 +25,7 @@ export default function Home() {
         <Section
           id="exemplo"
           eyebrow="Exemplo"
-          title="Barcelona em 5 dias, do jeito que a gente montaria"
+          title="Quero conhecer a cidade de Barcelona."
           aside={exampleRequest}
           media={<ExampleMap />}
         >

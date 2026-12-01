@@ -1,116 +1,92 @@
 @use "abstracts" as *;
 
-.days {
-  display: grid;
-  gap: space(3);
+// ---------- cabeçalho: cidade + detalhes da viagem ----------
+.city {
+  @include text("3xl", "semibold");
 }
 
-// ---------- cada dia (<details>) ----------
-.day {
-  border: 1px solid color(border);
-  border-radius: rem(20);
-  background: color(surface);
-  transition: border-color duration("fast");
-
-  &:hover {
-    border-color: color(text-faint);
-  }
-}
-
-// a linha clicável do dia
-.summary {
-  display: flex;
-  justify-content: space-between;
-  gap: space(4);
-  padding: space(4) space(6);
-  cursor: pointer;
-  list-style: none; // tira o triângulo padrão
-
-  // Safari usa um seletor próprio para o triângulo
-  &::-webkit-details-marker {
-    display: none;
-  }
-
-  &:focus-visible {
-    @include focus-ring;
-    border-radius: rem(20);
-  }
-}
-
-.area {
-  // "quando estiver dentro de um .day aberto"
-  .day[open] & {
-    font-weight: weight("semibold");
-  }
-}
-
-// resumo da direita: um texto para fechado, outro para aberto
-.metaClosed,
-.metaOpen {
-  flex-shrink: 0;
+.meta {
+  margin-top: space(1);
+  @include text("sm");
   color: color(text-muted);
 }
 
-.metaOpen {
-  display: none;
+// ---------- abas dos dias ----------
+.tabs {
+  display: flex;
+  gap: space(2);
+  margin-top: space(5);
+  overflow-x: auto; // em telas estreitas, rola na horizontal
+  scrollbar-width: none;
 }
 
-.day[open] {
-  .metaOpen { display: inline; }
-  .metaClosed { display: none; }
+.tab {
+  flex: 1;
+  min-width: rem(64);
+  padding: space(2) space(4);
+  border-radius: radius("md");
+  background: rgb(0 0 0 / 0.05);
+  @include text("sm", "medium");
+  color: color(text-muted);
+  white-space: nowrap;
+  transition:
+    background-color duration("fast"),
+    color duration("fast");
+
+  &:hover {
+    color: color(text);
+  }
+
+  &:focus-visible {
+    @include ring(30%);
+  }
+
+  // a aba aberta: azul
+  &[aria-selected="true"] {
+    background: color(accent);
+    color: color(on-accent);
+  }
 }
 
 // ---------- paradas ----------
 .stops {
   display: grid;
-  gap: space(3);
-  padding: 0 space(6) space(5);
+  gap: space(5);
+  margin-top: space(6);
+}
 
-  li {
-    display: grid;
-    grid-template-columns: 3.25rem auto 1fr auto; // hora | bolinha | nome | próximo
-    align-items: center;
-    gap: space(4);
-  }
-
-  // cor da bolinha pela posição na rota
-  [data-pos="start"] { --dot: #fbbc04; }
-  [data-pos="middle"] { --dot: #{color(accent)}; }
-  [data-pos="end"] { --dot: #{color(danger)}; }
+.stop {
+  display: grid;
+  grid-template-columns: 3.5rem auto 1fr; // hora | número | nome + frase
+  align-items: start;
+  gap: space(4);
+  animation: var(--animate-fade-up); // o atraso vem do style, uma parada depois da outra
 }
 
 .time {
+  padding-top: space(0.5);
+  @include text("sm");
   font-variant-numeric: tabular-nums;
   color: color(text-muted);
 }
 
-.dot {
-  width: space(2);
-  height: space(2);
+.number {
+  @include center;
+  width: space(6);
+  height: space(6);
+  margin-top: space(0.5);
   border-radius: radius("full");
-  background: var(--dot);
+  background: var(--stop-color); // vem do React, uma cor por parada
+  @include text("xs", "bold");
+  color: var(--stop-on-color); // amarelo pede número escuro
 }
 
 .name {
-  font-size: rem(17);
+  @include text("base", "semibold");
 }
 
-.next {
-  font-size: rem(15);
-  color: color(text-muted);
-
-  &[data-transit] {
-    color: color(attention); // transporte público em destaque
-  }
-}
-
-// ---------- "+ 2 dias" ----------
-.more {
-  display: flex;
-  justify-content: space-between;
-  gap: space(4);
-  padding: space(4) space(6);
-  border: 1px solid color(border);
-  border-radius: rem(20);
+.note {
+  margin-top: space(0.5);
+  @include text("sm");
   color: color(text-muted);
 }
