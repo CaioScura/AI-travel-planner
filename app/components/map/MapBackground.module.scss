@@ -22,3 +22,15 @@
 .pin {
   animation: var(--animate-pin-drop);
 }
+
+
+//modo de espera, a rota e os pins ficam congelados no primeiro frame
+.root[data-wait] :is(.route, .pin) {
+  animation-play-state: paused;
+}
+
+//quando um reveal marca data-visible, as animações comecam
+//data-visible = quando aparece na tela
+[data-visible] .root[data-wait] :is(.route, .pin) {
+  animation-play-state: running;
+}

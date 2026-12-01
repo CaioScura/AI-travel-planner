@@ -92,9 +92,15 @@ const labelHalo = {
   strokeLinejoin: "round" as const,
 };
 
-export function MapBackground() {
+
+type MapBackgroundProps = {
+  playOnView?: boolean;
+};
+
+
+export function MapBackground({ playOnView }: MapBackgroundProps) {
   return (
-    <div aria-hidden className={styles.root}>
+    <div aria-hidden className={styles.root} data-wait={playOnView || undefined}>
       <svg
         className={styles.svg}
         viewBox="0 0 1200 1000"
