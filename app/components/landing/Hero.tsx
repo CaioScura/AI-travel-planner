@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import { hero, mapLegend, navLinks } from "@/app/lib/content";
 import { Button } from "@/app/components/ui/Button";
-import { LogoLink } from "@/app/components/ui/Logo";
+import { Logo } from "@/app/components/ui/Logo";
 import { MapBackground } from "../map/MapBackground";
 import styles from "./Hero.module.scss";
 
@@ -11,11 +12,6 @@ export function Hero() {
     <section className={styles.hero}>
       <div className={styles.map}>
         <MapBackground />
-
-        <div className={styles.logo}>
-          <LogoLink />
-        </div>
-
         <Compass />
       </div>
 
@@ -23,13 +19,20 @@ export function Hero() {
           GET para o planejador: os campos vão na URL (?destino=...&quando=...&quem=...) */}
       <form action="/planejar" className={styles.panel}>
         <div className={styles.top}>
-          <nav aria-label="Principal" className={styles.nav}>
-            {navLinks.map((l) => (
-              <a key={l.href} href={l.href}>
-                {l.label}
-              </a>
-            ))}
-          </nav>
+          
+          <div className={styles.header}>
+            <Link href="/" aria-label="Início" className={styles.logo}>
+              <Logo />
+            </Link>
+
+            <nav aria-label="Principal" className={styles.nav}>
+              {navLinks.map((l) => (
+                <a key={l.href} href={l.href}>
+                  {l.label}
+                </a>
+              ))}
+            </nav>
+          </div>
 
           <div className={styles.content}>
             <h1 className={styles.title}>

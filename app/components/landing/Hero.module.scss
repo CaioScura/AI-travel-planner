@@ -31,13 +31,6 @@
   }
 }
 
-// cartão da logo, flutuando no canto do mapa
-.logo {
-  position: absolute;
-  top: space(4);
-  left: space(4);
-}
-
 .compass {
   @include center;
   position: absolute;
@@ -82,9 +75,25 @@
   flex: 1;
 }
 
+// linha do topo: logo à esquerda, links à direita
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(4);
+}
+
+.logo {
+  display: flex; // sem isso o link fica "inline" e ganha um espaço embaixo da imagem
+  border-radius: radius("md");
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
 .nav {
   display: flex;
-  justify-content: flex-end;
   gap: space(5);
 
   a {
