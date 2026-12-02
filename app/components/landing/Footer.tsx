@@ -13,9 +13,11 @@ export function Footer() {
         <div className={styles.brand}>
           <Logo variant="nameOnly" className={styles.logo} />
 
-          <a href={PORTFOLIO_URL} target="_blank" rel="noreferrer">
-            Desenvolvido por Caio Scura
-          </a>
+          <p>
+            <a href={PORTFOLIO_URL} target="_blank" rel="noreferrer">
+              Desenvolvido por Caio Scura
+            </a>
+          </p>
         </div>
 
         <div className={styles.meta}>
