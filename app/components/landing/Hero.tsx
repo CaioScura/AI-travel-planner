@@ -1,6 +1,7 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import { hero, mapLegend, navLinks } from "@/app/lib/content";
+import { INTERESTS, MAX_DAYS, MIN_DAYS, PACES } from "@/app/lib/trip/preferences";
 import { Button } from "@/app/components/ui/Button";
 import { Logo } from "@/app/components/ui/Logo";
 import { MapBackground } from "../map/MapBackground";
@@ -43,9 +44,49 @@ export function Hero() {
             <p className={styles.lead}>{hero.lead}</p>
 
             <div className={styles.fields}>
-              <Field label="Para onde" name="destino" defaultValue={hero.form.to} wide />
-              <Field label="Quando" name="quando" defaultValue={hero.form.when} />
-              <Field label="Quem" name="quem" defaultValue={hero.form.who} />
+              <Field label="Para onde" wide>
+                <input name="destino" defaultValue={hero.form.to} required />
+              </Field>
+
+              <Field label="Quantos dias">
+                <input
+                  type="number"
+                  name="dias"
+                  min={MIN_DAYS}
+                  max={MAX_DAYS}
+                  defaultValue={hero.form.days}
+                  required
+                />
+              </Field>
+
+              <Field label="Ritmo">
+                <select name="ritmo" defaultValue={hero.form.pace}>
+                  {PACES.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.label}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+
+              {/* interesses: checkboxes em formato de etiqueta (pode marcar vários) */}
+              <fieldset className={styles.interests}>
+                <legend>Interesses</legend>
+                <div className={styles.tags}>
+                  {INTERESTS.map(({ id, label, icon: Icon }) => (
+                    <label key={id} className={styles.tag}>
+                      <input
+                        type="checkbox"
+                        name="interesses"
+                        value={id}
+                        defaultChecked={hero.form.interests.includes(id)}
+                      />
+                      <Icon aria-hidden />
+                      {label}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
             </div>
           </div>
         </div>
@@ -61,12 +102,12 @@ export function Hero() {
   );
 }
 
-// campo do formulário: rótulo pequeno em cima + caixa
-function Field({ label, name, defaultValue, wide }: { label: string; name: string; defaultValue: string; wide?: boolean }) {
+// campo do formulário: rótulo pequeno em cima + o controle (input ou select)
+function Field({ label, wide, children }: { label: string; wide?: boolean; children: ReactNode }) {
   return (
     <label className={styles.field} data-wide={wide || undefined}>
       <span>{label}</span>
-      <input name={name} defaultValue={defaultValue} />
+      {children}
     </label>
   );
 }

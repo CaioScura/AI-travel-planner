@@ -64,7 +64,7 @@ const POIS: Poi[] = [
   { x: 455, y: 395, icon: Landmark, color: ATTRACTION, label: "Fundació Tàpies" },
   { x: 625, y: 478, icon: Landmark, color: ATTRACTION, label: "Museu Picasso" },
   { x: 830, y: 355, icon: Landmark, color: ATTRACTION, label: "Arc de Triomf" },
-  { x: 360, y: 610, icon: Utensils, color: "#d93025", label: "Mercat de la Boqueria" },
+  { x: 360, y: 610, icon: Utensils, color: "#d93025", label: "Mercat de Messi" },
   { x: 205, y: 660, icon: Coffee, color: "#b06000", label: "Café de l'Òpera" },
   { x: 1040, y: 625, icon: Umbrella, color: ATTRACTION, label: "Platja de la Barceloneta" },
   { x: 980, y: 170, icon: TreeDeciduous, color: COLORS.parkLabel },

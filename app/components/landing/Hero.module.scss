@@ -1,5 +1,12 @@
 @use "abstracts" as *;
 
+// entrada do painel em cascata: título (0) → texto (1) → campos (2) → botão (3)
+// é CSS puro (não Reveal) porque o hero já está na tela quando a página abre
+@mixin enter($step) {
+  animation: var(--animate-fade-up);
+  animation-delay: $step * 90ms;
+}
+
 // celular: mapa em cima, painel embaixo
 // tablet+: mapa na tela toda, painel por cima, colado à direita
 .hero {
@@ -229,6 +236,7 @@
   margin-top: space(4);
   @include text("base");
   color: color(text-muted);
+  @include enter(1);
 }
 
 // ---------- campos ----------
@@ -238,6 +246,7 @@
   gap: space(4) space(3);
   margin-top: space(8);
   padding-bottom: space(8);
+  @include enter(2);
 }
 
 .field {
@@ -255,7 +264,8 @@
     color: color(text-muted);
   }
 
-  input {
+  input,
+  select {
     width: 100%;
     height: space(12);
     padding-inline: space(3);
@@ -273,6 +283,73 @@
   }
 }
 
+// ---------- interesses (etiquetas marcáveis) ----------
+.interests {
+  grid-column: 1 / -1;
+  min-width: 0; // fieldset não encolhe sozinho dentro do grid
+  border: 0;
+
+  legend {
+    margin-bottom: space(1.5);
+    font-size: rem(11);
+    font-weight: weight("semibold");
+    color: color(text-muted);
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: space(1.5);
+  height: space(9);
+  padding-inline: space(3);
+  border: 1px solid color(border);
+  border-radius: radius("full");
+  @include text("sm");
+  color: color(text-muted);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color duration(fast),
+    border-color duration(fast),
+    color duration(fast);
+
+  // o checkbox fica escondido; a etiqueta inteira é o "botão"
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  svg {
+    width: space(4);
+    height: space(4);
+  }
+
+  &:hover {
+    border-color: color(text-muted);
+    color: color(text);
+  }
+
+  // marcado: azul do sistema
+  &:has(:checked) {
+    border-color: color(accent);
+    background: alpha(accent, 10%);
+    color: color(accent);
+  }
+
+  // navegação por teclado (Tab + espaço marca/desmarca)
+  &:has(:focus-visible) {
+    @include focus-ring;
+  }
+}
+
 // ---------- parte de baixo: linha tracejada + botão + legenda ----------
 .bottom {
   display: grid;
@@ -281,6 +358,7 @@
   margin-inline: calc(-1 * var(--panel-pad));
   padding: var(--panel-pad) var(--panel-pad) 0;
   border-top: 2px dashed rgb(0 0 0 / 0.1);
+  @include enter(3);
 }
 
 .cta {

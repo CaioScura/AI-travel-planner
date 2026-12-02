@@ -36,7 +36,10 @@
 .meta {
     display: flex;
     flex-direction: column;
-    gap: space(2);
+    // gap: space(2);
+    p {
+        margin-top: space(2);
+    }
 
     @include up(md) {
         align-items: flex-end;
@@ -46,7 +49,7 @@
 // os links lado a lado; hover com a cor de destaque
 .links {
     display: flex;
-    gap: space(5);
+    // gap: space(5);
     @include text("sm");
 
     a:hover {

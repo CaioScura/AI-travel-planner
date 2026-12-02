@@ -21,8 +21,9 @@ export const navLinks = [
 // HERO: textos do painel e valores iniciais do formulário
 export const hero = {
   title: ["Diga o destino, ", "a gente traça o caminho."], // cada item = uma linha
-  lead: "Um roteiro do seu dia a dia, com seus interesses, seu ritmo e o seu orçamento.",
-  form: { to: "Barcelona", when: "02–10 jun", who: "Sozinho" },
+  lead: "Um roteiro do seu dia a dia, com seus interesses e no seu ritmo.",
+  // valores iniciais (mesmos ids do planejador: INTERESTS e PACES)
+  form: { to: "Barcelona", days: 5, interests: ["food", "culture"], pace: "balanced" },
 };
 
 // legenda do mapa: cor de cada tipo de parada (as mesmas cores do sistema)
@@ -92,7 +93,7 @@ export const exampleDays: ExampleDay[] = [
     label: "Dia 2",
     area: "Gótico e El Born",
     stops: [
-      { time: "09:00", name: "Mercat de la Boqueria", note: "Frutas, jamón e café no balcão." },
+      { time: "09:00", name: "Mercat de Messi", note: "Frutas, jamón e café no balcão." },
       { time: "11:30", name: "Museu Picasso", note: "Os primeiros anos do pintor, em palácios góticos." },
       { time: "13:30", name: "El Xampanyet", note: "Cava e tapas num bar de 1929." },
     ],
