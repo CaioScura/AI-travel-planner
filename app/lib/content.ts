@@ -136,8 +136,26 @@ export const faq = [
       "Não. Conte quando quer viajar, seu orçamento e o tipo de experiência que procura. O Kamino pode ajudar você a encontrar um ponto de partida.",
   },
   {
+    question: "É de graça? Preciso criar uma conta?",
+    answer: "É gratuito e sem cadastro: é só dizer o destino e traçar o roteiro.",
+  },
+  {
     question: "Posso mudar o roteiro depois?",
     answer: "Sim. Troque lugares, ajuste o ritmo ou peça novas ideias. O plano acompanha você.",
+  },
+  {
+    question: "Onde meu roteiro fica salvo?",
+    answer:
+      "No seu próprio navegador. Ele continua lá quando você volta, mas não aparece em outro aparelho e some se os dados do navegador forem apagados.",
+  },
+  {
+    question: "De onde vêm as sugestões?",
+    answer:
+      "Elas são geradas por inteligência artificial (Google Gemini) a partir do que você contou. A IA pode errar, então vale conferir os lugares antes de ir.",
+  },
+  {
+    question: "Como os trajetos são calculados?",
+    answer: "As rotas entre as paradas são calculadas a pé, sobre os mapas abertos do OpenStreetMap.",
   },
   {
     question: "O Kamino faz reservas por mim?",
@@ -145,6 +163,7 @@ export const faq = [
       "Não. O roteiro ajuda no planejamento. Confirme preços, horários e disponibilidade diretamente com cada estabelecimento antes de reservar.",
   },
 ];
+
 
 // ROTEIROS PRONTOS
 export const readyTrips = [

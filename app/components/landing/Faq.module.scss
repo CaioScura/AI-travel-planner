@@ -38,24 +38,127 @@
   color: color(text-muted);
 }
 
-// cada pergunta separada por uma linha fina embaixo
-.list li {
-  padding-block: space(6);
-  border-bottom: 1px solid rgb(0 0 0 / 0.08);
 
-  &:first-child {
-    padding-top: 0;
+
+
+$dot: space(4);
+$dot-top: space(6);
+
+// ---------- rota vertical ----------
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: $dot 1fr;
+  column-gap: space(5);
+
+  // linha pontilhada atravessando o item, no centro da coluna da bolinha
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(#{$dot} / 2 - 1px);
+    border-left: 2px dotted color(border);
+  }
+
+  // a rota começa na 1ª bolinha e termina na última (sem "rabinho" pra fora)
+  &:first-child::before {
+    top: $dot-top;
+  }
+
+  &:last-child::before {
+    bottom: calc(100% - #{$dot-top});
+  }
+}
+
+.dot {
+  position: relative;
+  display: block;
+  width: $dot;
+  height: $dot;
+  margin-top: $dot-top;
+  border: 3px solid var(--stop-color);
+  border-radius: radius("full");
+  background: color(paper); // vazada: o "miolo" tapa a linha
+  box-shadow: 0 0 0 space(1) color(paper);
+  transition: background-color duration(fast);
+
+  // chegou na parada: a pergunta deste item está aberta → bolinha cheia
+  .item:has(details[open]) & {
+    background: var(--stop-color);
+  }
+}
+
+// ---------- acordeão ----------
+.details {
+  border-bottom: 1px solid rgb(0 0 0 / 0.08);
+  interpolate-size: allow-keywords; // libera animar até "auto" (navegadores novos)
+
+  //caixa comeca fechada
+  &::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.35s var(--ease-out),
+      content-visibility 0.35s allow-discrete;
+  }
+
+  // aberta = altura do conteúdo
+  &[open]::details-content {
+    block-size: auto;
   }
 }
 
 .question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(4);
+  padding-block: space(5);
   font-size: rem(17);
   font-weight: weight("semibold");
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:hover {
+    color: color(accent);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.chevron {
+  flex-shrink: 0;
+  width: rem(20);
+  height: rem(20);
+  color: color(text-muted);
+  transition: rotate 0.3s var(--ease-out);
+
+  .details[open] & {
+    rotate: 180deg; // seta para cima quando aberto
+  }
 }
 
 .answer {
   max-width: 40rem;
-  margin-top: space(2);
+  padding-bottom: space(5);
   @include text("sm");
   color: color(text-muted);
+  // a resposta também aparece suave, além de "deslizar"
+  opacity: 0;
+  translate: 0 -4px;
+  transition:
+    opacity 0.3s var(--ease-out),
+    translate 0.3s var(--ease-out);
+
+  .details[open] & {
+    opacity: 1;
+    translate: 0;
+  }
 }

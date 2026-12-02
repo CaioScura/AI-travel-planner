@@ -84,12 +84,12 @@
 }
 
 .label {
-  font-size: rem(11);
-  font-weight: weight("semibold");
-  color: var(--ticket-muted);
+  font-size: rem(18);
+  // font-weight: weight("semibold");
+  // color: var(--ticket-muted);
 }
 
 .value {
   margin-top: space(1);
-  font-size: rem(17);
+  font-size: rem(18);
 }

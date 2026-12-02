@@ -18,7 +18,7 @@ export function FinalTicket() {
           <Ticket
             stub={
               <>
-                <TicketField label="Embarque">agora, sem cadastro</TicketField>
+                <TicketField label="Embarque agora">sem cadastro</TicketField>
                 <ButtonLink href="/planejar" size="lg" fullWidth className={styles.button}>
                   Traçar meu roteiro <ArrowRight />
                 </ButtonLink>
