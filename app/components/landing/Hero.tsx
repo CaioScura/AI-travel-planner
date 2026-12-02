@@ -7,6 +7,8 @@ import { Logo } from "@/app/components/ui/Logo";
 import { MapBackground } from "../map/MapBackground";
 import styles from "./Hero.module.scss";
 
+import { TearForm } from "./TearForm";
+
 // hero: mapa de Barcelona na tela toda + painel branco com o formulário à direita
 export function Hero() {
   return (
@@ -18,7 +20,7 @@ export function Hero() {
       </div>
 
       {/* PAINEL COM A LOGO E O FORM */}
-      <form action="/planejar" className={styles.panel}>
+      <TearForm  action="/planejar" className={styles.panel}>
         <div className={styles.top}>
           
           <div className={styles.header}>
@@ -97,7 +99,7 @@ export function Hero() {
           </Button>
           <Legend />
         </div>
-      </form>
+      </TearForm>
     </section>
   );
 }

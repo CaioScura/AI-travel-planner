@@ -400,3 +400,55 @@
   width: space(4);
   border-top: 2px dotted color(accent);
 }
+
+
+
+
+// ============================================================
+// RASGO DO PAINEL, a parte de baixo se solta para traçar o roteiro
+// ============================================================
+$tooth: 12px;
+$wedge: #0000, #000 1deg 89deg, #0000 90deg; // mesma cunha do Ticket
+
+
+.panel[data-torn] {
+  background: none; //o papel sai do painel e vai para as duas metades
+
+
+  .top {
+    margin: calc(-1 * var(--panel-pad)) calc(-1 * var(--panel-pad)) 0;
+    padding: var(--panel-pad) var(--panel-pad) 0;
+    border-radius: rem(20) rem(20) 0 0;
+    background: color(surface);
+    mask: conic-gradient(from -45deg at bottom, $wedge) 50% / #{$tooth} 100%;
+  }
+
+  // metade de baixo: também vai até a borda de baixo do painel
+  .bottom {
+    margin-bottom: calc(-1 * var(--panel-pad));
+    padding-bottom: var(--panel-pad);
+    border-color: transparent;
+    background: color(surface);
+    transform-origin: left top;
+    mask: conic-gradient(from 135deg at top, $wedge) 50% / #{$tooth} 100%;
+    animation: hero-tear 0.5s var(--ease-out) both;
+  }
+
+  // tablet: o painel só arredonda do lado esquerdo
+  @include up(md) {
+    .top {
+      border-radius: rem(20) 0 0 0;
+    }
+
+    .bottom {
+      border-bottom-left-radius: rem(20);
+    }
+  }
+}
+
+//animacao do rasgo
+@keyframes hero-tear {
+  0% { transform: none; }
+  30% { transform: translateX(-4px) rotate(-0.6deg); }
+  100% { transform: translate(-6px, 14px) rotate(1.2deg); }
+}

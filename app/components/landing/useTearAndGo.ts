@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState, type SyntheticEvent } from "react";
 
-// precisa bater com a duração da animação do canhoto no Ticket.module.scss
-const TEAR_MS = 650;
-
 // rasga o bilhete e só depois segue para o destino (go)
-export function useTearAndGo(go: () => void) {
+export function useTearAndGo(go: () => void, ms = 650) {
   const [torn, setTorn] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -36,7 +33,7 @@ export function useTearAndGo(go: () => void) {
 
     event.preventDefault(); //segura a navegação
     setTorn(true); //CSS anima o rasgo
-    timer.current = setTimeout(go, TEAR_MS);
+    timer.current = setTimeout(go, ms);
   }
 
   return { torn, tear };
