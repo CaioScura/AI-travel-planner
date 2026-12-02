@@ -54,7 +54,7 @@
     &[data-variant="primary"] {
       background: color(accent);
       color: color(on-accent);
-      box-shadow: shadow(accent);
+      // box-shadow: shadow(accent);
 
       &:hover:not(:disabled) {
         background: color(accent-strong);

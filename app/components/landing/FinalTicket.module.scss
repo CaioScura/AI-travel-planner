@@ -39,7 +39,7 @@ $sea: #d3e3f5; // a mesma cor do mar do mapa (MapBackground)
 
 // "Última chamada" em amarelo, no estilo dos rótulos do bilhete
 .eyebrow {
-  font-size: rem(11);
+  font-size: rem(12);
   font-weight: weight("semibold");
   color: color(highlight);
 }
@@ -59,17 +59,8 @@ $sea: #d3e3f5; // a mesma cor do mar do mapa (MapBackground)
   color: var(--ticket-muted); // variável do Ticket escuro (branco 60%)
 }
 
-// botão primary pintado de amarelo
-// (este módulo vence a @layer components do Button)
 .button {
   border-radius: radius("xl");
-  background: color(highlight);
-  color: color(text);
-  box-shadow: none; // tira a sombra azul do primary
-
-  &:hover {
-    background: color(highlight-hover);
-  }
 
   svg {
     width: space(5);

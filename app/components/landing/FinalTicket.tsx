@@ -16,7 +16,6 @@ export function FinalTicket() {
       <div className={styles.container}>
         <Reveal>
           <Ticket
-            
             stub={
               <>
                 <TicketField label="Embarque">agora, sem cadastro</TicketField>
@@ -26,7 +25,6 @@ export function FinalTicket() {
               </>
             }
           >
-            <p className={styles.eyebrow}>Última chamada</p>
             <h2 id="cta-titulo" className={styles.title}>
               Sua próxima viagem começa no mapa.
             </h2>
