@@ -1,8 +1,8 @@
-# ✈️ AI Travel Planner (TripMind)
+# ✈️ Kamino — AI Travel Planner
 
-**Sua próxima aventura, planejada com inteligência.**
+**Diga o destino, a gente traça o caminho.**
 
-O AI Travel Planner — chamado de **TripMind** dentro do app — é uma aplicação web que transforma um destino e algumas preferências em um roteiro de viagem dia a dia, gerado por IA e desenhado em um mapa interativo.
+O **Kamino** é uma aplicação web que transforma um destino e algumas preferências em um roteiro de viagem dia a dia, gerado por IA e desenhado em um mapa interativo.
 
 O objetivo é unir uma experiência intuitiva, um design de interface moderno, mapas interativos e recomendações com IA em uma experiência fluida de planejamento de viagens.
 
@@ -10,7 +10,7 @@ O objetivo é unir uma experiência intuitiva, um design de interface moderno, m
 
 Planejar uma viagem costuma envolver pesquisar destinos, comparar atividades, organizar horários e lidar com preferências espalhadas por várias plataformas.
 
-O TripMind simplifica tudo em um único fluxo:
+O Kamino simplifica tudo em um único fluxo:
 
 1. **Escolha o destino** — busque uma cidade, estado ou país, ou clique em qualquer ponto do mapa.
 2. **Defina suas preferências** — duração da viagem, interesses, ritmo e observações livres.
@@ -23,9 +23,19 @@ Este é um projeto de portfólio, com foco em Engenharia Front-end, UI/UX Design
 ### ✅ Implementadas
 
 #### 🏠 Landing Page
-- Seção hero com um card de pedido de viagem sobre um mapa em tela cheia.
-- Painel "Como funciona" e um roteiro de exemplo (Barcelona) com abas por dia.
-- Interface em vidro (glassmorphism) sobre o mapa.
+A landing segue a metáfora da viagem: mapas, paradas numeradas, rotas pontilhadas e bilhetes.
+
+- **Hero** — mapa ilustrado de Barcelona em tela cheia (SVG próprio: quarteirões do Eixample, parques, mar, pontos de interesse e uma rota que se desenha sozinha) com um painel branco à direita:
+  - formulário com destino, quantidade de dias, ritmo e interesses (etiquetas marcáveis), usando as mesmas opções do planejador;
+  - legenda do mapa, chips de navegação no estilo Google Maps e uma bússola com animação no hover;
+  - entrada em cascata do título, texto, campos e botão.
+- **Barra flutuante** — aparece quando o hero sai da tela, com entrada em mola e itens em cascata; a largura acompanha o conteúdo.
+- **Como funciona** — três paradas numeradas ligadas por uma linha pontilhada, cada uma com uma mini prévia (bilhete, paradas do dia, conversa); a logo no fim da linha "pulsa" quando a última parada aparece.
+- **Exemplo** — roteiro de 5 dias em Barcelona em abas acessíveis (setas, Home/End) com 3 paradas por dia, ao lado do mesmo mapa ilustrado, que só anima quando entra na tela.
+- **Dúvidas** — perguntas em acordeão (`<details>` nativo, uma aberta por vez) com uma rota vertical cujas bolinhas se preenchem ao abrir, e um mini trajeto mala → pino que se desenha ao aparecer.
+- **Última chamada** — bilhete de embarque sobre um fundo cor de mar com ondas no topo.
+- **Rodapé** — links, créditos dos serviços usados e LinkedIn do autor.
+- Animações de entrada com um componente `Reveal` (IntersectionObserver) e respeito a `prefers-reduced-motion`.
 
 #### 🧭 Escolha do Destino (`/planejar`)
 - Busca enquanto você digita por cidades, estados e países.
@@ -62,7 +72,7 @@ Este é um projeto de portfólio, com foco em Engenharia Front-end, UI/UX Design
 - Editar, remover e reordenar atividades.
 - Refinar o roteiro a partir do feedback do usuário.
 - Salvar viagens e favoritar lugares (exige contas e banco de dados).
-- Controles do mapa da landing page funcionando (camadas, zoom, localização).
+- Abrir o planejador já preenchido com o que foi escolhido no formulário do hero.
 
 ## 🛠️ Tecnologias
 
@@ -71,14 +81,15 @@ Este é um projeto de portfólio, com foco em Engenharia Front-end, UI/UX Design
 | [Next.js 16](https://nextjs.org/) (App Router, Turbopack) | Framework, rotas e rotas de API |
 | React 19 | Interface baseada em componentes |
 | TypeScript | Tipagem e código fácil de manter |
-| Tailwind CSS 4 | Estilização e layouts responsivos |
+| [Sass](https://sass-lang.com/) (SCSS Modules) | Estilização: design system próprio com tokens, funções e mixins |
 | [MapLibre GL](https://maplibre.org/) + [react-map-gl](https://visgl.github.io/react-map-gl/) | Mapa vetorial interativo |
 | [OpenFreeMap](https://openfreemap.org/) | Tiles e estilos de mapa gratuitos (sem chave de API) |
 | [Photon](https://photon.komoot.io/) (OpenStreetMap) | Busca de lugares, geocodificação reversa e localização de cada parada |
 | [Valhalla](https://valhalla.github.io/valhalla/) (servidor público da FOSSGIS) | Rotas a pé entre as paradas |
 | [Google Gemini](https://ai.google.dev/) (`@google/genai`) | Geração dos roteiros |
 | [Zod](https://zod.dev/) | Validação das respostas da IA e geração do JSON Schema |
-| lucide-react | Ícones |
+| lucide-react | Ícones da interface |
+| react-icons | Ícones de marcas (LinkedIn) |
 | Geist | Tipografia |
 
 Ainda planejados: PostgreSQL + Prisma para persistência, autenticação e deploy.
@@ -99,12 +110,21 @@ app/
 │   └── route                   POST — caminho a pé entre as paradas (Valhalla)
 │
 ├── components/
-│   ├── landing/                Hero, NavBar, PromptCard, painéis Como Funciona e Exemplo
-│   ├── map/                    TripMap, pins, linha da rota, câmera, localização do usuário
+│   ├── landing/                Hero, StickyNav, HowItWorks, ExampleDays/ExampleMap, Faq,
+│   │                           FinalTicket, Ticket, Section, Footer
+│   ├── map/                    TripMap, pins, linha da rota, câmera, localização do usuário,
+│   │                           MapBackground (mapa ilustrado de Barcelona em SVG)
 │   ├── planner/                Painel do planejador, busca de destino, preferências, roteiro
-│   └── ui/                     Button, GlassPanel, Panel, Logo
+│   └── ui/                     Button, IconButton, GlassPanel, SearchField, Notice, Logo, Reveal
+│
+├── styles/                     Design system em SCSS
+│   ├── abstracts/              Tokens (cores, espaços, raios, sombras) + funções e mixins
+│   ├── base/                   Reset, variáveis CSS e tipografia
+│   ├── animations/             Keyframes e regra de movimento reduzido
+│   └── main.scss               Ponto de entrada global
 │
 └── lib/
+    ├── content.ts              Textos e dados da landing (hero, passos, exemplo, dúvidas)
     ├── ai/                     Cliente do Gemini, prompt e schema Zod
     ├── geo/                    Geocodificação, rotas, estilo do mapa, enquadramento, localização
     ├── trip/                   Tipos, preferências, validação, montagem do roteiro, roteiro de exemplo
@@ -191,9 +211,11 @@ Este projeto busca demonstrar, na prática:
   - Definir os fluxos do usuário e os requisitos da aplicação.
   - Criar o design system (painéis de vidro sobre o mapa, paleta parecida com a do Google Maps).
   - Desenhar a landing page e a experiência de criação de viagem.
+  - Redesenhar a landing com a identidade Kamino (mapa ilustrado, paradas, bilhetes).
 
 - [x] **Fase 2 — Base do Front-end**
-  - Configurar Next.js, TypeScript e Tailwind CSS.
+  - Configurar Next.js e TypeScript.
+  - Migrar a estilização de Tailwind CSS para SCSS Modules com design system próprio.
   - Criar componentes de interface reutilizáveis.
   - Implementar layouts responsivos e navegação.
   - Desenvolver o fluxo de criação (destino → preferências → roteiro).
@@ -270,6 +292,8 @@ Possíveis melhorias:
 ## 👨‍💻 Autor
 
 Desenvolvido por [Caio Scura](https://github.com/CaioScura) como projeto pessoal de portfólio, para explorar desenvolvimento web moderno, Engenharia Front-end e aplicações com IA.
+
+[Portfólio](https://caio-scura-dev.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/caio-scura/) · [GitHub](https://github.com/CaioScura)
 
 ---
 
