@@ -12,11 +12,11 @@ export function Hero() {
     <section id="inicio" className={styles.hero}>
       <div className={styles.map}>
         <MapBackground />
+        <MapChips />
         <Compass />
       </div>
 
-      {/* painel branco: o form envolve tudo (campos em cima, botão embaixo da linha tracejada).
-          GET para o planejador: os campos vão na URL (?destino=...&quando=...&quem=...) */}
+      {/* PAINEL COM A LOGO E O FORM */}
       <form action="/planejar" className={styles.panel}>
         <div className={styles.top}>
           
@@ -25,13 +25,13 @@ export function Hero() {
               <Logo />
             </Link>
 
-            <nav aria-label="Principal" className={styles.nav}>
+            {/* <nav aria-label="Principal" className={styles.nav}>
               {navLinks.map((l) => (
                 <a key={l.href} href={l.href}>
                   {l.label}
                 </a>
               ))}
-            </nav>
+            </nav> */}
           </div>
 
           <div className={styles.content}>
@@ -104,5 +104,21 @@ function Compass() {
         </g>
       </svg>
     </span>
+  );
+}
+
+
+// links de navegação como "chips" em cima do mapa (estilo Google Maps)
+function MapChips() {
+  return (
+    <nav aria-label="Principal" className={styles.chips}>
+      {navLinks.map(({ label, href, icon: Icon }, i) => (
+        
+        <a key={href} href={href} className={styles.chip} style={{ "--i": i } as CSSProperties}>
+          <Icon aria-hidden />
+          {label}
+        </a>
+      ))}
+    </nav>
   );
 }

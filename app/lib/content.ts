@@ -1,3 +1,5 @@
+import { CircleHelp, Map as MapIcon, Route } from "lucide-react";
+
 
 export const siteConfig = {
   name: "Kamino",
@@ -10,9 +12,9 @@ export const siteConfig = {
 };
 
 export const navLinks = [
-  { label: "Como funciona", href: "#como-funciona" },
-  { label: "Exemplo", href: "#exemplo" },
-  { label: "Dúvidas", href: "#duvidas" },
+  { label: "Como funciona", href: "#como-funciona", icon: Route },
+  { label: "Exemplo", href: "#exemplo", icon: MapIcon },
+  { label: "Dúvidas", href: "#duvidas", icon: CircleHelp },
 ];
 
 

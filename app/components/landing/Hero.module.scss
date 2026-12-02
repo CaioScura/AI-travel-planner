@@ -31,6 +31,78 @@
   }
 }
 
+
+
+///////////////////////////////////////
+/// // ---------- chips de navegação (em cima do mapa) ----------
+.chips {
+  position: absolute;
+  top: space(2);
+  left: space(2);
+  right: space(2);
+  display: flex;
+  gap: space(2);
+  padding: space(2);
+
+  // celular se não couber, desliza para o lado
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  // tablet para antes do painel e não precisa mais rolar
+  @include up(md) {
+    right: calc(var(--panel-width) + #{space(2)});
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
+
+.chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: space(2);
+  height: space(9);
+  padding-inline: space(3) space(4);
+  border-radius: radius("full");
+  background: color(surface);
+  box-shadow:
+    0 1px 3px rgb(60 64 67 / 0.15),
+    0 2px 8px -4px rgb(60 64 67 / 0.25);
+  @include text("sm");
+  font-weight: weight("medium");
+  color: color(text);
+  white-space: nowrap;
+
+  // entrada em cascata quando a página carrega
+  animation: var(--animate-fade-up);
+  animation-delay: calc(300ms + var(--i, 0) * 80ms);
+
+  transition:
+    background-color duration(fast),
+    box-shadow duration(fast);
+
+  svg {
+    width: rem(16);
+    height: rem(16);
+    color: color(accent);
+  }
+
+
+  &:hover {
+    background: color-mix(in srgb, color(accent) 8%, color(surface));
+    box-shadow:
+      0 1px 3px rgb(60 64 67 / 0.2),
+      0 4px 12px -4px rgb(60 64 67 / 0.3);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+///////////////////////////////////////
+
+
+
 .compass {
   @include center;
   position: absolute;
