@@ -22,7 +22,7 @@ export function Hero() {
           
           <div className={styles.header}>
             <Link href="/" aria-label="Início" className={styles.logo}>
-              <Logo />
+              <Logo className={styles.logo} />
             </Link>
 
             {/* <nav aria-label="Principal" className={styles.nav}>
@@ -37,7 +37,7 @@ export function Hero() {
           <div className={styles.content}>
             <h1 className={styles.title}>
               {hero.title[0]}
-              <br />
+              {/* <br /> */}
               {hero.title[1]}
             </h1>
             <p className={styles.lead}>{hero.lead}</p>

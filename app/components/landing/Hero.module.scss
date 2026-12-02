@@ -18,12 +18,12 @@
 
 // ---------- mapa ----------
 .map {
-  position: relative; // o MapBackground ocupa este espaço todo
+  position: relative;
   isolation: isolate;
   min-height: 55svh;
   overflow: hidden;
 
-  // tablet+: fica atrás de tudo, ocupando a tela inteira
+  // tablet fica atrás de tudo, ocupando a tela inteira
   @include up(md) {
     position: absolute;
     inset: 0;
@@ -157,22 +157,21 @@
 
 // ---------- painel ----------
 .panel {
-  position: relative; // fica por cima do mapa
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: var(--panel-pad);
-  border-radius: rem(20) rem(20) 0 0; // celular: cantos de cima
+  border-radius: rem(20) rem(20) 0 0;
   background: color(surface);
   box-shadow: 0 -8px 32px -16px rgb(60 64 67 / 0.3);
 
   @include up(md) {
     grid-column: 2;
-    border-radius: rem(20) 0 0 rem(20); // tablet+: cantos do lado do mapa
+    border-radius: rem(20) 0 0 rem(20);
     box-shadow: -8px 0 32px -16px rgb(60 64 67 / 0.3);
   }
 }
 
-// parte de cima: links, título e campos (estica e empurra o botão para baixo)
 .top {
   flex: 1;
 }
@@ -214,11 +213,17 @@
 }
 
 .title {
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-size: clamp(1rem, 2.5vw, 2.75rem);
   font-weight: weight("semibold");
   line-height: 1.1;
   animation: var(--animate-fade-up);
 }
+
+.logo{
+  height: space(13);
+  width: auto;
+}
+
 
 .lead {
   margin-top: space(4);
@@ -229,7 +234,7 @@
 // ---------- campos ----------
 .fields {
   display: grid;
-  grid-template-columns: 1fr 1fr; // "Quando" e "Quem" lado a lado
+  grid-template-columns: 1fr 1fr;
   gap: space(4) space(3);
   margin-top: space(8);
   padding-bottom: space(8);
@@ -279,7 +284,7 @@
 }
 
 .cta {
-  border-radius: radius("lg"); // ajusta o Button (pílula → cantos arredondados)
+  border-radius: radius("lg");
 }
 
 .legend {

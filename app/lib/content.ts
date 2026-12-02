@@ -20,7 +20,7 @@ export const navLinks = [
 
 // HERO: textos do painel e valores iniciais do formulário
 export const hero = {
-  title: ["Diga o destino,", "a gente traça o caminho."], // cada item = uma linha
+  title: ["Diga o destino, ", "a gente traça o caminho."], // cada item = uma linha
   lead: "Um roteiro do seu dia a dia, com seus interesses, seu ritmo e o seu orçamento.",
   form: { to: "Barcelona", when: "02–10 jun", who: "Sozinho" },
 };
