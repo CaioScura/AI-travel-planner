@@ -1,11 +1,11 @@
-import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import { navLinks } from "@/app/lib/content";
+import { FaFigma, FaGithub, FaLinkedin } from "react-icons/fa6";
 import { Logo } from "@/app/components/ui/Logo";
 import styles from "./Footer.module.scss";
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/caio-scura/";
 const PORTFOLIO_URL = "https://caio-scura-dev.vercel.app/";
 const GITHUB_URL = "https://github.com/CaioScura/AI-travel-planner";
+const FIGMA_URL = "https://www.figma.com/design/KkGix6KxZyg498XepzpmkZ/Kamino?node-id=1-2&t=le5OWutgbXDBhLjy-1";
 const OSM_COPYRIGHT_URL = "https://www.openstreetmap.org/copyright";
 
 
@@ -32,18 +32,18 @@ export function Footer() {
 
         <div className={styles.meta}>
           <nav aria-label="Rodapé" className={styles.links}>
-            {navLinks.map((l) => (
-              <a key={l.href} href={l.href}>
-                {l.label}
-              </a>
-            ))}
             <a href={PORTFOLIO_URL} {...external}>
               Meu Portfólio
             </a>
             {/* código do projeto: o que mais interessa para quem avalia o portfólio */}
-            <a href={GITHUB_URL} {...external} className={styles.github}>
+            <a href={GITHUB_URL} {...external} className={styles.iconLink}>
               <FaGithub aria-hidden />
               GitHub
+            </a>
+            {/* arquivo de design no Figma */}
+            <a href={FIGMA_URL} {...external} className={styles.iconLink}>
+              <FaFigma aria-hidden />
+              Figma
             </a>
           </nav>
 
