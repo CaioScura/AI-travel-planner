@@ -1,10 +1,17 @@
-import { FaLinkedin } from "react-icons/fa6";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { navLinks } from "@/app/lib/content";
 import { Logo } from "@/app/components/ui/Logo";
 import styles from "./Footer.module.scss";
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/caio-scura/";
 const PORTFOLIO_URL = "https://caio-scura-dev.vercel.app/";
+const GITHUB_URL = "https://github.com/CaioScura/AI-travel-planner";
+const OSM_COPYRIGHT_URL = "https://www.openstreetmap.org/copyright";
+
+
+//links externos
+const external = { target: "_blank", rel: "noreferrer" } as const;
+
 
 /** Rodapé da landing: logo, links e créditos dos serviços usados */
 export function Footer() {
@@ -15,8 +22,8 @@ export function Footer() {
           <Logo variant="nameOnly" className={styles.logo} />
 
           <p className={styles.author}>
-            <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">
-              Desenvolvido por 
+            <a href={LINKEDIN_URL} {...external}>
+              Desenvolvido por
               <FaLinkedin aria-hidden />
               Caio Scura
             </a>
@@ -30,11 +37,23 @@ export function Footer() {
                 {l.label}
               </a>
             ))}
-            <a href={PORTFOLIO_URL} target="_blank" rel="noreferrer">
+            <a href={PORTFOLIO_URL} {...external}>
               Meu Portfólio
             </a>
+            {/* código do projeto: o que mais interessa para quem avalia o portfólio */}
+            <a href={GITHUB_URL} {...external} className={styles.github}>
+              <FaGithub aria-hidden />
+              GitHub
+            </a>
           </nav>
-          <p className={styles.credits}>Mapas © OpenStreetMap · Caminhos: Valhalla · Roteiros: Google Gemini</p>
+
+          <p className={styles.credits}>
+            Mapas ©{" "}
+            <a href={OSM_COPYRIGHT_URL} {...external}>
+              OpenStreetMap
+            </a>{" "}
+            · Caminhos: Valhalla · Roteiros: Google Gemini
+          </p>
         </div>
       </div>
     </footer>

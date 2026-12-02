@@ -87,3 +87,27 @@
     @include text("xs");
     color: color(text-faint);
 }
+
+
+// GitHub: ícone e texto alinhados, igual ao link do LinkedIn
+.github {
+  display: inline-flex;
+  align-items: center;
+  gap: space(1.5);
+
+  svg {
+    width: rem(16);
+    height: rem(16);
+  }
+}
+
+// link do OpenStreetMap: sublinhado discreto para mostrar que é clicável
+.credits a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color duration(fast);
+
+  &:hover {
+    color: color(text);
+  }
+}
