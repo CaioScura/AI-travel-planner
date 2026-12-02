@@ -14,7 +14,7 @@ export function Footer() {
           <Logo variant="nameOnly" className={styles.logo} />
 
           <a href={PORTFOLIO_URL} target="_blank" rel="noreferrer">
-            Projeto de portfólio · Caio Scura
+            Desenvolvido por Caio Scura
           </a>
         </div>
 

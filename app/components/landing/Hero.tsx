@@ -97,8 +97,11 @@ function Compass() {
     <span aria-hidden className={styles.compass}>
       <svg viewBox="0 0 40 40">
         <text x="20" y="11" textAnchor="middle" fontSize="8" fontWeight="700" fill="#3c4043">N</text>
-        <path d="M20 13 L23.5 24 L16.5 24 Z" fill="#ea4335" />
-        <path d="M16.5 24 L23.5 24 L20 35 Z" fill="#3c4043" />
+        {/* a agulha (metade vermelha + metade escura) gira junta no hover */}
+        <g className={styles.needle}>
+          <path d="M20 13 L23.5 24 L16.5 24 Z" fill="#ea4335" />
+          <path d="M16.5 24 L23.5 24 L20 35 Z" fill="#3c4043" />
+        </g>
       </svg>
     </span>
   );

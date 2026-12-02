@@ -21,7 +21,7 @@
 
   @include up(md) {
     --ticket-pad: #{space(8)};
-    grid-template-columns: 1fr var(--ticket-stub); // parte principal + canhoto
+    grid-template-columns: 1fr var(--ticket-stub);
   }
 
   &[data-tone="dark"] {

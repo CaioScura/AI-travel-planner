@@ -47,10 +47,40 @@
     right: calc(var(--panel-width) + #{space(4)});
   }
 
+  transition:
+    transform duration(fast) ease(out),
+    box-shadow duration(fast);
+
   svg {
     width: space(9);
     height: space(9);
   }
+
+  // hover: o círculo cresce um pouco e a agulha balança até parar no norte
+  &:hover {
+    transform: scale(1.08);
+    box-shadow: shadow(md);
+
+    .needle {
+      animation: needle-swing 1.1s ease(out);
+    }
+  }
+}
+
+// a agulha gira em volta do próprio centro (x 20, y 24 no desenho de 40×40)
+.needle {
+  transform-box: view-box;
+  transform-origin: 20px 24px;
+}
+
+// balanço de bússola: vai, volta, passa um pouco e assenta
+@keyframes needle-swing {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(24deg); }
+  50% { transform: rotate(-14deg); }
+  70% { transform: rotate(7deg); }
+  85% { transform: rotate(-3deg); }
+  100% { transform: rotate(0); }
 }
 
 // ---------- painel ----------
