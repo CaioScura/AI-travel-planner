@@ -76,12 +76,24 @@ $ink: color-mix(in srgb, var(--stop-color) 70%, black); // texto escuro (rótulo
   }
 }
 
-// "K" do Kamino no fim da linha (só na última coluna)
+//logo K
 .end {
   position: absolute;
   right: 0;
   padding-left: space(1);
-  background: color(paper); // esconde a linha atrás da logo
+  background: color(paper);
+
+  //quando o Reveal da bolinha (irmão no mesmo trilho) aparece, a logo pulsa uma vez
+  .track:has([data-visible]) & {
+    animation: logo-bump 0.6s var(--ease-out) calc(var(--delay, 0ms) + 150ms);
+  }
+}
+
+// cresce um pouco e volta ao tamanho original
+@keyframes logo-bump {
+  0%,
+  100% { transform: scale(1); }
+  45% { transform: scale(1.5); }
 }
 
 // o Reveal fica entre o .step e o .card: ele ocupa o espaço que era do card

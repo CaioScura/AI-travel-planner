@@ -66,7 +66,17 @@ export function HowItWorks() {
               <span className={styles.stop}>{i + 1}</span>
             </Reveal>  
 
-            {i === last && <Image src={siteConfig.logo} alt="" width={20} height={29} className={styles.end} />}
+
+            {i === last && (
+              <Image
+                src={siteConfig.logo}
+                alt=""
+                width={26}
+                height={32}
+                className={styles.end}
+                style={{ "--delay": `${i * 150}ms` } as CSSProperties}
+              />
+            )}
           </div>
 
         <Reveal delay={i * 120} className={styles.reveal}>
