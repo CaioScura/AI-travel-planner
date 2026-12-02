@@ -38,6 +38,73 @@
   color: color(text-muted);
 }
 
+// ---------- mini trajeto: mala → linha pontilhada → pino ----------
+.aside {
+  display: grid;
+  align-content: start;
+  gap: space(12);
+}
+
+.route {
+  display: flex;
+  align-items: center;
+  gap: space(3);
+}
+
+.bag {
+  flex-shrink: 0;
+  width: space(6);
+  height: space(6);
+  color: color(accent);
+}
+
+// a linha "se desenha" da esquerda para a direita (o recorte vai abrindo)
+.line {
+  flex: 1;
+  border-top: 2px dotted color(border);
+  clip-path: inset(0 100% 0 0);
+
+  .journey[data-visible] & {
+    animation: route-grow 1s var(--ease-in-out) 0.4s both;
+  }
+}
+
+// o pino aparece no fim da linha: cresce um pouco além e volta ao normal
+.pin {
+  flex-shrink: 0;
+  width: space(6);
+  height: space(6);
+  color: #ea4335; // vermelho do sistema
+  fill: currentColor;
+  stroke: currentColor;
+  opacity: 0;
+  transform-origin: 50% 100%; // "quica" a partir da ponta
+
+  circle {
+    fill: color(surface); // furinho branco no meio
+  }
+
+  .journey[data-visible] & {
+    animation: pin-bump 0.5s var(--ease-out) 1.4s both; // 0.4s + 1s da linha
+  }
+}
+
+.note {
+  margin-top: space(4);
+  @include text("sm");
+  color: color(text-muted);
+}
+
+@keyframes route-grow {
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes pin-bump {
+  0% { opacity: 0; transform: scale(0.4); }
+  60% { opacity: 1; transform: scale(1.25); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
 
 
 

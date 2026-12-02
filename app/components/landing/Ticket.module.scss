@@ -36,8 +36,7 @@
   &[data-size="sm"] {
     --ticket-pad: #{space(5)};
     --ticket-stub: 11rem;
-  }
-} // ← o .ticket fecha AQUI
+  }} // ← o .ticket fecha AQUI
 
 .main {
   padding: var(--ticket-pad);
@@ -77,7 +76,6 @@
   &[data-side="start"] { top: calc(-1 * #{space(3)}); }
   &[data-side="end"] { bottom: calc(-1 * #{space(3)}); }
 }
-
 // ---------- campos ----------
 .field {
   min-width: 0;

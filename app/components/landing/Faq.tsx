@@ -1,21 +1,34 @@
-import { faq, steps  } from "@/app/lib/content";
+import { faq, steps } from "@/app/lib/content";
 import { Reveal } from "@/app/components/ui/Reveal";
 import styles from "./Faq.module.scss";
-import { ChevronDown } from "lucide-react";
+import { BriefcaseBusiness, ChevronDown, MapPin } from "lucide-react";
 import { CSSProperties } from "react";
 
 export function Faq() {
   return (
     <section id="duvidas" aria-labelledby="duvidas-titulo" className={styles.section}>
       <div className={styles.container}>
-        <Reveal>
-          <header className={styles.header}>
-            <h2 id="duvidas-titulo" className={styles.title}>
-              Alguma dúvida no caminho?
-            </h2>
-            <p className={styles.lead}>O essencial para planejar com tranquilidade.</p>
-          </header>
-        </Reveal>
+        {/* coluna da esquerda: título + mini trajeto (mala → pino) */}
+        <div className={styles.aside}>
+          <Reveal>
+            <header className={styles.header}>
+              <h2 id="duvidas-titulo" className={styles.title}>
+                Alguma dúvida no caminho?
+              </h2>
+              <p className={styles.lead}>O essencial para planejar com tranquilidade.</p>
+            </header>
+          </Reveal>
+
+          {/* quando o Reveal marca data-visible: a linha se desenha e depois o pino "pula" */}
+          <Reveal delay={150} className={styles.journey}>
+            <div aria-hidden className={styles.route}>
+              <BriefcaseBusiness className={styles.bag} />
+              <span className={styles.line} />
+              <MapPin className={styles.pin} />
+            </div>
+            <p className={styles.note}>Malas prontas? Escolha seu roteiro que a Kamino te ajuda.</p>
+          </Reveal>
+        </div>
 
         <ul className={styles.list}>
           {faq.map((item, i) => {

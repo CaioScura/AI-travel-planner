@@ -48,18 +48,14 @@
   left: space(2);
   right: space(2);
   display: flex;
-  gap: space(2);
+  flex-wrap: wrap; // se ainda assim não couber, quebra de linha em vez de cortar
+  gap: space(1.5);
   padding: space(2);
 
-  // celular se não couber, desliza para o lado
-  overflow-x: auto;
-  scrollbar-width: none;
-
-  // tablet para antes do painel e não precisa mais rolar
+  // tablet: para antes do painel
   @include up(md) {
     right: calc(var(--panel-width) + #{space(2)});
-    flex-wrap: wrap;
-    overflow: visible;
+    gap: space(2);
   }
 }
 
@@ -67,18 +63,27 @@
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  gap: space(2);
-  height: space(9);
-  padding-inline: space(3) space(4);
+  // celular: chip compacto (os 3 cabem lado a lado)
+  gap: space(1.5);
+  height: space(8);
+  padding-inline: space(2.5) space(3);
   border-radius: radius("full");
   background: color(surface);
   box-shadow:
     0 1px 3px rgb(60 64 67 / 0.15),
     0 2px 8px -4px rgb(60 64 67 / 0.25);
-  @include text("sm");
+  @include text("xs");
   font-weight: weight("medium");
   color: color(text);
   white-space: nowrap;
+
+  // tablet+: tamanho normal
+  @include up(md) {
+    gap: space(2);
+    height: space(9);
+    padding-inline: space(3) space(4);
+    @include text("sm");
+  }
 
   // entrada em cascata quando a página carrega
   animation: var(--animate-fade-up);
@@ -89,9 +94,14 @@
     box-shadow duration(fast);
 
   svg {
-    width: rem(16);
-    height: rem(16);
+    width: rem(14);
+    height: rem(14);
     color: color(accent);
+
+    @include up(md) {
+      width: rem(16);
+      height: rem(16);
+    }
   }
 
 

@@ -15,9 +15,9 @@ type TicketProps = {
 // "casca" do bilhete: parte principal + linha picotada + canhoto com furos
 export function Ticket({ children, stub, tone = "light", size = "md", torn, className }: TicketProps) {
   return (
-    <div className={cn(styles.ticket, className)} 
-    data-tone={tone} 
-    data-size={size} 
+    <div className={cn(styles.ticket, className)}
+    data-tone={tone}
+    data-size={size}
     data-torn={torn || undefined}>
       <div className={styles.main}>{children}</div>
 

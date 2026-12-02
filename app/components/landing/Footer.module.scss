@@ -2,7 +2,7 @@
 
 
 .footer {
-    padding-block: space(10);
+    padding-block: space(8);
     border-top: 1px solid rgb(0 0 0 / 0.06);
 }
 
@@ -13,22 +13,49 @@
   margin-inline: auto;
   padding-inline: space(8);
   flex-wrap: wrap;
+  align-items: center; // as duas colunas alinhadas pelo meio (sem sobra embaixo)
   justify-content: space-between;
   gap: space(6);
 }
 
 //logo e projeto portfolio
 .brand {
+    display: flex; // empilha logo + link sem o espaço "fantasma" de imagem inline
+    flex-direction: column;
+    align-items: flex-start; // sem isso a coluna estica a logo na largura toda (distorce)
+    gap: space(2);
     @include text("sm");
     color: color(text-muted);
+}
 
-    p {
-        margin-top: space(2);
+// "Desenvolvido por [in] Caio Scura": texto e ícone alinhados no mesmo link
+.author a {
+    display: inline-flex;
+    align-items: center;
+    gap: space(1.5); // o JSX corta o espaço antes da quebra de linha; o gap repõe
+    transition: color duration(fast);
+
+    svg {
+        flex-shrink: 0;
+        width: rem(16);
+        height: rem(16);
+        color: inherit; // cinza, igual ao texto
+        transition: color duration(fast);
+    }
+
+    &:hover {
+        color: color(text);
+
+        svg {
+            color: #0a66c2; // azul do LinkedIn só no hover
+        }
     }
 }
 
 // a logo é a mesma da navbar, só que menor: ajuste a altura (a largura acompanha)
 .logo {
+    display: block;
+    width: auto;
     height: space(7);
 }
 
@@ -36,10 +63,7 @@
 .meta {
     display: flex;
     flex-direction: column;
-    // gap: space(2);
-    p {
-        margin-top: space(2);
-    }
+    gap: space(2);
 
     @include up(md) {
         align-items: flex-end;
@@ -49,7 +73,8 @@
 // os links lado a lado; hover com a cor de destaque
 .links {
     display: flex;
-    // gap: space(5);
+    flex-wrap: wrap;
+    gap: space(2) space(5);
     @include text("sm");
 
     a:hover {

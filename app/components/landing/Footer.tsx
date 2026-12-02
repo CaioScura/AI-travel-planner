@@ -1,8 +1,9 @@
+import { FaLinkedin } from "react-icons/fa6";
 import { navLinks } from "@/app/lib/content";
 import { Logo } from "@/app/components/ui/Logo";
 import styles from "./Footer.module.scss";
 
-const GITHUB_URL = "https://github.com/CaioScura/AI-travel-planner";
+const LINKEDIN_URL = "https://www.linkedin.com/in/caio-scura/";
 const PORTFOLIO_URL = "https://caio-scura-dev.vercel.app/";
 
 /** Rodapé da landing: logo, links e créditos dos serviços usados */
@@ -13,9 +14,11 @@ export function Footer() {
         <div className={styles.brand}>
           <Logo variant="nameOnly" className={styles.logo} />
 
-          <p>
-            <a href={PORTFOLIO_URL} target="_blank" rel="noreferrer">
-              Desenvolvido por Caio Scura
+          <p className={styles.author}>
+            <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">
+              Desenvolvido por 
+              <FaLinkedin aria-hidden />
+              Caio Scura
             </a>
           </p>
         </div>
@@ -27,8 +30,8 @@ export function Footer() {
                 {l.label}
               </a>
             ))}
-            <a href={GITHUB_URL} target="_blank" rel="noreferrer">
-              GitHub
+            <a href={PORTFOLIO_URL} target="_blank" rel="noreferrer">
+              Meu Portfólio
             </a>
           </nav>
           <p className={styles.credits}>Mapas © OpenStreetMap · Caminhos: Valhalla · Roteiros: Google Gemini</p>
