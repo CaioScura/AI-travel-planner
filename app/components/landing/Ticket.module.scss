@@ -93,3 +93,80 @@
   margin-top: space(1);
   font-size: rem(18);
 }
+
+
+// ============================================================
+// RASGO (data-torn) => ANIMAÇÃO DE BILHETE SENDO RASGADO
+// ============================================================
+//serrilhado cada "dente" do rasgo tem $tooth de largura
+$tooth: 12px;
+$wedge: #0000, #000 1deg 89deg, #0000 90deg;
+
+.ticket[data-torn]{
+  background: none;
+
+  .main,
+  .stub {
+    background: var(--ticket-bg);
+  }
+
+  .notch {
+    display: none;
+  }
+
+  // ---------- celular: canhoto embaixo, rasgo na horizontal ----------
+  .main {
+    border-radius: rem(20) rem(20) 0 0;
+    mask: conic-gradient(from -45deg at bottom, $wedge) 50% / #{$tooth} 100%; // dentes embaixo
+    animation: main-jolt-y 0.5s var(--ease-out);
+  }
+
+  .stub {
+    border-radius: 0 0 rem(20) rem(20);
+    border-color: transparent; // a linha tracejada dá lugar ao serrilhado
+    transform-origin: left top; // gira pela quina do picote, como papel sendo puxado
+    mask: conic-gradient(from 135deg at top, $wedge) 50% / #{$tooth} 100%; // dentes em cima
+    animation: stub-tear-y 0.65s ease-in both; // both: depois de cair, continua invisível
+  }
+
+  // ---------- tablet+: canhoto do lado, rasgo na vertical ----------
+  @include up(md) {
+    .main {
+      border-radius: rem(20) 0 0 rem(20);
+      mask: conic-gradient(from -135deg at right, $wedge) 50% / 100% #{$tooth}; // dentes à direita
+      animation-name: main-jolt-x;
+    }
+
+    .stub {
+      border-radius: 0 rem(20) rem(20) 0;
+      mask: conic-gradient(from 45deg at left, $wedge) 50% / 100% #{$tooth}; // dentes à esquerda
+      animation-name: stub-tear-x;
+    }
+  }
+}
+
+
+// canhoto "resiste" um instante e então cai girando para a direita
+@keyframes stub-tear-x {
+  0% { transform: none; }
+  20% { transform: rotate(-2deg); }
+  100% { transform: translate(48px, 140px) rotate(18deg); opacity: 0; }
+}
+
+// canhoto de baixo, mesma ideia, caindo para baixo
+@keyframes stub-tear-y {
+  0% { transform: none; }
+  20% { transform: rotate(-1.5deg); }
+  100% { transform: translate(24px, 120px) rotate(10deg); opacity: 0; }
+}
+
+// a parte que fica na mão dá um tranco para o lado oposto ao puxão
+@keyframes main-jolt-x {
+  0%, 100% { transform: none; }
+  30% { transform: translateX(-6px) rotate(-0.8deg); }
+}
+
+@keyframes main-jolt-y {
+  0%, 100% { transform: none; }
+  30% { transform: translateY(-5px) rotate(0.6deg); }
+}

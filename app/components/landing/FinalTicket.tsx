@@ -1,11 +1,20 @@
+"use client";
+
+import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/app/components/ui/Button";
 import { Ticket, TicketField } from "./Ticket";
 import styles from "./FinalTicket.module.scss";
 import { Reveal } from "@/app/components/ui/Reveal";
+import { useTearAndGo } from "./useTearAndGo";
 
 //bilhete escuro com o botão amarelo
 export function FinalTicket() {
+    const router = useRouter();
+    // ao clicar: rasga o canhoto e, quando ele some, vai para o planejador
+    const { torn, tear } = useTearAndGo(() => router.push("/planejar"));
+    
+
   return (
     <section aria-labelledby="cta-titulo" className={styles.section}>
       {/* topo ondulado: a "beira do mar", na mesma cor do fundo da seção */}
@@ -16,10 +25,11 @@ export function FinalTicket() {
       <div className={styles.container}>
         <Reveal>
           <Ticket
+            torn={torn}
             stub={
               <>
                 <TicketField label="Embarque agora">sem cadastro</TicketField>
-                <ButtonLink href="/planejar" size="lg" fullWidth className={styles.button}>
+                <ButtonLink href="/planejar" size="lg" fullWidth className={styles.button} onClick={tear}>
                   Traçar meu roteiro <ArrowRight />
                 </ButtonLink>
               </>
