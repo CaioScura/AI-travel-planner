@@ -12,6 +12,7 @@ export const siteConfig = {
 export const navLinks = [
   { label: "Como funciona", href: "#como-funciona" },
   { label: "Exemplo", href: "#exemplo" },
+  { label: "Dúvidas", href: "#duvidas" },
 ];
 
 
@@ -124,6 +125,24 @@ export const exampleDays: ExampleDay[] = [
 ];
 
 
+
+// DÚVIDAS
+export const faq = [
+  {
+    question: "Preciso ter um destino em mente?",
+    answer:
+      "Não. Conte quando quer viajar, seu orçamento e o tipo de experiência que procura. O Kamino pode ajudar você a encontrar um ponto de partida.",
+  },
+  {
+    question: "Posso mudar o roteiro depois?",
+    answer: "Sim. Troque lugares, ajuste o ritmo ou peça novas ideias. O plano acompanha você.",
+  },
+  {
+    question: "O Kamino faz reservas por mim?",
+    answer:
+      "Não. O roteiro ajuda no planejamento. Confirme preços, horários e disponibilidade diretamente com cada estabelecimento antes de reservar.",
+  },
+];
 
 // ROTEIROS PRONTOS
 export const readyTrips = [

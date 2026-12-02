@@ -1,0 +1,96 @@
+@use "abstracts" as *;
+
+
+$ease-in-back: cubic-bezier(0.36, 0, 0.66, -0.56);
+
+// tempo para o conteúdo terminar de sair antes da pílula subir
+$items-out: calc(var(--n) * 25ms);
+
+
+// ---------- navbar ----------
+.wrap {
+  position: fixed;
+  top: space(4);
+  left: 50%;
+  z-index: z(header);
+  // largura automática: cresce com o conteúdo, sem passar da tela
+  width: max-content;
+  max-width: calc(100% - #{space(8)});
+
+  // ESCONDIDA
+  opacity: 0;
+  transform: translate(-50%, -150%) scale(0.92);
+
+  //SAIDA: espera o conteudo sumir primeiro
+  transition:
+    transform 0.5s $ease-in-back $items-out,
+    opacity 0.25s var(--ease-out) calc(#{$items-out} + 0.25s);
+
+  // VISÍVEL
+  &[data-visible] {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+    // ENTRADA: começa na hora, com o quique do spring
+    transition:
+      transform 0.6s var(--ease-spring),
+      opacity 0.3s var(--ease-out);
+  }
+}
+
+
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: space(4);
+  height: space(14);
+  padding-inline: space(5) space(2);
+  border-radius: radius("full");
+}
+
+.logo {
+  height: space(7);
+}
+
+// ---------- conteúdo da cascata ----------
+.item {
+  display: flex;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out);
+
+  transition-delay: calc((var(--n) - 1 - var(--i)) * 50ms);
+
+  // ENTRADA: espera a pílula chegar (150ms) + 60ms por item, na ordem normal
+  .wrap[data-visible] & {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(150ms + var(--i) * 60ms);
+  }
+}
+
+// links no meio (somem no celular: lá fica só logo + botão)
+.links {
+  display: none;
+
+  @include up(md) {
+    display: flex;
+    gap: space(6);
+    margin-inline: space(4); // respiro extra entre logo | links | botão
+  }
+
+  a {
+    @include text("sm");
+    color: color(text-muted);
+
+    &:hover {
+      color: color(text);
+    }
+  }
+}
+
+.cta {
+  margin-left: auto;
+}

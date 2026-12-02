@@ -9,7 +9,7 @@ import styles from "./Hero.module.scss";
 // hero: mapa de Barcelona na tela toda + painel branco com o formulário à direita
 export function Hero() {
   return (
-    <section className={styles.hero}>
+    <section id="inicio" className={styles.hero}>
       <div className={styles.map}>
         <MapBackground />
         <Compass />

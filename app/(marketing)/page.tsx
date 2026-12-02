@@ -2,16 +2,19 @@ import { Hero } from "@/app/components/landing/Hero";
 import styles from "./page.module.scss";
 import { Footer } from "../components/landing/Footer";
 import { Section } from "../components/landing/Section";
-import { ReadyTrips } from "@/app/components/landing/ReadyTrips";
+import { Faq } from "@/app/components/landing/Faq";
 import { FinalTicket } from "../components/landing/FinalTicket";
 import { HowItWorks } from "@/app/components/landing/HowItWorks";
 import { ExampleDays } from "@/app/components/landing/ExampleDays";
 import { ExampleMap } from "@/app/components/landing/ExampleMap";
 import { exampleRequest } from "@/app/lib/content";
+import { StickyNav } from "../components/landing/StickyNav";
 
 export default function Home() {
   return (
     <div className={styles.page}>
+      <StickyNav watchId="inicio" />
+      
       <main>
         <Hero />
 
@@ -29,15 +32,7 @@ export default function Home() {
           <ExampleDays />
         </Section>
 
-        <Section
-          id="roteiros"
-          eyebrow="Roteiros prontos"
-          title="Pegue um bilhete e ajuste"
-          aside="Comece de um roteiro pronto e mude o que quiser."
-        >
-          <ReadyTrips />
-
-        </Section>
+        <Faq />
 
         <FinalTicket/>
       </main>
