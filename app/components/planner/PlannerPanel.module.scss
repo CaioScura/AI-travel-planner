@@ -35,42 +35,61 @@
 }
 
 
-// ---------- localização ----------
-.location {
+// ---------- LOCALIZAÇÃO DO USUARIO----------
+.origin {
   display: flex;
   align-items: center;
-  gap: space(2);
-  margin-top: space(4);
-  @include text("sm");
+  gap: space(3);
+  margin-top: space(5);
+  padding: space(3) space(3.5);
+  border-radius: radius("xl");
+  background: color(paper);
+}
+
+// "você está aqui": cinza por padrão, azul com anel quando a localização foi encontrada
+.originDot {
+  flex-shrink: 0;
+  width: rem(14);
+  height: rem(14);
+  border-radius: radius("full");
+  background: color(text-faint);
+  transition:
+    background-color duration(base),
+    box-shadow duration(base);
+
+  .origin[data-found] & {
+    background: color(accent);
+    box-shadow: 0 0 0 5px alpha(accent, 18%);
+  }
+}
+
+.originText {
+  flex: 1;
+  min-width: 0;
+  @include truncate;
+}
+
+// rótulo "DE" em cima, como os campos do bilhete
+// .originLabel {
+//   display: block;
+//   font-size: rem(11);
+//   font-weight: weight("semibold");
+//   letter-spacing: 0.1em;
+//   text-transform: uppercase;
+//   color: color(text-muted);
+// }
+
+// .originName {
+//   font-size: rem(15);
+//   font-weight: weight("semibold");
+// }
+
+.originMuted {
+  font-size: rem(13);
   color: color(text-muted);
-
-  svg {
-    flex-shrink: 0;
-    width: space(4);
-    height: space(4);
-    color: color(accent);
-  }
-
-  // sem localização: ícone cinza, alinhado com a primeira linha do texto
-  &[data-tone="off"] {
-    align-items: flex-start;
-
-    svg {
-      margin-top: space(0.5);
-      color: color(text-faint);
-    }
-  }
 }
 
-// link dentro do texto ("Tentar de novo")
-.inlineLink {
-  font-weight: weight("medium");
-  color: color(accent);
 
-  &:hover {
-    text-decoration: underline;
-  }
-}
 
 .footer {
   margin-top: space(4);

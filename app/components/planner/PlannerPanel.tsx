@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, LoaderCircle, LocateFixed, MapPin, MapPinOff, MousePointerClick } from "lucide-react";
+import { ArrowRight, LoaderCircle, LocateFixed, MapPinOff } from "lucide-react";
 import { DestinationSearch } from "./DestinationSearch";
 import { TripPreferences } from "./TripPreferences";
 import { TripView } from "./TripView";
@@ -60,52 +60,44 @@ function ChooseDestination({ onContinue }: { onContinue: () => void }) {
       <h1 className={styles.title}>Para onde você vai?</h1>
      
       <DestinationSearch />
-      <LocationStatus />
+      <OriginStatus />
     </PanelStep>
   );
 }
 
 
+//origem da localização do usuario caso tenha permissao, senao mostra "Sua localização"
+function OriginStatus() {
+  const { location, origin, retryLocation } = usePlanner();
 
-//status da localizacao do usuario
-function LocationStatus() {
-  const { location, retryLocation } = usePlanner();
-
-  if (location.status === "locating") {
-    return (
-      <p className={styles.location}>
-        <LoaderCircle className="spin" />
-        Buscando sua localização…
-      </p>
-    );
-  }
-
-  if (location.status === "found") {
-    return (
-      <p className={styles.location}>
-        <LocateFixed />
-        {location.approximate ? "Partindo da sua cidade (localização aproximada)" : "Partindo da sua localização"}
-      </p>
-    );
-  }
-
-  // "denied" ou "unavailable"
-  const message =
-    location.status === "denied"
-      ? "Localização bloqueada — tudo bem, dá para escolher o destino mesmo assim."
-      : location.reason === "system"
-        ? "A localização do seu sistema está desligada (no Windows: Configurações › Privacidade › Localização)."
-        : "Não conseguimos achar sua localização.";
+  const locating = location.status === "locating";
+  const found = location.status === "found";
 
   return (
-    <div className={styles.location} data-tone="off">
-      <MapPinOff />
-      <p>
-        {message}{" "}
-        <button onClick={retryLocation} className={styles.inlineLink}>
-          Tentar de novo
-        </button>
+    <div className={styles.origin} data-found={found || undefined}>
+      {/* bolinha "você está aqui": azul com anel quando encontrou, cinza quando não */}
+      <span aria-hidden className={styles.originDot} />
+
+      <p className={styles.originText}>
+        {/* <span className={styles.originLabel}>De</span> */}
+        {locating ? (
+          <span className={styles.originMuted}>Buscando sua localização…</span>
+        ) : origin ? (
+          <>
+            <span className={styles.originName}>{origin.name}</span>
+            <span className={styles.originMuted}> · sua localização</span>
+          </>
+        ) : (
+          <span className={styles.originName}>Sua localização</span>
+        )}
       </p>
+
+      {/* sem localização: um jeito de tentar de novo (bloqueou e depois liberou, por exemplo) */}
+      {(location.status === "denied" || location.status === "unavailable") && (
+        <button type="button" onClick={retryLocation} className={styles.inlineLink}>
+          Ativar
+        </button>
+      )}
     </div>
   );
 }

@@ -19,6 +19,8 @@ export type PlannerStep = "destination" | "preferences" | "trip";
 //tudo que o mapa e o painel precisam comporatilhar
 type PlannerState = {
   location: UserLocation;
+  origin: Place | null;
+
   destination: Place | null; //onde o usuario vai
   trip: Trip | null; //roteiro da viagem
   selectedDay: number;
@@ -79,6 +81,26 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
     : requestedStep === "preferences" && destination
       ? "preferences"
       : "destination";
+
+
+  const [originPlace, setOriginPlace] = useState<Place | null>(null);
+
+  //pega a localização do usuario caso permitida e busca o nome da cidade para mostrar no campo de destino
+  useEffect(() => {
+    if (location.status !== "found") return;
+
+    const controller = new AbortController();
+    const [lng, lat] = location.coordinates;
+
+    fetch(`/api/geocode/reverse?lng=${lng}&lat=${lat}`, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((place: Place | null) => setOriginPlace(place))
+      .catch(() => {}); //sem localização, o bloco mostra só "Sua localização"
+
+    return () => controller.abort();
+  }, [location]);
+
+  const origin = location.status === "found" ? originPlace : null;
 
 
   // Ao abrir a tela, pede a localização uma vez
@@ -176,6 +198,7 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
     <PlannerContext.Provider
         value={{
         location,
+        origin,
         destination,
         trip,
         selectedDay,
