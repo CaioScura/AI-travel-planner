@@ -6,10 +6,10 @@ import { DestinationSearch } from "./DestinationSearch";
 import { TripPreferences } from "./TripPreferences";
 import { TripView } from "./TripView";
 
-import { GlassPanel } from "@/app/components/ui/GlassPanel";
 import { Button } from "@/app/components/ui/Button";
 import { usePlanner } from "./PlannerProvider";
 import styles from "./PlannerPanel.module.scss";
+import { PanelStep } from "./PanelStep";
 
 
 //painel da tela de planejamento, que fica sobre o mapa, onde escolhe o destino  e o roteiro
@@ -21,18 +21,25 @@ export function PlannerPanel() {
 
   let content;
   if (step === "trip") {
-    content = <TripView onBack={() => setTrip(null)} />;
+    content = (
+      <PanelStep key="trip">
+        <TripView onBack={() => setTrip(null)} />
+      </PanelStep>
+    );
   } else if (step === "preferences") {
-    content = <TripPreferences onBack={() => setStep("destination")} />;
+    content = (
+      <PanelStep key="preferences">
+        <TripPreferences onBack={() => setStep("destination")} />
+      </PanelStep>
+    );
   } else {
-    content = <ChooseDestination onContinue={() => setStep("preferences")} />;
+    content = <ChooseDestination key="destination" onContinue={() => setStep("preferences")} />;
   }
 
   return (
-    // preferências e roteiro são longos: data-scroll faz o painel rolar por dentro
-    <GlassPanel variant="strong" className={styles.panel} data-scroll={step !== "destination" || undefined}>
+    <section aria-label="Planejamento da viagem" className={styles.panel}>
       {content}
-    </GlassPanel>
+    </section>
   );
 }
 
@@ -42,24 +49,22 @@ function ChooseDestination({ onContinue }: { onContinue: () => void }) {
   const { destination } = usePlanner();
 
   return (
-    <div className={styles.step}>
+    <PanelStep
+      footer={
+        // sempre visível: sem destino, fica desabilitado e diz o que falta
+        <Button fullWidth size="lg" disabled={!destination} onClick={onContinue}>
+          {destination ? `Continuar com ${destination.name}` : "Escolha um destino"}
+          {destination && <ArrowRight />}
+        </Button>
+      }
+    >
       <h1 className={styles.title}>Para onde você vai?</h1>
       <p className={styles.lead}>Escolha o destino e a gente monta o roteiro.</p>
 
       <DestinationSearch />
       <DestinationStatus />
       <LocationStatus />
-
-      <div className={styles.footer}>
-        {/* com destino escolhido, segue para as preferências */}
-        {destination && (
-          <Button fullWidth className={styles.continue} onClick={onContinue}>
-            Continuar
-            <ArrowRight />
-          </Button>
-        )}
-      </div>
-    </div>
+    </PanelStep>
   );
 }
 

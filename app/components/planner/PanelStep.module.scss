@@ -1,0 +1,17 @@
+@use "abstracts" as *;
+
+// o corpo ocupa o espaço que sobrar e rola por dentro
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: space(5) space(5) space(4);
+  animation: var(--animate-fade-up);
+}
+
+// rodapé fixo sempre visível
+.footer {
+  flex-shrink: 0;
+  padding: space(4) space(5) space(5);
+  border-top: 2px dashed rgb(0 0 0 / 0.1);
+}

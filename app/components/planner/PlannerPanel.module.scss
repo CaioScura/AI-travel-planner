@@ -5,24 +5,23 @@
 .panel {
   position: absolute;
   inset: auto space(3) space(3);
-  padding: space(5);
+  display: flex;
+  flex-direction: column;
+  max-height: 55svh;
+  overflow: hidden;
+  border: 1px solid rgb(0 0 0 / 0.08);
+  border-radius: rem(20);
+  background: color(surface);
+  box-shadow: 0 24px 50px -30px rgb(60 64 67 / 0.5);
   pointer-events: auto;
 
   @include up(md) {
-    top: space(20);
-    bottom: auto;
+    top: space(22);
+    right: auto;
+    bottom: space(4);
     left: space(4);
-    width: 380px;
-  }
-
-  // preferências e roteiro são longos: o painel rola por dentro
-  &[data-scroll] {
-    max-height: 55svh;
-    overflow-y: auto;
-
-    @include up(md) {
-      max-height: calc(100svh - 6.5rem);
-    }
+    width: 400px;
+    max-height: none;
   }
 }
 
