@@ -115,19 +115,24 @@ function LocationStatus() {
     return (
       <p className={styles.location}>
         <LocateFixed />
-        Partindo da sua localização
+        {location.approximate ? "Partindo da sua cidade (localização aproximada)" : "Partindo da sua localização"}
       </p>
     );
   }
 
   // "denied" ou "unavailable"
+  const message =
+    location.status === "denied"
+      ? "Localização bloqueada — tudo bem, dá para escolher o destino mesmo assim."
+      : location.reason === "system"
+        ? "A localização do seu sistema está desligada (no Windows: Configurações › Privacidade › Localização)."
+        : "Não conseguimos achar sua localização.";
+
   return (
     <div className={styles.location} data-tone="off">
       <MapPinOff />
       <p>
-        {location.status === "denied"
-          ? "Localização bloqueada — tudo bem, dá para escolher o destino mesmo assim."
-          : "Não conseguimos achar sua localização."}{" "}
+        {message}{" "}
         <button onClick={retryLocation} className={styles.inlineLink}>
           Tentar de novo
         </button>
