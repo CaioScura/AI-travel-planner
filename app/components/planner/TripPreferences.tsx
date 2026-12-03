@@ -11,12 +11,12 @@ import styles from "./TripPreferences.module.scss";
 
 /** Passo 2: "Como vai ser a viagem?" */
 export function TripPreferences({ onBack }: { onBack: () => void }) {
-  const { destination, location, lastRequest, generating, generateError, generateTrip } = usePlanner();
+  const { destination, location, lastRequest, draft, generating, generateError, generateTrip } = usePlanner();
 
   // começa com as escolhas do último pedido (se houver) — voltar não perde nada
-  const [days, setDays] = useState(lastRequest?.days ?? 3);
-  const [interests, setInterests] = useState<Interest[]>(lastRequest?.interests ?? []);
-  const [pace, setPace] = useState<Pace>(lastRequest?.pace ?? "balanced");
+  const [days, setDays] = useState(draft?.days ?? lastRequest?.days ?? 3);
+  const [interests, setInterests] = useState<Interest[]>(draft?.interests ?? lastRequest?.interests ?? []);
+  const [pace, setPace] = useState<Pace>(draft?.pace ?? lastRequest?.pace ?? "balanced");
   const [notes, setNotes] = useState(lastRequest?.notes ?? "");
 
   if (!destination) return null;
@@ -123,7 +123,7 @@ export function TripPreferences({ onBack }: { onBack: () => void }) {
   );
 }
 
-/** Bloco com título (e dica opcional) */
+/** Bloco com título */
 function Section({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
   return (
     <section className={styles.section}>
@@ -136,10 +136,8 @@ function Section({ title, hint, children }: { title: string; hint?: string; chil
   );
 }
 
-/**
- * Seletor de ritmo com navegação pelo teclado ("roving tabindex"):
- * só a opção marcada entra no Tab; as setas trocam a opção e movem o foco.
- */
+
+//seleciona o ritmo da viagem
 function PaceSelector({ value, onChange }: { value: Pace; onChange: (pace: Pace) => void }) {
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -148,7 +146,7 @@ function PaceSelector({ value, onChange }: { value: Pace; onChange: (pace: Pace)
     if (!step) return;
 
     event.preventDefault(); // as setas não rolam a página
-    const next = (index + step + PACES.length) % PACES.length; // dá a volta nas pontas
+    const next = (index + step + PACES.length) % PACES.length;
     onChange(PACES[next].id);
     buttons.current[next]?.focus();
   }

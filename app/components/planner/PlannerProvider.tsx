@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { parseHeroParams, type HeroParams } from "@/app/lib/trip/hero-params";
 import { requestUserLocation, type UserLocation } from "@/app/lib/geo/user-location";
 import type { Activity, Place, PlaceSuggestion, Trip, TripRequest } from "@/app/lib/trip/types";
 import { addStop, moveStop, removeStop } from "@/app/lib/trip/edit";
@@ -26,6 +27,7 @@ type PlannerState = {
   selectedDay: number;
 
   lastRequest: TripRequest | null; // o último pedido de roteiro
+  draft: Omit<HeroParams, "destination"> | null;//lugar, dias, interesses que vieram do form do hero
   generating: boolean;
   generateError: string | null;
 
@@ -70,6 +72,12 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
 
   // caminho a pé do dia aberto: fica aqui para o mapa e o painel usarem o MESMO resultado
   const dayRoute = useDayRoute(trip?.days[selectedDay]);
+
+
+  const [draft, setDraft] = useState<Omit<HeroParams, "destination"> | null>(null);
+
+  // parâmetros do Hero lidos UMA vez (ver o comentário no efeito abaixo)
+  const heroParams = useRef<HeroParams | null | undefined>(undefined);
 
 
   // a etapa que o usuário pediu (o roteiro não entra aqui: ele aparece quando existe)
@@ -119,6 +127,33 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
   //SALVAR NO LOCALSTORAGE
   // Ao abrir a tela, recupera o roteiro salvo (só depois de montar: o servidor não tem localStorage)
   useEffect(() => {
+    if (heroParams.current === undefined) {
+      heroParams.current = parseHeroParams(new URLSearchParams(window.location.search));
+    }
+    const hero = heroParams.current;
+
+    if (hero) {
+      let cancelled = false;
+
+      //busca o lugar do destino que veio do hero -> so texto
+      fetch(`/api/geocode/search?q=${encodeURIComponent(hero.destination)}`)
+        .then((res) => (res.ok ? res.json() : []))
+        .catch(() => [])
+        .then((places: Place[]) => {
+          if (cancelled) return;
+          if (places[0]) setDestination(places[0]);
+          setDraft({ days: hero.days, pace: hero.pace, interests: hero.interests });
+          setRequestedStep("preferences");
+          
+          window.history.replaceState(null, "", window.location.pathname);
+          setRestored(true);
+        });
+
+      return () => {
+        cancelled = true;
+      };
+    }
+
     const saved = loadPlanner();
     if (saved) {
       // exceção consciente à regra: o localStorage só existe no navegador, depois de montar
@@ -149,6 +184,7 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
 
   //pede um roteiro ao servidor (que chama a IA)
   async function generateTrip(request: TripRequest) {
+    setDraft(null); //que vem do hero
     setLastRequest(request);
     setGenerating(true);
     setGenerateError(null);
@@ -208,6 +244,7 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
         dayRoute,
         restored,
         step,
+        draft,
         retryLocation,
         setDestination,
         setTrip,
