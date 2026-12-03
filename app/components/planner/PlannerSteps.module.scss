@@ -1,0 +1,91 @@
+@use "abstracts" as *;
+
+.steps {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  height: space(14);
+  padding-inline: space(4);
+  border-radius: radius("2xl");
+  pointer-events: auto;
+
+  @include up(md) {
+    gap: space(3);
+    padding-inline: space(5);
+  }
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  font-size: rem(13);
+  color: color(text-muted);
+
+  // rota pontilhada antes de cada etapa
+  & + &::before {
+    content: "";
+    width: space(5);
+    margin-right: space(1);
+    border-top: 3px dotted color(border);
+    transition: border-color duration(base);
+
+    @include up(md) {
+      width: space(7);
+    }
+  }
+
+  //trecho até uma etapa já alcançada fica azul
+  & + &:not([data-state="todo"])::before {
+    border-color: color(accent);
+  }
+
+  &[data-state="current"] {
+    font-weight: weight("semibold");
+    color: color(text);
+  }
+}
+
+//bolinha numerada
+.dot {
+  @include center;
+  flex-shrink: 0;
+  width: space(6);
+  height: space(6);
+  border: 2px solid color(border);
+  border-radius: radius("full");
+  font-size: rem(12);
+  font-weight: weight("semibold");
+  transition:
+    background-color duration(base),
+    border-color duration(base),
+    box-shadow duration(base);
+
+  svg {
+    width: rem(14);
+    height: rem(14);
+  }
+
+  // feita ou atual: cheia de azul
+  .step:not([data-state="todo"]) & {
+    border-color: color(accent);
+    background: color(accent);
+    color: color(on-accent);
+  }
+
+  //atual ganha um destaque com um box shadow
+  .step[data-state="current"] & {
+    box-shadow: 0 0 0 4px alpha(accent, 15%);
+  }
+}
+
+//celular só a etapa atual mostra o nome
+.label {
+  .step:not([data-state="current"]) & {
+    display: none;
+
+    @include up(md) {
+      display: inline;
+    }
+  }
+}

@@ -4,19 +4,27 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: z(header);
-  display: flex;
+  display: grid;
+  // laterais iguais (1fr) e o meio do tamanho do conteúdo: o indicador fica no centro da tela
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: space(3);
   padding: space(4);
-  pointer-events: none; // o mapa continua clicável entre a logo e o "Voltar"
+  pointer-events: none;
 
   @include up(md) {
     padding-inline: space(6);
   }
 }
 
+
+.side {
+  display: flex;
+  justify-self: start;
+}
+
 .back {
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: space(2);
@@ -34,5 +42,14 @@
   svg {
     width: space(4);
     height: space(4);
+  }
+
+  // celular só a seta, para sobrar espaço para o indicador de passos no meio
+  span {
+    display: none;
+
+    @include up(md) {
+      display: inline;
+    }
   }
 }

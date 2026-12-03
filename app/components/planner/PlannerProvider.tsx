@@ -10,6 +10,12 @@ import { useDayRoute, type DayRouteState } from "./useDayRoute";
 import { loadPlanner, savePlanner } from "@/app/lib/trip/storage";
 
 
+
+// as 3 etapas do planner (o indicador do topo e o painel usam a mesma)
+export type PlannerStep = "destination" | "preferences" | "trip";
+
+
+
 //tudo que o mapa e o painel precisam comporatilhar
 type PlannerState = {
   location: UserLocation;
@@ -24,6 +30,9 @@ type PlannerState = {
   dayRoute: DayRouteState;
 
   restored: boolean;//verifica se ja salvou no localstorage
+
+  step: PlannerStep; //etapa atual do planner
+  setStep: (step: "destination" | "preferences") => void;
 
 
   retryLocation: () => void;
@@ -59,6 +68,17 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
 
   // caminho a pé do dia aberto: fica aqui para o mapa e o painel usarem o MESMO resultado
   const dayRoute = useDayRoute(trip?.days[selectedDay]);
+
+
+  // a etapa que o usuário pediu (o roteiro não entra aqui: ele aparece quando existe)
+  const [requestedStep, setRequestedStep] = useState<"destination" | "preferences">("destination");
+
+  // etapa de verdade: o roteiro tem prioridade, e preferências só existem com destino
+  const step: PlannerStep = trip
+    ? "trip"
+    : requestedStep === "preferences" && destination
+      ? "preferences"
+      : "destination";
 
 
   // Ao abrir a tela, pede a localização uma vez
@@ -164,6 +184,7 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
         generateError,
         dayRoute,
         restored,
+        step,
         retryLocation,
         setDestination,
         setTrip,
@@ -172,6 +193,7 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
         removeActivity,
         moveActivity,
         addActivity,
+        setStep: setRequestedStep,
       }}
     >
       {children}

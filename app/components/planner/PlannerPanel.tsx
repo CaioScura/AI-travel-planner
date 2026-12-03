@@ -14,19 +14,15 @@ import styles from "./PlannerPanel.module.scss";
 
 //painel da tela de planejamento, que fica sobre o mapa, onde escolhe o destino  e o roteiro
 export function PlannerPanel() {
-  const { trip, destination, setTrip, restored } = usePlanner();
+  const { setTrip, restored, step, setStep } = usePlanner();
 
-  // Em qual passo o usuário está (o roteiro tem prioridade: se existe, mostra ele)
-  const [step, setStep] = useState<"destination" | "preferences">("destination");
-
-  // enquanto le o roteiro salvo, não mostra nada
+  // enquanto lê o roteiro salvo, não mostra nada
   if (!restored) return null;
 
-
   let content;
-  if (trip) {
+  if (step === "trip") {
     content = <TripView onBack={() => setTrip(null)} />;
-  } else if (step === "preferences" && destination) {
+  } else if (step === "preferences") {
     content = <TripPreferences onBack={() => setStep("destination")} />;
   } else {
     content = <ChooseDestination onContinue={() => setStep("preferences")} />;
@@ -34,7 +30,7 @@ export function PlannerPanel() {
 
   return (
     // preferências e roteiro são longos: data-scroll faz o painel rolar por dentro
-    <GlassPanel variant="strong" className={styles.panel} data-scroll={Boolean(trip) || step === "preferences" || undefined}>
+    <GlassPanel variant="strong" className={styles.panel} data-scroll={step !== "destination" || undefined}>
       {content}
     </GlassPanel>
   );
