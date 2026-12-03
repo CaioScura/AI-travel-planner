@@ -31,74 +31,9 @@
 }
 
 .title {
-  @include text("xl", "semibold");
+  @include text("2xl", "semibold");
 }
 
-.lead {
-  margin-top: space(1);
-  font-size: rem(15);
-  color: color(text-muted);
-}
-
-.hint {
-  display: flex;
-  align-items: center;
-  gap: space(2);
-  margin-top: space(2);
-  padding-inline: space(1);
-  @include text("sm");
-  color: color(text-faint);
-
-  svg {
-    width: space(4);
-    height: space(4);
-  }
-}
-
-// cartão do destino escolhido
-.destination {
-  display: flex;
-  align-items: center;
-  gap: space(3);
-  margin-top: space(3);
-  padding: space(3);
-  border-radius: radius("2xl");
-  background: rgb(255 255 255 / 0.7);
-  animation: var(--animate-fade-up);
-}
-
-.destinationIcon {
-  @include center;
-  flex-shrink: 0;
-  width: space(10);
-  height: space(10);
-  border-radius: radius("full");
-  background: alpha(danger, 10%);
-  color: color(danger);
-
-  svg {
-    width: space(5);
-    height: space(5);
-  }
-}
-
-.destinationText {
-  flex: 1;
-  min-width: 0;
-
-  p {
-    @include truncate;
-  }
-
-  p:first-child {
-    font-weight: weight("semibold");
-  }
-
-  p + p {
-    @include text("sm");
-    color: color(text-muted);
-  }
-}
 
 // ---------- localização ----------
 .location {

@@ -1,25 +1,95 @@
 @use "abstracts" as *;
 
 .search {
-  position: relative;
-  margin-top: space(4);
+  margin-top: space(5);
 }
 
-// lista de sugestões, flutuando logo abaixo do campo
+// ---------- o campo "PARA" (estilo bilhete) ----------
+.field {
+  display: block;
+}
+
+.label {
+  display: block;
+  font-size: rem(11);
+  font-weight: weight("semibold");
+  letter-spacing: 0.1em;
+  text-transform: uppercase; // o texto é "Para"; o leitor de tela não soletra "P-A-R-A"
+  color: color(text-muted);
+}
+
+// linha do campo: o sublinhado azul é a "linha de preencher" do bilhete
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  margin-top: space(1);
+  border-bottom: 2px solid color(accent);
+  transition: box-shadow duration(fast);
+
+  // em foco, o sublinhado engrossa (sem mudar a altura do layout)
+  &:focus-within {
+    box-shadow: 0 1px 0 color(accent);
+  }
+
+  svg {
+    flex-shrink: 0;
+    width: space(5);
+    height: space(5);
+    color: color(accent);
+  }
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: space(0.5) 0 space(1.5);
+  border: 0;
+  outline: 0; // o foco é mostrado pelo sublinhado (.inputRow:focus-within)
+  background: transparent;
+  font-size: rem(26);
+  font-weight: weight("semibold");
+  letter-spacing: -0.02em;
+  color: color(text);
+
+  &::placeholder {
+    font-weight: weight("medium");
+    color: color(text-faint);
+  }
+}
+
+// região e país do destino escolhido
+.meta {
+  margin-top: space(1.5);
+  font-size: rem(14);
+  color: color(text-muted);
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  margin-top: space(2);
+  @include text("sm");
+  color: color(text-faint);
+
+  svg {
+    width: space(4);
+    height: space(4);
+  }
+}
+
+// ---------- resultados (no fluxo do painel, não flutuando) ----------
 .list {
-  position: absolute;
-  inset: space(14) 0 auto;
-  z-index: z(panel);
-  overflow: hidden;
-  padding-block: space(1.5);
-  border-radius: radius("2xl");
-  background: color(surface);
-  box-shadow: shadow(dropdown);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: space(2.5);
   animation: var(--animate-fade-up);
 }
 
 .message {
-  padding: space(2.5) space(4);
+  padding: space(2.5);
   @include text("sm");
   color: color(text-muted);
 }
@@ -28,19 +98,26 @@
   display: flex;
   align-items: center;
   gap: space(3);
-  padding: space(2.5) space(4);
+  padding: space(2.5);
+  border-radius: radius("xl");
   cursor: pointer;
-
-  // a opção ativa (setas do teclado ou mouse por cima)
-  &[aria-selected="true"] {
-    background: alpha(accent, 7%);
-  }
+  transition: background-color duration(fast);
 
   svg {
     flex-shrink: 0;
-    width: space(4);
-    height: space(4);
+    width: space(5);
+    height: space(5);
     color: color(text-faint);
+    transition: color duration(fast);
+  }
+
+  // a opção ativa (setas ou mouse): fundo azul claro e o pin fica vermelho, como o do mapa
+  &[aria-selected="true"] {
+    background: alpha(accent, 10%);
+
+    svg {
+      color: color(danger);
+    }
   }
 }
 
@@ -53,7 +130,7 @@
 
   p:first-child {
     font-size: rem(15);
-    font-weight: weight("medium");
+    font-weight: weight("semibold");
   }
 
   p + p {

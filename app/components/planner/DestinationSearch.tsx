@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState, type KeyboardEvent } from "react";
-import { MapPin } from "lucide-react";
-import { SearchField } from "@/app/components/ui/SearchField";
+import { LoaderCircle, MapPin, MousePointerClick } from "lucide-react";
 import type { Place } from "@/app/lib/trip/types";
 import { usePlanner } from "./PlannerProvider";
 import styles from "./DestinationSearch.module.scss";
@@ -12,26 +11,29 @@ type SearchStatus = "idle" | "loading" | "done" | "error";
 const MIN_CHARS = 2;
 const DEBOUNCE_MS = 300;
 
-/** Campo "Buscar cidade ou país" com sugestões enquanto digita */
-export function DestinationSearch() {
-  const { setDestination } = usePlanner();
 
-  const [query, setQuery] = useState("");
+//mostra o destino escolhido ou busca enquanto o usuario digita
+export function DestinationSearch() {
+  const { destination, setDestination } = usePlanner();
+
+  //null = não está digitando
+  const [query, setQuery] = useState<string | null>(null);
   const [results, setResults] = useState<Place[]>([]);
   const [status, setStatus] = useState<SearchStatus>("idle");
-  const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
 
-  const term = query.trim();
-  const showList = open && term.length >= MIN_CHARS;
-  const isLoading = status === "loading" && term.length >= MIN_CHARS;
+  const typing = query !== null;
+  const term = (query ?? "").trim();
+  const showList = typing && term.length >= MIN_CHARS;
+  const isLoading = status === "loading" && showList;
+  const value = typing ? query : (destination?.name ?? "");
 
-  
-  // Busca com "debounce": só chama a API 300 ms depois da última tecla
+
+  //busca com debounce, só chama a API 300 ms depois
   useEffect(() => {
     if (term.length < MIN_CHARS) return;
 
-    const controller = new AbortController(); // permite cancelar o pedido
+    const controller = new AbortController();
 
     const timer = setTimeout(() => {
       setStatus("loading");
@@ -43,35 +45,39 @@ export function DestinationSearch() {
           setStatus("done");
         })
         .catch((error: Error) => {
-          // pedido cancelado de propósito (o usuário continuou digitando) não é erro
           if (error.name !== "AbortError") setStatus("error");
         });
     }, DEBOUNCE_MS);
 
-    // nova tecla antes dos 300 ms? cancela o timer e o pedido anterior
     return () => {
       clearTimeout(timer);
       controller.abort();
     };
   }, [term]);
 
+
   function choose(place: Place) {
     setDestination(place);
-    setQuery("");
+    setQuery(null);
     setResults([]);
-    setOpen(false);
   }
 
-  // Navegação pelo teclado: ↑ ↓ Enter Esc
+  function handleChange(text: string) {
+    setQuery(text);
+    // mexeu no texto de um destino já escolhido: ele deixa de valer até escolher de novo
+    if (destination) setDestination(null);
+  }
+
+
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key === "Escape") {
-      setOpen(false); // Esc fecha a lista, mesmo sem resultados
+      setQuery(null);
       return;
     }
     if (!showList || results.length === 0) return;
 
     if (event.key === "ArrowDown") {
-      event.preventDefault(); // impede o cursor de pular para o fim do texto
+      event.preventDefault();
       setActiveIndex((i) => (i + 1) % results.length);
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
@@ -84,22 +90,37 @@ export function DestinationSearch() {
 
   return (
     <div className={styles.search}>
-      <SearchField
-        loading={isLoading}
-        value={query}
-        onChange={(e) => {
-          setQuery(e.target.value);
-          setOpen(true);
-        }}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setOpen(false)}
-        onKeyDown={handleKeyDown}
-        placeholder="Buscar cidade ou país"
-        aria-label="Buscar destino"
-      />
+      <label className={styles.field}>
+        <span className={styles.label}>Para</span>
+        <span className={styles.inputRow}>
+          <input
+            className={styles.input}
+            value={value}
+            onChange={(e) => handleChange(e.target.value)}
+            
+            onBlur={() => term.length === 0 && setQuery(null)}
+            onKeyDown={handleKeyDown}
+            placeholder="Cidade ou país"
+            autoComplete="off"
+          />
+          {isLoading && <LoaderCircle className="spin" aria-label="Buscando" />}
+        </span>
+      </label>
+
+      {/* destino escolhido: região e país embaixo, como no bilhete */}
+      {destination && !typing && (
+        <p className={styles.meta}>{[destination.region, destination.country].filter(Boolean).join(", ")}</p>
+      )}
+
+      {!destination && !typing && (
+        <p className={styles.hint}>
+          <MousePointerClick />
+          ou clique no mapa para escolher a cidade
+        </p>
+      )}
 
       {showList && (
-        <ul role="listbox" className={styles.list}>
+        <ul role="listbox" aria-label="Destinos encontrados" className={styles.list}>
           {status === "error" && <li className={styles.message}>Busca indisponível agora. Tente de novo.</li>}
 
           {status === "done" && results.length === 0 && (
@@ -112,7 +133,8 @@ export function DestinationSearch() {
                 key={`${place.name}-${place.coordinates.join(",")}`}
                 role="option"
                 aria-selected={i === activeIndex}
-                // onMouseDown (e não onClick): acontece ANTES do campo perder o foco
+                
+                //onMouseDown acontece ANTES do campo perder o foco
                 onMouseDown={(e) => {
                   e.preventDefault();
                   choose(place);

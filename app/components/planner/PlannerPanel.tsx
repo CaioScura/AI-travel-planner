@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { ArrowRight, LoaderCircle, LocateFixed, MapPin, MapPinOff, MousePointerClick } from "lucide-react";
 import { DestinationSearch } from "./DestinationSearch";
 import { TripPreferences } from "./TripPreferences";
@@ -59,44 +58,13 @@ function ChooseDestination({ onContinue }: { onContinue: () => void }) {
       }
     >
       <h1 className={styles.title}>Para onde você vai?</h1>
-      <p className={styles.lead}>Escolha o destino e a gente monta o roteiro.</p>
-
+     
       <DestinationSearch />
-      <DestinationStatus />
       <LocationStatus />
     </PanelStep>
   );
 }
 
-
-//destino escolhido (ou a dica de clicar no mapa)
-function DestinationStatus() {
-  const { destination, setDestination } = usePlanner();
-
-  if (!destination) {
-    return (
-      <p className={styles.hint}>
-        <MousePointerClick />
-        ou clique no mapa para escolher a cidade
-      </p>
-    );
-  }
-
-  return (
-    <div className={styles.destination}>
-      <span className={styles.destinationIcon}>
-        <MapPin />
-      </span>
-      <div className={styles.destinationText}>
-        <p>{destination.name}</p>
-        {destination.country && <p>{destination.country}</p>}
-      </div>
-      <Button variant="link" onClick={() => setDestination(null)}>
-        Trocar
-      </Button>
-    </div>
-  );
-}
 
 
 //status da localizacao do usuario
