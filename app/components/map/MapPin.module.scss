@@ -23,7 +23,7 @@
   left: 50%;
   width: space(4);
   height: space(4);
-  color: color(on-accent);
+  color: var(--pin-ink);
   transform: translateX(-50%);
 }
 
@@ -39,6 +39,6 @@
   background: color(surface);
   font-size: rem(10);
   font-weight: weight("bold");
-  color: var(--pin-color);
+  color: color(text);
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
 }

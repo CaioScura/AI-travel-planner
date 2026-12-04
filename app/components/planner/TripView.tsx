@@ -32,7 +32,10 @@ export function TripView({ onBack }: { onBack: () => void }) {
   const summary = [route, `${trip.days.length} ${trip.days.length === 1 ? "dia" : "dias"}`, group]
     .filter(Boolean)
     .join(" · ");
-    
+  
+  //soma dos trechos a pé do dia
+  const walkKm = dayRoute.route?.legs.reduce((sum, leg) => sum + leg.distanceKm, 0);
+
 
   return (
     <PanelStep
@@ -84,8 +87,9 @@ export function TripView({ onBack }: { onBack: () => void }) {
 
         <div className={styles.dayHeader}>
           <p>
-            {day.title} <span>· {day.activities.length} paradas</span>
-          </p>
+          {day.activities.length} {day.activities.length === 1 ? "parada" : "paradas"}
+          {walkKm !== undefined && <span> · {formatDistance(walkKm)} a pé</span>}
+        </p>
           <Button variant="link" onClick={() => setEditing(!editing)} aria-pressed={editing} className={styles.edit}>
             {editing ? <Check /> : <Pencil className={styles.pencil} />}
             {editing ? "Concluir" : "Editar"}
@@ -103,35 +107,37 @@ export function TripView({ onBack }: { onBack: () => void }) {
           <p className={styles.routeStatus}>Não deu para calcular os caminhos agora — o mapa mostra linhas retas.</p>
         )}
 
-        {/* Paradas do dia — key={day.id} refaz a animação ao trocar de dia */}
+
+        {/* Paradas do dia: key={day.id} refaz a animação ao trocar de dia */}
         <ol key={day.id} className={styles.stops}>
           {day.activities.map((activity, i) => {
-            const { color, icon: Icon, label } = categories[activity.category];
+            const { color, ink, label } = categories[activity.category];
             const isLast = i === day.activities.length - 1;
 
             return (
-              <li key={activity.id} className={styles.stop} style={{ animationDelay: `${i * 60}ms` }}>
-                {/* linha pontilhada até a próxima parada */}
-                {!isLast && <span className={styles.line} />}
-
-                {/* ícone na cor da categoria — igual ao pin do mapa */}
-                <span className={styles.badge} style={{ "--category-color": color } as CSSProperties} title={label}>
-                  <Icon />
+              <li
+                key={activity.id}
+                className={styles.stop}
+                // a cor da categoria vira variável: a bolinha usa as duas
+                style={{ animationDelay: `${i * 60}ms`, "--stop-color": color, "--stop-ink": ink } as CSSProperties}
+              >
+                <div className={styles.row}>
                   <span className={styles.number}>{i + 1}</span>
-                </span>
 
-                <div className={styles.content}>
-                  <div className={styles.heading}>
-                    <p>{activity.name}</p>
-                    <span>{activity.time}</span>
+                  <div className={styles.content}>
+                    <p className={styles.heading}>
+                      <span className={styles.name}>{activity.name}</span>
+                      <span className={styles.time}>{activity.time}</span>
+                    </p>
+                    <p className={styles.meta}>{label}</p>
+                    {activity.note && <p className={styles.note}>{activity.note}</p>}
+
+                    {editing && <ActivityControls id={activity.id} index={i} total={day.activities.length} />}
                   </div>
-                  {activity.note && <p className={styles.note}>{activity.note}</p>}
-
-                  {/* trecho até a PRÓXIMA parada: legs[i] liga a parada i à i+1 */}
-                  {!isLast && dayRoute.route?.legs[i] && <LegInfo leg={dayRoute.route.legs[i]} />}
-
-                  {editing && <ActivityControls id={activity.id} index={i} total={day.activities.length} />}
                 </div>
+
+                {/* trecho até a PRÓXIMA parada: legs[i] liga a parada i à i+1 */}
+                {!isLast && <LegInfo leg={dayRoute.route?.legs[i]} />}
               </li>
             );
           })}
@@ -147,10 +153,8 @@ export function TripView({ onBack }: { onBack: () => void }) {
 }
 
 
-/**
- * Abas dos dias com navegação pelo teclado (mesma técnica do ritmo):
- * só a aba aberta entra no Tab; ← → trocam o dia; Home/End vão para o primeiro/último.
- */
+
+//aba dos dias do roteiro
 function DayTabs({ days, selected, onSelect }: { days: TripDay[]; selected: number; onSelect: (i: number) => void }) {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -160,7 +164,7 @@ function DayTabs({ days, selected, onSelect }: { days: TripDay[]; selected: numb
     if (next === undefined) return;
 
     event.preventDefault();
-    const index = (next + days.length) % days.length; // dá a volta nas pontas
+    const index = (next + days.length) % days.length;
     onSelect(index);
     tabs.current[index]?.focus();
   }
@@ -188,14 +192,19 @@ function DayTabs({ days, selected, onSelect }: { days: TripDay[]; selected: numb
 
 
 //trecho a pé até a próxima parada
-function LegInfo({ leg }: { leg: RouteLeg }) {
-  const tooFar = leg.durationMin > 40;
+function LegInfo({ leg }: { leg?: RouteLeg }) {
+  const tooFar = leg !== undefined && leg.durationMin > 40;
 
   return (
     <p className={styles.leg} data-far={tooFar || undefined}>
-      <Footprints />
-      {formatDuration(leg.durationMin)} · {formatDistance(leg.distanceKm)}
-      {tooFar && <span>· longe para ir a pé, considere transporte</span>}
+      <span aria-hidden className={styles.legLine} />
+      {leg && (
+        <>
+          <Footprints aria-hidden />
+          {formatDuration(leg.durationMin)} · {formatDistance(leg.distanceKm)}
+          {tooFar && " · longe a pé, considere transporte"}
+        </>
+      )}
     </p>
   );
 }

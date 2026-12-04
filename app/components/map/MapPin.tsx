@@ -13,13 +13,13 @@ type MapPinProps = {
 //pin com a cor e o icone da categoria
 //pin é um svg com a ponta no ponto exato do mapa, o icone da categoria e o numero da parada
 export function MapPin({ category, index, delay = 0 }: MapPinProps) {
-  const { color, icon: Icon, label } = categories[category];
+    const { color, ink, icon: Icon, label } = categories[category];
 
   return (
     <div
       className={styles.pin}
       // a cor da categoria vira uma variável CSS: o SCSS pinta a gota e o número com ela
-      style={{ "--pin-color": color, animationDelay: `${delay}ms` } as CSSProperties}
+      style={{ "--pin-color": color, "--pin-ink": ink, animationDelay: `${delay}ms` } as CSSProperties}
       title={`${index}. ${label}`}
     >
       <svg viewBox="0 0 34 44" className={styles.drop} aria-hidden>
