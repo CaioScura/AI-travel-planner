@@ -26,11 +26,7 @@ export function PlannerPanel() {
       </PanelStep>
     );
   } else if (step === "preferences") {
-    content = (
-      <PanelStep key="preferences">
-        <TripPreferences onBack={() => setStep("destination")} />
-      </PanelStep>
-    );
+    content = <TripPreferences key="preferences" onBack={() => setStep("destination")} />;
   } else {
     content = <ChooseDestination key="destination" onContinue={() => setStep("preferences")} />;
   }

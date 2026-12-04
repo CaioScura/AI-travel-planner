@@ -1,15 +1,17 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
-import { ArrowLeft, LoaderCircle, MapPin, Minus, Plus, WandSparkles } from "lucide-react";
+import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { LoaderCircle, MapPin, Minus, Plus } from "lucide-react";
 import { Button } from "@/app/components/ui/Button";
 import { IconButton } from "@/app/components/ui/IconButton";
 import { INTERESTS, MAX_DAYS, MAX_NOTES, MIN_DAYS, PACES } from "@/app/lib/trip/preferences";
 import type { Interest, Pace, TripRequest } from "@/app/lib/trip/types";
+import { PanelStep } from "./PanelStep";
 import { usePlanner } from "./PlannerProvider";
 import styles from "./TripPreferences.module.scss";
 
-/** Passo 2: "Como vai ser a viagem?" */
+
+//passo 2 -> preferencias em relacao a viagem
 export function TripPreferences({ onBack }: { onBack: () => void }) {
   const { destination, location, lastRequest, draft, generating, generateError, generateTrip } = usePlanner();
 
@@ -43,21 +45,41 @@ export function TripPreferences({ onBack }: { onBack: () => void }) {
   }
 
   return (
-    <div className={styles.step}>
-      <Button variant="link" onClick={onBack} className={styles.back}>
-        <ArrowLeft />
-        Trocar destino
-      </Button>
+    <PanelStep
+      footer={
+        <>
+          {generateError && <p className={styles.error}>{generateError}</p>}
 
+          <Button fullWidth size="lg" onClick={generate} disabled={generating}>
+            {generating ? (
+              <>
+                <LoaderCircle className="spin" />
+                Montando seu roteiro…
+              </>
+            ) : (
+              `Traçar roteiro de ${days} ${days === 1 ? "dia" : "dias"}`
+            )}
+          </Button>
+
+          <p className={styles.disclaimer}>Roteiro criado por IA. Confira os horários dos lugares antes de ir.</p>
+        </>
+      }
+    >
       <h1 className={styles.title}>Como vai ser a viagem?</h1>
+
+      {/* destino atual + atalho para trocar (no celular é o único lugar onde ele aparece) */}
       <p className={styles.place}>
         <MapPin />
-        {destination.name}
-        {destination.country && `, ${destination.country}`}
+        <span className={styles.placeName}>
+          {destination.name}
+          {destination.country && `, ${destination.country}`}
+        </span>
+        <button type="button" onClick={onBack} className={styles.change}>
+          Trocar
+        </button>
       </p>
 
-      {/* Dias */}
-      <Section title="Quantos dias?">
+      <Section label="Quantos dias">
         <div className={styles.stepper}>
           <IconButton icon={Minus} label="Menos um dia" tone="surface" size="md" onClick={() => setDays(days - 1)} disabled={days <= MIN_DAYS} />
           <span className={styles.days}>
@@ -67,68 +89,52 @@ export function TripPreferences({ onBack }: { onBack: () => void }) {
         </div>
       </Section>
 
-      {/* Interesses */}
-      <Section title="Do que você gosta?" hint="Escolha quantos quiser">
+      <Section label="Curte" hint="Escolha quantos quiser">
         <div className={styles.chips}>
           {INTERESTS.map(({ id, label, icon: Icon }) => (
-            <button key={id} onClick={() => toggleInterest(id)} aria-pressed={interests.includes(id)} className={styles.chip}>
-              <Icon />
+            <button
+              key={id}
+              type="button"
+              onClick={() => toggleInterest(id)}
+              aria-pressed={interests.includes(id)}
+              className={styles.chip}
+            >
+              <Icon aria-hidden />
               {label}
             </button>
           ))}
         </div>
       </Section>
 
-      {/* Ritmo — segmented control estilo iOS */}
-      <Section title="Ritmo">
+      <Section label="Ritmo">
         <PaceSelector value={pace} onChange={setPace} />
         <p className={styles.paceHint}>{PACES.find((p) => p.id === pace)?.hint}</p>
       </Section>
 
-      {/* Texto livre */}
-      <Section title="Conte o que você quer fazer" hint="Opcional">
+      <Section label="Algo especial?" hint="Opcional">
         <textarea
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           maxLength={MAX_NOTES}
-          rows={3}
-          placeholder="Ex.: quero ver o pôr do sol num templo e comer em lugares frequentados por locais"
+          rows={2}
+          placeholder="Ex.: ver o pôr do sol num miradouro"
+          aria-label="Algo especial?"
           className={styles.notes}
         />
         <p className={styles.counter}>
           {notes.length}/{MAX_NOTES}
         </p>
       </Section>
-
-      {generateError && <p className={styles.error}>{generateError}</p>}
-      <p className={styles.disclaimer}>
-        O roteiro é criado por IA (Google Gemini) a partir das suas escolhas. Confira horários e
-        funcionamento antes de ir.
-      </p>
-
-      <Button fullWidth className={styles.generate} onClick={generate} disabled={generating}>
-        {generating ? (
-          <>
-            <LoaderCircle className="spin" />
-            Montando seu roteiro…
-          </>
-        ) : (
-          <>
-            <WandSparkles />
-            Gerar roteiro
-          </>
-        )}
-      </Button>
-    </div>
+    </PanelStep>
   );
 }
 
 /** Bloco com título */
-function Section({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
+function Section({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
     <section className={styles.section}>
-      <h2 className={styles.sectionTitle}>
-        {title}
+      <h2 className={styles.label}>
+        {label}
         {hint && <span>{hint}</span>}
       </h2>
       {children}
@@ -145,7 +151,7 @@ function PaceSelector({ value, onChange }: { value: Pace; onChange: (pace: Pace)
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
     if (!step) return;
 
-    event.preventDefault(); // as setas não rolam a página
+    event.preventDefault();
     const next = (index + step + PACES.length) % PACES.length;
     onChange(PACES[next].id);
     buttons.current[next]?.focus();
@@ -156,6 +162,7 @@ function PaceSelector({ value, onChange }: { value: Pace; onChange: (pace: Pace)
       {PACES.map((p, i) => (
         <button
           key={p.id}
+          type="button"
           ref={(el) => {
             buttons.current[i] = el;
           }}

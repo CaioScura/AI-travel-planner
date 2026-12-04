@@ -1,53 +1,74 @@
 @use "abstracts" as *;
 
-.step {
-  animation: var(--animate-fade-up);
-}
-
-// o Button é inline-flex (fica numa "linha de texto", mais alta); aqui ele ocupa a própria linha
-.back {
-  display: flex;
-}
-
 .title {
-  margin-top: space(3);
-  @include text("xl", "semibold");
+  @include text("2xl", "semibold");
+  letter-spacing: -0.025em;
 }
 
+// ---------- destino atual ----------
 .place {
   display: flex;
   align-items: center;
   gap: space(1.5);
-  margin-top: space(1);
-  font-size: rem(15);
+  margin-top: space(1.5);
+  font-size: rem(14);
   color: color(text-muted);
 
   svg {
+    flex-shrink: 0;
     width: space(4);
     height: space(4);
     color: color(danger);
   }
 }
 
-// ---------- seções ----------
+.placeName {
+  min-width: 0;
+  @include truncate;
+}
+
+.change {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-weight: weight("medium");
+  color: color(accent);
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+// ---------- seções com rótulo de bilhete ----------
 .section {
   margin-top: space(5);
 }
 
-.sectionTitle {
+.label {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   margin-bottom: space(2);
-  @include text("sm", "semibold");
+  font-size: rem(11);
+  font-weight: weight("semibold");
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color(text-muted);
 
+  //a dica não fica em maiúsculas
   span {
-    @include text("xs", "regular");
+    font-size: rem(12);
+    font-weight: weight("regular");
+    letter-spacing: 0;
+    text-transform: none;
     color: color(text-faint);
   }
 }
 
-// ---------- dias: − 3 dias + ----------
+// ---------- dias: − 5 dias + ----------
 .stepper {
   display: flex;
   align-items: center;
@@ -61,103 +82,120 @@
   font-variant-numeric: tabular-nums;
 }
 
-// ---------- interesses: chips liga/desliga ----------
+// ---------- curte: chips que ficam amarelos ----------
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: space(2);
+  gap: space(1.5);
 }
 
 .chip {
   display: flex;
   align-items: center;
   gap: space(1.5);
-  padding: space(1.5) space(3);
-  border: 1px solid rgb(0 0 0 / 0.08);
-  border-radius: radius("full");
-  background: rgb(255 255 255 / 0.7);
+  height: space(9);
+  padding-inline: space(3);
+  border: 1px solid color(border);
+  border-radius: radius("lg");
+  background: color(surface);
   font-size: rem(13);
-  color: color(text-muted);
+  color: color(text);
   transition:
     background-color duration(fast),
-    border-color duration(fast),
-    color duration(fast);
+    border-color duration(fast);
 
   svg {
     width: space(3.5);
     height: space(3.5);
+    color: color(text-muted);
   }
 
   &:hover {
-    color: color(text);
+    border-color: color(text-faint);
   }
 
   &:focus-visible {
-    @include ring(30%);
+    @include focus-ring;
   }
 
+
+  // o ícone também fica escuro
   &[aria-pressed="true"] {
-    border-color: color(accent);
-    background: color(accent);
-    color: color(on-accent);
+    border-color: #fbbc04;
+    background: #fef7e0;
+
+    svg {
+      color: color(text);
+    }
   }
 }
 
-// ---------- ritmo: seletor estilo iOS ----------
+// ---------- ritmo: 3 botões lado a lado ----------
 .pace {
-  display: flex;
-  padding: space(1);
-  border-radius: radius("full");
-  background: rgb(0 0 0 / 0.05);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: space(1.5);
 }
 
 .paceOption {
-  flex: 1;
-  padding-block: space(1.5);
-  border-radius: radius("full");
+  height: space(10);
+  border: 1px solid color(border);
+  border-radius: radius("lg");
+  background: color(surface);
   @include text("sm", "medium");
-  color: color(text-muted);
-  transition: all 150ms;
+  color: color(text);
+  transition:
+    background-color duration(fast),
+    border-color duration(fast);
+
+  &:hover {
+    border-color: color(text-faint);
+  }
 
   &:focus-visible {
-    @include ring(30%);
+    @include focus-ring;
   }
 
   &[aria-checked="true"] {
-    background: color(surface);
-    color: color(text);
-    box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+    border-color: color(accent);
+    background: alpha(accent, 10%);
+    color: color(accent-strong);
   }
 }
 
 .paceHint {
   margin-top: space(1.5);
-  padding-inline: space(1);
   font-size: rem(13);
   color: color(text-faint);
 }
 
-// ---------- texto livre ----------
+// ---------- algo especial? ----------
 .notes {
+  display: block;
   width: 100%;
-  padding: space(3) space(4);
-  border-radius: radius("2xl");
+  padding: space(2.5) space(3);
+  border: 1px solid color(border);
+  border-radius: radius("xl");
   background: color(surface);
   font-size: rem(15);
-  box-shadow: shadow(xs);
   resize: none;
   outline: none;
+  transition:
+    border-color duration(fast),
+    box-shadow duration(fast);
 
   &::placeholder {
     color: color(text-faint);
   }
 
   &:focus {
+    border-color: color(accent);
     @include ring;
   }
 }
 
 .counter {
+  margin-top: space(1);
   text-align: right;
   font-size: rem(11);
   font-variant-numeric: tabular-nums;
@@ -166,18 +204,14 @@
 
 // ---------- rodapé ----------
 .error {
-  margin-top: space(3);
+  margin-bottom: space(3);
   @include text("sm");
   color: color(danger);
 }
 
 .disclaimer {
-  margin-top: space(4);
+  margin-top: space(2);
+  text-align: center;
   font-size: rem(12);
-  line-height: 1.375;
-  color: color(text-faint);
-}
-
-.generate {
-  margin-top: space(3);
+  color: color(text-muted);
 }
