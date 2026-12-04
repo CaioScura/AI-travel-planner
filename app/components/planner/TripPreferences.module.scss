@@ -119,13 +119,14 @@
   }
 
 
-  // o ícone também fica escuro
+  // mesmo destaque do ritmo marcado; o ícone acompanha
   &[aria-pressed="true"] {
-    border-color: #fbbc04;
-    background: #fef7e0;
+    border-color: color(accent);
+    background: alpha(accent, 10%);
+    color: color(accent-strong);
 
     svg {
-      color: color(text);
+      color: color(accent-strong);
     }
   }
 }
