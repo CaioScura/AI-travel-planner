@@ -170,7 +170,7 @@
   color: color(text-faint);
 }
 
-// ---------- algo especial? ----------
+// ---------- algo especial ----------
 .notes {
   display: block;
   width: 100%;
@@ -215,4 +215,57 @@
   text-align: center;
   font-size: rem(12);
   color: color(text-muted);
+}
+
+
+// ---------- grupos de sozinho ou nao, orcamento e ritmo ----------
+.choices {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+  gap: space(1.5);
+}
+
+.choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: space(11);
+  padding: space(1.5) space(1);
+  border: 1px solid color(border);
+  border-radius: radius("lg");
+  background: color(surface);
+  @include text("sm", "medium");
+  color: color(text);
+  transition:
+    background-color duration(fast),
+    border-color duration(fast);
+
+  &:hover {
+    border-color: color(text-faint);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &[aria-checked="true"] {
+    border-color: color(accent);
+    background: alpha(accent, 10%);
+    color: color(accent-strong);
+  }
+}
+
+//segunda linha menor dentro do botão
+.choiceDetail {
+  font-size: rem(11);
+  font-weight: weight("regular");
+  color: color(text-muted);
+}
+
+//dica embaixo do grupo
+.hint {
+  margin-top: space(1.5);
+  font-size: rem(13);
+  color: color(text-faint);
 }

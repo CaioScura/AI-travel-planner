@@ -47,6 +47,15 @@ export type Interest = "food" | "culture" | "nature" | "nightlife" | "shopping" 
 //ritmo da viagem, influencia qtde de lugares durante a viagem
 export type Pace = "relaxed" | "balanced" | "intense";
 
+
+//quem vai na viagem (muda o tipo de programa que a IA sugere)
+export type Group = "solo" | "couple" | "friends" | "family";
+
+//faixa de gasto por pessoa (níveis de preço, sem moeda: vale para qualquer destino)
+export type Budget = "low" | "medium" | "high";
+
+
+
 //pedido da viagem
 export type TripRequest = {
   destination: Place;
@@ -54,6 +63,8 @@ export type TripRequest = {
   days: number;
   interests: Interest[];
   pace: Pace;
+  group: Group;
+  budget: Budget;
   notes: string; //conte o que você quer fazer
 };
 

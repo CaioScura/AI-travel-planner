@@ -1,8 +1,10 @@
-import { INTERESTS, MAX_DAYS, MAX_NOTES, MIN_DAYS, PACES } from "./preferences";
-import type { Interest, LngLat, Pace, TripRequest } from "./types";
+import { BUDGETS, GROUPS, INTERESTS, MAX_DAYS, MAX_NOTES, MIN_DAYS, PACES } from "./preferences";
+import type { Interest, LngLat, Pace, TripRequest, Budget, Group } from "./types";
 
 const INTEREST_IDS: string[] = INTERESTS.map((i) => i.id);
 const PACE_IDS: string[] = PACES.map((p) => p.id);
+const GROUP_IDS: string[] = GROUPS.map((g) => g.id);
+const BUDGET_IDS: string[] = BUDGETS.map((b) => b.id);
 
 
 //validação de latitude e longitude
@@ -29,6 +31,14 @@ export function parseTripRequest(body: unknown): TripRequest | null {
   if (typeof b.notes !== "string" || b.notes.length > MAX_NOTES) return null;
   if (b.origin !== undefined && !isLngLat(b.origin)) return null;
 
+
+  //campos de grupo e orcamento
+  const group = b.group ?? "couple";
+  const budget = b.budget ?? "medium";
+  if (typeof group !== "string" || !GROUP_IDS.includes(group)) return null;
+  if (typeof budget !== "string" || !BUDGET_IDS.includes(budget)) return null;
+
+
   // montamos um objeto novo só com os campos conhecidos
   return {
     destination: {
@@ -41,6 +51,8 @@ export function parseTripRequest(body: unknown): TripRequest | null {
     days: b.days,
     interests: b.interests as Interest[],
     pace: b.pace as Pace,
+    group: group as Group,
+    budget: budget as Budget,
     notes: b.notes.trim(),
   };
 }

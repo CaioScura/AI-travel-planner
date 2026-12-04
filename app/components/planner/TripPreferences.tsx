@@ -1,11 +1,11 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { LoaderCircle, MapPin, Minus, Plus } from "lucide-react";
 import { Button } from "@/app/components/ui/Button";
 import { IconButton } from "@/app/components/ui/IconButton";
-import { INTERESTS, MAX_DAYS, MAX_NOTES, MIN_DAYS, PACES } from "@/app/lib/trip/preferences";
-import type { Interest, Pace, TripRequest } from "@/app/lib/trip/types";
+import { BUDGETS, GROUPS, INTERESTS, MAX_DAYS, MAX_NOTES, MIN_DAYS, PACES } from "@/app/lib/trip/preferences";
+import type { Budget, Group, Interest, Pace, TripRequest } from "@/app/lib/trip/types";
 import { PanelStep } from "./PanelStep";
 import { usePlanner } from "./PlannerProvider";
 import styles from "./TripPreferences.module.scss";
@@ -20,6 +20,8 @@ export function TripPreferences({ onBack }: { onBack: () => void }) {
   const [interests, setInterests] = useState<Interest[]>(draft?.interests ?? lastRequest?.interests ?? []);
   const [pace, setPace] = useState<Pace>(draft?.pace ?? lastRequest?.pace ?? "balanced");
   const [notes, setNotes] = useState(lastRequest?.notes ?? "");
+  const [group, setGroup] = useState<Group>(lastRequest?.group ?? "couple");
+  const [budget, setBudget] = useState<Budget>(lastRequest?.budget ?? "medium");
 
   if (!destination) return null;
 
@@ -39,6 +41,8 @@ export function TripPreferences({ onBack }: { onBack: () => void }) {
       days,
       interests,
       pace,
+      group,
+      budget,
       notes: notes.trim(),
     };
     generateTrip(request);
@@ -89,6 +93,23 @@ export function TripPreferences({ onBack }: { onBack: () => void }) {
         </div>
       </Section>
 
+
+      <Section label="Quem vai">
+        <ChoiceGroup label="Quem vai" options={GROUPS} value={group} onChange={setGroup} columns={4} />
+      </Section>
+
+      <Section label="Orçamento" hint="Por pessoa, por dia">
+        <ChoiceGroup
+          label="Orçamento"
+          // no botão aparece o símbolo ($$) e, menor, o nome (Médio)
+          options={BUDGETS.map((b) => ({ id: b.id, label: b.symbol, detail: b.label }))}
+          value={budget}
+          onChange={setBudget}
+          columns={3}
+        />
+        <p className={styles.hint}>{BUDGETS.find((b) => b.id === budget)?.hint}</p>
+      </Section>
+
       <Section label="Curte" hint="Escolha quantos quiser">
         <div className={styles.chips}>
           {INTERESTS.map(({ id, label, icon: Icon }) => (
@@ -107,8 +128,8 @@ export function TripPreferences({ onBack }: { onBack: () => void }) {
       </Section>
 
       <Section label="Ritmo">
-        <PaceSelector value={pace} onChange={setPace} />
-        <p className={styles.paceHint}>{PACES.find((p) => p.id === pace)?.hint}</p>
+        <ChoiceGroup label="Ritmo" options={PACES} value={pace} onChange={setPace} columns={3} />
+        <p className={styles.hint}>{PACES.find((p) => p.id === pace)?.hint}</p>
       </Section>
 
       <Section label="Algo especial?" hint="Opcional">
@@ -144,36 +165,58 @@ function Section({ label, hint, children }: { label: string; hint?: string; chil
 
 
 //seleciona o ritmo da viagem
-function PaceSelector({ value, onChange }: { value: Pace; onChange: (pace: Pace) => void }) {
+type Choice<T extends string> = { id: T; label: string; detail?: string };
+
+//grupo de "escolha uma" (Quem, Orçamento, Ritmo): botões lado a lado, com setas do teclado
+function ChoiceGroup<T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+  columns,
+}: {
+  label: string;
+  options: Choice<T>[];
+  value: T;
+  onChange: (id: T) => void;
+  columns: number;
+}) {
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 
   function handleKeyDown(event: KeyboardEvent, index: number) {
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
     if (!step) return;
 
-    event.preventDefault();
-    const next = (index + step + PACES.length) % PACES.length;
-    onChange(PACES[next].id);
+    event.preventDefault(); // as setas não rolam a página
+    const next = (index + step + options.length) % options.length;
+    onChange(options[next].id);
     buttons.current[next]?.focus();
   }
 
   return (
-    <div role="radiogroup" aria-label="Ritmo" className={styles.pace}>
-      {PACES.map((p, i) => (
+    <div
+      role="radiogroup"
+      aria-label={label}
+      className={styles.choices}
+      // quantas colunas: o SCSS lê essa variável no grid
+      style={{ "--columns": columns } as CSSProperties}
+    >
+      {options.map((o, i) => (
         <button
-          key={p.id}
+          key={o.id}
           type="button"
           ref={(el) => {
             buttons.current[i] = el;
           }}
           role="radio"
-          aria-checked={value === p.id}
-          tabIndex={value === p.id ? 0 : -1}
-          onClick={() => onChange(p.id)}
+          aria-checked={value === o.id}
+          tabIndex={value === o.id ? 0 : -1}
+          onClick={() => onChange(o.id)}
           onKeyDown={(e) => handleKeyDown(e, i)}
-          className={styles.paceOption}
+          className={styles.choice}
         >
-          {p.label}
+          {o.label}
+          {o.detail && <span className={styles.choiceDetail}>{o.detail}</span>}
         </button>
       ))}
     </div>
