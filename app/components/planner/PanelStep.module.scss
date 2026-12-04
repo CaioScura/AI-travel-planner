@@ -1,5 +1,15 @@
 @use "abstracts" as *;
 
+
+//cabeçalho fixo
+.header {
+  flex-shrink: 0;
+  padding: space(5) space(5) space(3);
+  border-bottom: 1px solid rgb(0 0 0 / 0.06);
+  animation: var(--animate-fade-up);
+}
+
+
 // o corpo ocupa o espaço que sobrar e rola por dentro
 .body {
   flex: 1;
@@ -7,6 +17,10 @@
   overflow-y: auto;
   padding: space(5) space(5) space(4);
   animation: var(--animate-fade-up);
+  
+  &[data-after-header] {
+    padding-top: space(3);
+  }
 }
 
 // rodapé fixo sempre visível

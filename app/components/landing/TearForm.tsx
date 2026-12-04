@@ -13,8 +13,8 @@ type TearFormProps = {
 export function TearForm({ action, className, children }: TearFormProps) {
   const ref = useRef<HTMLFormElement>(null);
 
-  //submit() nativo, envia sem disparar o onSubmit de novo
-  //500 duração da animação "hero-tear" no Hero.module.scss
+  
+  //submit() nativo
   const { torn, tear } = useTearAndGo(() => ref.current?.submit(), 500);
 
   return (

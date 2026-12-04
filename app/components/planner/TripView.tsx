@@ -1,131 +1,148 @@
 "use client";
 
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { ArrowLeft, Check, Footprints, LoaderCircle, MapPinOff, Pencil, RefreshCw } from "lucide-react";
+import { Check, Footprints, LoaderCircle, MapPinOff, Pencil, RefreshCw } from "lucide-react";
 import { Button } from "@/app/components/ui/Button";
 import { Notice } from "@/app/components/ui/Notice";
 import { categories } from "@/app/lib/trip/categories";
+import { GROUPS } from "@/app/lib/trip/preferences";
 import { sampleTrip } from "@/app/lib/trip/sample-trip";
 import { getCenter } from "@/app/lib/geo/bounds";
 import type { RouteLeg, TripDay } from "@/app/lib/trip/types";
+import { PanelStep } from "./PanelStep";
 import { usePlanner } from "./PlannerProvider";
-
-import { ActivityControls } from "./ActivityControls";
 import { AddActivitySearch } from "./AddActivitySearch";
 import styles from "./TripView.module.scss";
+import { ActivityControls } from "./ActivityControls";
 
 
 //ROTEIRO, abas de dia e lista de paradas
 export function TripView({ onBack }: { onBack: () => void }) {
-  const { trip, selectedDay, setSelectedDay, lastRequest, generating, generateError, generateTrip, dayRoute } = usePlanner();
-    const [editing, setEditing] = useState(false); //modo edição
+  const { trip, origin, selectedDay, setSelectedDay, lastRequest, generating, generateError, generateTrip, dayRoute } = usePlanner();
+  
+  const [editing, setEditing] = useState(false);//modo edição
 
   if (!trip) return null;
 
   const day = trip.days[selectedDay];
   const isSample = trip.id === sampleTrip.id;
 
+  const route = origin ? `${origin.name} → ${trip.destination}` : trip.destination;
+  const group = GROUPS.find((g) => g.id === lastRequest?.group)?.label;
+  const summary = [route, `${trip.days.length} ${trip.days.length === 1 ? "dia" : "dias"}`, group]
+    .filter(Boolean)
+    .join(" · ");
+    
+
   return (
-    <div className={styles.view}>
-      <Button variant="link" onClick={onBack} className={styles.back}>
-        <ArrowLeft />
-        Voltar
-      </Button>
+    <PanelStep
+      header={
+        <>
+          {/* resumo da viagem + atalho para mudar as escolhas */}
+          <div className={styles.summaryRow}>
+            <p className={styles.summary}>{summary}</p>
+            <button type="button" onClick={onBack} className={styles.change}>
+              Alterar
+            </button>
+          </div>
 
-      <h1 className={styles.title}>{trip.title}</h1>
-      <p className={styles.subtitle}>
-        {trip.destination} · {trip.days.length} dias
-      </p>
+          <h1 className={styles.title}>{trip.title}</h1>
+          <p className={styles.saved}>
+            <Check />
+            Salvo neste navegador
+          </p>
 
-      <p className={styles.saved}>
-        <Check />
-        Salvo neste navegador
-      </p>
+          <DayTabs days={trip.days} selected={selectedDay} onSelect={setSelectedDay} />
+        </>
+      }
 
-      {/* roteiro de exemplo */}
+      footer={
+        <>
+          {generateError && <p className={styles.error}>{generateError}</p>}
+
+          {/* outra versão com as mesmas escolhas (some no roteiro de exemplo) */}
+          {lastRequest && !isSample && (
+            <Button fullWidth size="lg" onClick={() => generateTrip(lastRequest)} disabled={generating}>
+              {generating ? <LoaderCircle className="spin" /> : <RefreshCw />}
+              {generating ? "Gerando outra versão…" : "Gerar outra versão"}
+            </Button>
+          )}
+        </>
+      }
+      >
+      
       {isSample && (
         <Notice className={styles.notice}>Roteiro de exemplo. Escolha um destino para a IA montar o seu.</Notice>
       )}
 
-      {/* lugares que a IA sugeriu mas não achamos no mapa */}
-      {trip.notFound && (
+      {/* {trip.notFound && (
         <Notice tone="warning" icon={MapPinOff} className={styles.notice}>
           Não achamos no mapa: {trip.notFound.join(", ")}.
         </Notice>
-      )}
+      )} */}
+      
 
-      {/* gerar outra versão com as mesmas escolhas */}
-      {lastRequest && !isSample && (
-        <Button variant="link" onClick={() => generateTrip(lastRequest)} disabled={generating} className={styles.regenerate}>
-          {generating ? <LoaderCircle className="spin" /> : <RefreshCw />}
-          {generating ? "Gerando outra versão…" : "Gerar de novo"}
-        </Button>
-      )}
-      {generateError && <p className={styles.error}>{generateError}</p>}
+        <div className={styles.dayHeader}>
+          <p>
+            {day.title} <span>· {day.activities.length} paradas</span>
+          </p>
+          <Button variant="link" onClick={() => setEditing(!editing)} aria-pressed={editing} className={styles.edit}>
+            {editing ? <Check /> : <Pencil className={styles.pencil} />}
+            {editing ? "Concluir" : "Editar"}
+          </Button>
+        </div>
 
-      {/* Abas de dia (rolam na horizontal quando há muitos dias) */}
-      <DayTabs days={trip.days} selected={selectedDay} onSelect={setSelectedDay} />
+        {/* situação do cálculo dos caminhos a pé */}
+        {dayRoute.loading && (
+          <p className={styles.routeStatus}>
+            <LoaderCircle className="spin" />
+            Calculando os caminhos a pé…
+          </p>
+        )}
+        {dayRoute.failed && (
+          <p className={styles.routeStatus}>Não deu para calcular os caminhos agora — o mapa mostra linhas retas.</p>
+        )}
 
-      <div className={styles.dayHeader}>
-        <p>
-          {day.title} <span>· {day.activities.length} paradas</span>
-        </p>
-        <Button variant="link" onClick={() => setEditing(!editing)} aria-pressed={editing} className={styles.edit}>
-          {editing ? <Check /> : <Pencil className={styles.pencil} />}
-          {editing ? "Concluir" : "Editar"}
-        </Button>
-      </div>
+        {/* Paradas do dia — key={day.id} refaz a animação ao trocar de dia */}
+        <ol key={day.id} className={styles.stops}>
+          {day.activities.map((activity, i) => {
+            const { color, icon: Icon, label } = categories[activity.category];
+            const isLast = i === day.activities.length - 1;
 
-      {/* situação do cálculo dos caminhos a pé */}
-      {dayRoute.loading && (
-        <p className={styles.routeStatus}>
-          <LoaderCircle className="spin" />
-          Calculando os caminhos a pé…
-        </p>
-      )}
-      {dayRoute.failed && (
-        <p className={styles.routeStatus}>Não deu para calcular os caminhos agora — o mapa mostra linhas retas.</p>
-      )}
+            return (
+              <li key={activity.id} className={styles.stop} style={{ animationDelay: `${i * 60}ms` }}>
+                {/* linha pontilhada até a próxima parada */}
+                {!isLast && <span className={styles.line} />}
 
-      {/* Paradas do dia — key={day.id} refaz a animação ao trocar de dia */}
-      <ol key={day.id} className={styles.stops}>
-        {day.activities.map((activity, i) => {
-          const { color, icon: Icon, label } = categories[activity.category];
-          const isLast = i === day.activities.length - 1;
+                {/* ícone na cor da categoria — igual ao pin do mapa */}
+                <span className={styles.badge} style={{ "--category-color": color } as CSSProperties} title={label}>
+                  <Icon />
+                  <span className={styles.number}>{i + 1}</span>
+                </span>
 
-          return (
-            <li key={activity.id} className={styles.stop} style={{ animationDelay: `${i * 60}ms` }}>
-              {/* linha pontilhada até a próxima parada */}
-              {!isLast && <span className={styles.line} />}
+                <div className={styles.content}>
+                  <div className={styles.heading}>
+                    <p>{activity.name}</p>
+                    <span>{activity.time}</span>
+                  </div>
+                  {activity.note && <p className={styles.note}>{activity.note}</p>}
 
-              {/* ícone na cor da categoria — igual ao pin do mapa */}
-              <span className={styles.badge} style={{ "--category-color": color } as CSSProperties} title={label}>
-                <Icon />
-                <span className={styles.number}>{i + 1}</span>
-              </span>
+                  {/* trecho até a PRÓXIMA parada: legs[i] liga a parada i à i+1 */}
+                  {!isLast && dayRoute.route?.legs[i] && <LegInfo leg={dayRoute.route.legs[i]} />}
 
-              <div className={styles.content}>
-                <div className={styles.heading}>
-                  <p>{activity.name}</p>
-                  <span>{activity.time}</span>
+                  {editing && <ActivityControls id={activity.id} index={i} total={day.activities.length} />}
                 </div>
-                {activity.note && <p className={styles.note}>{activity.note}</p>}
+              </li>
+            );
+          })}
+        </ol>
 
-                {/* trecho até a PRÓXIMA parada: legs[i] liga a parada i à i+1 */}
-                {!isLast && dayRoute.route?.legs[i] && <LegInfo leg={dayRoute.route.legs[i]} />}
+        {/* busca perto do centro das paradas do dia */}
+        {editing && <AddActivitySearch near={getCenter(day.activities.map((a) => a.coordinates))} />}
 
-                {editing && <ActivityControls id={activity.id} index={i} total={day.activities.length} />}
-              </div>
-            </li>
-          );
-        })}
-      </ol>
+    </PanelStep>
 
-      {/* busca perto do centro das paradas do dia */}
-      {editing && <AddActivitySearch near={getCenter(day.activities.map((a) => a.coordinates))} />}
-
-      <p className={styles.credits}>Caminhos a pé: Valhalla (FOSSGIS) · dados © OpenStreetMap</p>
-    </div>
+    
   );
 }
 

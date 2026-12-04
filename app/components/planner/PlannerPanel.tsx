@@ -20,11 +20,7 @@ export function PlannerPanel() {
 
   let content;
   if (step === "trip") {
-    content = (
-      <PanelStep key="trip">
-        <TripView onBack={() => setTrip(null)} />
-      </PanelStep>
-    );
+    content = <TripView key="trip" onBack={() => setTrip(null)} />;
   } else if (step === "preferences") {
     content = <TripPreferences key="preferences" onBack={() => setStep("destination")} />;
   } else {

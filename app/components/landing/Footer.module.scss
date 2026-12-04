@@ -13,33 +13,33 @@
   margin-inline: auto;
   padding-inline: space(8);
   flex-wrap: wrap;
-  align-items: center; // as duas colunas alinhadas pelo meio (sem sobra embaixo)
+  align-items: center;
   justify-content: space-between;
   gap: space(6);
 }
 
 //logo e projeto portfolio
 .brand {
-    display: flex; // empilha logo + link sem o espaço "fantasma" de imagem inline
+    display: flex;
     flex-direction: column;
-    align-items: flex-start; // sem isso a coluna estica a logo na largura toda (distorce)
+    align-items: flex-start;
     gap: space(2);
     @include text("sm");
     color: color(text-muted);
 }
 
-// "Desenvolvido por [in] Caio Scura": texto e ícone alinhados no mesmo link
+//autor do projeto
 .author a {
     display: inline-flex;
     align-items: center;
-    gap: space(1.5); // o JSX corta o espaço antes da quebra de linha; o gap repõe
+    gap: space(1.5);
     transition: color duration(fast);
 
     svg {
         flex-shrink: 0;
         width: rem(16);
         height: rem(16);
-        color: inherit; // cinza, igual ao texto
+        color: inherit;
         transition: color duration(fast);
     }
 
@@ -47,12 +47,12 @@
         color: color(text);
 
         svg {
-            color: #0a66c2; // azul do LinkedIn só no hover
+            color: #0a66c2;
         }
     }
 }
 
-// a logo é a mesma da navbar, só que menor: ajuste a altura (a largura acompanha)
+
 .logo {
     display: block;
     width: auto;
@@ -89,8 +89,7 @@
 }
 
 
-// GitHub: ícone e texto alinhados, igual ao link do LinkedIn
-// links com ícone (GitHub, Figma)
+//icone do github e linkedin
 .iconLink {
   display: inline-flex;
   align-items: center;
@@ -102,7 +101,7 @@
   }
 }
 
-// link do OpenStreetMap: sublinhado discreto para mostrar que é clicável
+
 .credits a {
   text-decoration: underline;
   text-underline-offset: 2px;

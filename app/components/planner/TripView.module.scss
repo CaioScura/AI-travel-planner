@@ -1,31 +1,19 @@
 @use "abstracts" as *;
 
-.view {
-  animation: var(--animate-fade-up);
-}
-
-// o Button é inline-flex; aqui ele ocupa a própria linha (igual ao TripPreferences)
-.back {
-  display: flex;
-}
 
 .title {
-  margin-top: space(3);
+  margin-top: space(1.5);
   @include text("xl", "semibold");
-}
-
-.subtitle {
-  font-size: rem(15);
-  color: color(text-muted);
+  letter-spacing: -0.025em;
 }
 
 .saved {
   display: flex;
   align-items: center;
   gap: space(1);
-  margin-top: space(0.5);
+  margin-top: space(1);
   font-size: rem(12);
-  color: color(text-faint);
+  color: color(success);
 
   svg {
     width: space(3.5);
@@ -37,10 +25,6 @@
   margin-top: space(3);
 }
 
-.regenerate {
-  display: flex;
-  margin-top: space(3);
-}
 
 .error {
   margin-top: space(2);
@@ -52,34 +36,45 @@
 .tabs {
   display: flex;
   gap: space(1.5);
-  margin: space(4) calc(-1 * #{space(1)}) 0;
+  margin: space(3) calc(-1 * #{space(1)}) 0;
   padding: 0 space(1) space(1);
   overflow-x: auto;
-  scrollbar-width: none; // rola na horizontal, sem barra
+  scrollbar-width: none;
 }
 
 .tab {
+  display: flex;
+  flex-direction: column;
   flex-shrink: 0;
   padding: space(1.5) space(4);
   border-radius: radius("full");
-  background: rgb(0 0 0 / 0.05);
+  max-width: space(36);
+
   @include text("sm", "medium");
-  color: color(text-muted);
+  background: color(surface);
+  border: 1px solid color(border);
+
+  text-align: center;
   transition:
     background-color duration(fast),
-    color duration(fast);
+    border-color duration(fast);
 
   &:hover {
-    color: color(text);
+    border-color: color(text-faint);
   }
 
   &:focus-visible {
-    @include ring(30%);
+    @include focus-ring;
   }
 
+  // aba aberta: azul claro com borda azul (o mesmo "escolhido" das Preferências)
   &[aria-selected="true"] {
-    background: color(accent);
-    color: color(on-accent);
+    border-color: color(accent);
+    background: alpha(accent, 10%);
+
+    .tabDay {
+      color: color(accent-strong);
+    }
   }
 }
 
@@ -232,8 +227,15 @@
   }
 }
 
+.error {
+  margin-top: space(3);
+  @include text("sm");
+  color: color(danger);
+}
+
 .credits {
   margin-top: space(2);
-  font-size: rem(11);
+  text-align: center;
+  font-size: rem(12);
   color: color(text-faint);
 }
