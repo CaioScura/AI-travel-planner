@@ -23,7 +23,7 @@ export const aiActivitySchema = z.object({
 });
 
 export const aiDaySchema = z.object({
-  title: z.string().describe("Bairros ou região do dia, ex.: 'Higashiyama e Gion'"),
+  title: z.string().describe("Bairro ou região do dia, curto (até 3 palavras)"),
   activities: z.array(aiActivitySchema).min(1).max(8),
 });
 

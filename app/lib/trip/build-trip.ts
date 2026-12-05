@@ -35,6 +35,8 @@ export async function buildTrip(aiTrip: AiTrip, request: TripRequest): Promise<T
             category: a.category,
             time: a.time,
             note: a.note,
+            durationMin: a.durationMin,
+            price: a.price,
             coordinates,
           };
         }),
