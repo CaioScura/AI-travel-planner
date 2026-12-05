@@ -7,11 +7,14 @@ export type LngLat = [number, number];
 
 //atividades
 export type Activity = {
+  //se tem ? é opcional
   id: string;
   name: string;
   category: Category;
   time: string; // "09:00"
   note?: string; // dica curta
+  durationMin?: number; //quanto tempo ficar
+  price?: Price; //nível de preço
   coordinates: LngLat;
 };
 
@@ -53,6 +56,9 @@ export type Group = "solo" | "couple" | "friends" | "family";
 
 //faixa de gasto por pessoa (níveis de preço, sem moeda: vale para qualquer destino)
 export type Budget = "low" | "medium" | "high";
+
+//nível de preço de uma parada
+export type Price = "free" | "low" | "medium" | "high";
 
 
 

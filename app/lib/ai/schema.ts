@@ -11,6 +11,15 @@ export const aiActivitySchema = z.object({
   category: z.enum(["attraction", "food", "cafe", "lodging", "transport"]),
   time: z.string().regex(/^\d{2}:\d{2}$/).describe("Horário de chegada, formato HH:MM"),
   note: z.string().describe("Dica curta e útil, em português, até 90 caracteres"),
+  durationMin: z
+    .number()
+    .int()
+    .min(10)
+    .max(480)
+    .describe("Tempo sugerido no lugar, em minutos (ex.: 90). Refeições ~60, cafés ~30"),
+  price: z
+    .enum(["free", "low", "medium", "high"])
+    .describe("Gasto por pessoa no lugar: free = grátis; low, medium, high = barato, médio, caro para o destino"),
 });
 
 export const aiDaySchema = z.object({
@@ -25,12 +34,11 @@ export const aiTripSchema = z.object({
 
 export type AiTrip = z.infer<typeof aiTripSchema>;
 
-// Regras que o Gemini não aceita no schema: elas multiplicam as combinações que ele
-// precisa controlar ao gerar a resposta (ex.: até 14 dias × até 8 paradas cada).
-// Tiramos do schema enviado à IA — mas o Zod continua conferindo tudo na resposta.
+
+//regras que o gemini nao aceita
 const RULES_ONLY_FOR_ZOD = ["minItems", "maxItems", "minLength", "maxLength", "pattern"];
 
-/** Copia o schema removendo (em todos os níveis) as regras da lista acima */
+/** Copia o schema removendo as regras da lista acima */
 function simplifyForGemini(node: unknown): unknown {
   if (Array.isArray(node)) return node.map(simplifyForGemini);
   if (typeof node !== "object" || node === null) return node;
