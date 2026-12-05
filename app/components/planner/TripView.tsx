@@ -18,7 +18,7 @@ import { ActivityControls } from "./ActivityControls";
 
 //ROTEIRO, abas de dia e lista de paradas
 export function TripView({ onBack }: { onBack: () => void }) {
-  const { trip, origin, selectedDay, setSelectedDay, lastRequest, generating, generateError, generateTrip, dayRoute } = usePlanner();
+  const { trip, origin, selectedDay, setSelectedDay, lastRequest, generating, generateError, generateTrip, dayRoute, selectedStop, setSelectedStop } = usePlanner();
   
   const [editing, setEditing] = useState(false);//modo edição
 
@@ -115,28 +115,33 @@ export function TripView({ onBack }: { onBack: () => void }) {
             const isLast = i === day.activities.length - 1;
 
             return (
-              <li
-                key={activity.id}
-                className={styles.stop}
-                // a cor da categoria vira variável: a bolinha usa as duas
-                style={{ animationDelay: `${i * 60}ms`, "--stop-color": color, "--stop-ink": ink } as CSSProperties}
-              >
-                <div className={styles.row}>
+              <li key={activity.id} className={styles.stop} style={{ animationDelay: `${i * 60}ms`, "--stop-color": color, "--stop-ink": ink } as CSSProperties}>
+                <button
+                  type="button"
+                  className={styles.row}
+                  aria-pressed={activity.id === selectedStop}
+                  // clicou na selecionada: fecha; senão, seleciona
+                  onClick={() => setSelectedStop(activity.id === selectedStop ? null : activity.id)}
+                >
                   <span className={styles.number}>{i + 1}</span>
 
-                  <div className={styles.content}>
-                    <p className={styles.heading}>
+                  <span className={styles.content}>
+                    <span className={styles.heading}>
                       <span className={styles.name}>{activity.name}</span>
                       <span className={styles.time}>{activity.time}</span>
-                    </p>
-                    <p className={styles.meta}>{label}</p>
-                    {activity.note && <p className={styles.note}>{activity.note}</p>}
+                    </span>
+                    <span className={styles.meta}>{label}</span>
+                    {activity.note && <span className={styles.note}>{activity.note}</span>}
+                  </span>
+                </button>
 
-                    {editing && <ActivityControls id={activity.id} index={i} total={day.activities.length} />}
+                {/* fora do botão: botão dentro de botão é HTML inválido */}
+                {editing && (
+                  <div className={styles.controls}>
+                    <ActivityControls id={activity.id} index={i} total={day.activities.length} />
                   </div>
-                </div>
+                )}
 
-                {/* trecho até a PRÓXIMA parada: legs[i] liga a parada i à i+1 */}
                 {!isLast && <LegInfo leg={dayRoute.route?.legs[i]} />}
               </li>
             );

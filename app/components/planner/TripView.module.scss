@@ -133,9 +133,25 @@
   display: flex;
   align-items: flex-start;
   gap: space(3);
+  width: calc(100% + #{space(4)});
   padding: space(2.5) space(2);
-  margin-inline: calc(-1 * #{space(2)}); // a linha "sangra" até a borda do corpo
+  margin-inline: calc(-1 * #{space(2)});
   border-radius: radius("xl");
+  text-align: left;
+  transition: background-color duration(fast);
+
+  &:hover {
+    background: rgb(0 0 0 / 0.03);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  //selecionado
+  &[aria-pressed="true"] {
+    background: alpha(accent, 8%);
+  }
 }
 
 // bolinha numerada na cor da categoria (a mesma do pin)
@@ -152,6 +168,7 @@
 }
 
 .content {
+  display: block;
   flex: 1;
   min-width: 0;
 }
@@ -178,16 +195,23 @@
 }
 
 .meta {
+  display: block;
   margin-top: space(0.5);
   font-size: rem(13);
   color: color(text-muted);
 }
 
 .note {
+  display: block;
   margin-top: space(1);
   font-size: rem(13);
   line-height: 1.4;
   color: color(text-muted);
+}
+
+// botões de editar: alinhados com o texto, depois da bolinha (34px + 12px de espaço)
+.controls {
+  padding: 0 0 space(2) rem(46);
 }
 
 // ---------- trecho entre paradas ----------
@@ -195,7 +219,7 @@
   display: flex;
   align-items: center;
   gap: space(2);
-  // alinha o pontilhado com o centro da bolinha (34px / 2 − 1,5px da linha)
+  
   padding-left: rem(15.5);
   font-size: rem(12);
   color: color(text-muted);
@@ -205,7 +229,7 @@
     height: space(3.5);
   }
 
-  // mais de 40 min a pé: laranja, linha e texto
+  //laranja, linha e texto
   &[data-far] {
     color: color(warning);
 
@@ -222,8 +246,6 @@
   margin-right: space(1);
   border-left: 3px dotted color(accent);
 }
-
-
 
 
 
