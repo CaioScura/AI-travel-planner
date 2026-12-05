@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
-import { LoaderCircle, MapPin, Minus, Plus } from "lucide-react";
+import { MapPin, Minus, Plus } from "lucide-react";
 import { Button } from "@/app/components/ui/Button";
 import { IconButton } from "@/app/components/ui/IconButton";
 import { BUDGETS, GROUPS, INTERESTS, MAX_DAYS, MAX_NOTES, MIN_DAYS, PACES } from "@/app/lib/trip/preferences";
@@ -13,7 +13,7 @@ import styles from "./TripPreferences.module.scss";
 
 //passo 2 -> preferencias em relacao a viagem
 export function TripPreferences({ onBack }: { onBack: () => void }) {
-  const { destination, location, lastRequest, draft, generating, generateError, generateTrip } = usePlanner();
+  const { destination, location, lastRequest, draft, generateError, generateTrip } = usePlanner();
 
   // começa com as escolhas do último pedido (se houver) — voltar não perde nada
   const [days, setDays] = useState(draft?.days ?? lastRequest?.days ?? 3);
@@ -53,17 +53,10 @@ export function TripPreferences({ onBack }: { onBack: () => void }) {
       footer={
         <>
           {generateError && <p className={styles.error}>{generateError}</p>}
-
-          <Button fullWidth size="lg" onClick={generate} disabled={generating}>
-            {generating ? (
-              <>
-                <LoaderCircle className="spin" />
-                Montando seu roteiro…
-              </>
-            ) : (
-              `Traçar roteiro de ${days} ${days === 1 ? "dia" : "dias"}`
-            )}
-          </Button>
+          
+          <Button fullWidth size="lg" onClick={generate}>
+            Traçar roteiro de {days} {days === 1 ? "dia" : "dias"}
+          </Button>x  
 
           <p className={styles.disclaimer}>Roteiro criado por IA. Confira os horários dos lugares antes de ir.</p>
         </>

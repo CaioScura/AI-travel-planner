@@ -9,18 +9,20 @@ import { Button } from "@/app/components/ui/Button";
 import { usePlanner } from "./PlannerProvider";
 import styles from "./PlannerPanel.module.scss";
 import { PanelStep } from "./PanelStep";
+import { Generating } from "./Generating";
 
 
 //painel da tela de planejamento, que fica sobre o mapa, onde escolhe o destino  e o roteiro
 export function PlannerPanel() {
-  const { setTrip, restored, step, setStep } = usePlanner();
+  const { trip, setTrip, restored, step, setStep } = usePlanner();
 
   // enquanto lê o roteiro salvo, não mostra nada
   if (!restored) return null;
 
   let content;
   if (step === "trip") {
-    content = <TripView key="trip" onBack={() => setTrip(null)} />;
+    //gerando o roteiro
+    content = trip ? <TripView key="trip" onBack={() => setTrip(null)} /> : <Generating key="generating" />;
   } else if (step === "preferences") {
     content = <TripPreferences key="preferences" onBack={() => setStep("destination")} />;
   } else {
