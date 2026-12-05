@@ -25,6 +25,7 @@ type PlannerState = {
   destination: Place | null; //onde o usuario vai
   trip: Trip | null; //roteiro da viagem
   selectedDay: number;
+  selectedStop: string | null;
 
   lastRequest: TripRequest | null; // o último pedido de roteiro
   draft: Omit<HeroParams, "destination"> | null;//lugar, dias, interesses que vieram do form do hero
@@ -43,6 +44,7 @@ type PlannerState = {
   setDestination: (place: Place | null) => void;
   setTrip: (trip: Trip | null) => void;
   setSelectedDay: (index: number) => void;
+  setSelectedStop: (id: string | null) => void;
   generateTrip: (request: TripRequest) => Promise<void>;
 
   
@@ -63,6 +65,7 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
   const [destination, setDestination] = useState<Place | null>(null);
   const [trip, setTripState] = useState<Trip | null>(null);
   const [selectedDay, setSelectedDay] = useState(0);
+  const [selectedStop, setSelectedStop] = useState<string | null>(null);
 
   const [lastRequest, setLastRequest] = useState<TripRequest | null>(null);
   const [generating, setGenerating] = useState(false);
@@ -238,6 +241,7 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
         destination,
         trip,
         selectedDay,
+        selectedStop,
         lastRequest,
         generating,
         generateError,
@@ -245,10 +249,12 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
         restored,
         step,
         draft,
+        
         retryLocation,
         setDestination,
         setTrip,
         setSelectedDay,
+        setSelectedStop,
         generateTrip,
         removeActivity,
         moveActivity,
