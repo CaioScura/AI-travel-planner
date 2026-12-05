@@ -35,6 +35,7 @@ type PlannerState = {
   dayRoute: DayRouteState;
 
   restored: boolean;//verifica se ja salvou no localstorage
+  
 
   step: PlannerStep; //etapa atual do planner
   setStep: (step: "destination" | "preferences") => void;
@@ -46,6 +47,7 @@ type PlannerState = {
   setSelectedDay: (index: number) => void;
   setSelectedStop: (id: string | null) => void;
   generateTrip: (request: TripRequest) => Promise<void>;
+  cancelGeneration: () => void;
 
   
   //edição do dia aberto
@@ -73,6 +75,9 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
 
   const [restored, setRestored] = useState(false);
 
+  //controle do roteiro em andamento
+  const generation = useRef<AbortController | null>(null);
+
   // caminho a pé do dia aberto: fica aqui para o mapa e o painel usarem o MESMO resultado
   const dayRoute = useDayRoute(trip?.days[selectedDay]);
 
@@ -87,7 +92,7 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
   const [requestedStep, setRequestedStep] = useState<"destination" | "preferences">("destination");
 
   // etapa de verdade: o roteiro tem prioridade, e preferências só existem com destino
-  const step: PlannerStep = trip
+  const step: PlannerStep = trip || generating
     ? "trip"
     : requestedStep === "preferences" && destination
       ? "preferences"
@@ -185,9 +190,13 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
   }
 
 
-  //pede um roteiro ao servidor (que chama a IA)
   async function generateTrip(request: TripRequest) {
-    setDraft(null); //que vem do hero
+    //um pedido novo substitui o anterior
+    generation.current?.abort();
+    const controller = new AbortController();
+    generation.current = controller;
+
+    setDraft(null);
     setLastRequest(request);
     setGenerating(true);
     setGenerateError(null);
@@ -197,18 +206,31 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(request),
+        signal: controller.signal,
       });
       const data = await res.json().catch(() => null);
 
-      // a rota sempre devolve { error: "mensagem amigável" } quando dá errado
+      //se da erro devolve mensagem
       if (!res.ok) throw new Error(data?.error ?? "Não conseguimos gerar o roteiro.");
 
       setTrip(data as Trip);
     } catch (error) {
+      // cancelado pela pessoa: não é erro, não mostra mensagem
+      if (controller.signal.aborted) return;
       setGenerateError(error instanceof Error ? error.message : "Não conseguimos gerar o roteiro.");
     } finally {
-      setGenerating(false);
+      // só o pedido ATUAL desliga o "gerando" (um pedido antigo cancelado não mexe em nada)
+      if (generation.current === controller) {
+        generation.current = null;
+        setGenerating(false);
+      }
     }
+  }
+
+  function cancelGeneration() {
+    generation.current?.abort();
+    generation.current = null;
+    setGenerating(false);
   }
 
 
@@ -256,6 +278,7 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
         setSelectedDay,
         setSelectedStop,
         generateTrip,
+        cancelGeneration,
         removeActivity,
         moveActivity,
         addActivity,
