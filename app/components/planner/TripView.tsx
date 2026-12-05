@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { Check, Footprints, LoaderCircle, MapPinOff, Pencil, RefreshCw } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { ArrowLeft, Check, Footprints, LoaderCircle, MapPinOff, Pencil, RefreshCw, SquarePen } from "lucide-react";
 import { Button } from "@/app/components/ui/Button";
+import { IconButton } from "@/app/components/ui/IconButton";
 import { Notice } from "@/app/components/ui/Notice";
 import { categories } from "@/app/lib/trip/categories";
 import { GROUPS } from "@/app/lib/trip/preferences";
@@ -17,11 +18,21 @@ import { ActivityControls } from "./ActivityControls";
 import { PRICES, formatDistance, formatDuration } from "@/app/lib/trip/format";
 
 
+// tempo que o aviso "Salvo neste navegador" fica na tela
+const SAVED_VISIBLE_MS = 3000;
+
 //ROTEIRO, abas de dia e lista de paradas
 export function TripView({ onBack, onClear }: { onBack: () => void; onClear: () => void }) {
   const { trip, origin, selectedDay, setSelectedDay, lastRequest, generating, generateError, generateTrip, dayRoute, selectedStop, setSelectedStop } = usePlanner();
   
   const [editing, setEditing] = useState(false);//modo edição
+
+  // aviso "Salvo neste navegador": fica alguns segundos e some
+  const [showSaved, setShowSaved] = useState(true);
+  useEffect(() => {
+    const timer = setTimeout(() => setShowSaved(false), SAVED_VISIBLE_MS);
+    return () => clearTimeout(timer);
+  }, []);
 
   if (!trip) return null;
 
@@ -42,24 +53,25 @@ export function TripView({ onBack, onClear }: { onBack: () => void; onClear: () 
     <PanelStep
       header={
         <>
-          {/* resumo da viagem + atalho para mudar as escolhas */}
-          <div className={styles.summaryRow}>
-            <p className={styles.summary}>{summary}</p>
-            <div className={styles.actions}>
-              <button type="button" onClick={onBack} className={styles.change}>
-                Alterar
-              </button>
-              <button type="button" onClick={onClear} className={styles.change}>
-                Limpar
-              </button>
-            </div>
+          {/* voltar (escolher o destino) + título do roteiro */}
+          <div className={styles.titleRow}>
+            <IconButton icon={ArrowLeft} label="Voltar" onClick={onBack} />
+            <h1 className={styles.title}>{trip.title}</h1>
           </div>
 
-          <h1 className={styles.title}>{trip.title}</h1>
-          <p className={styles.saved}>
-            <Check />
-            Salvo neste navegador
-          </p>
+          {/* resumo da viagem + editar (limpa o roteiro e volta às preferências) */}
+          <div className={styles.summaryRow}>
+            <p className={styles.summary}>{summary}</p>
+            <IconButton icon={SquarePen} label="Editar preferências" onClick={onClear} />
+          </div>
+
+          {/* aparece por alguns segundos e some */}
+          {showSaved && (
+            <p className={styles.saved}>
+              <Check />
+              Salvo neste navegador
+            </p>
+          )}
 
           <DayTabs days={trip.days} selected={selectedDay} onSelect={setSelectedDay} />
         </>

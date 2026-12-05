@@ -1,10 +1,33 @@
 @use "abstracts" as *;
 
-// ---------- resumo + ações (Alterar / Limpar) ----------
+// ---------- voltar + título ----------
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+
+  > button {
+    flex-shrink: 0;
+  }
+}
+
+.title {
+  min-width: 0;
+  @include text("xl", "semibold");
+  letter-spacing: -0.025em;
+}
+
+// ---------- resumo + editar ----------
 .summaryRow {
   display: flex;
   align-items: center;
   gap: space(2);
+  margin-top: space(1.5);
+
+  > button {
+    flex-shrink: 0;
+    margin-left: auto;
+  }
 }
 
 .summary {
@@ -13,33 +36,7 @@
   color: color(text-faint);
 }
 
-.actions {
-  display: flex;
-  flex-shrink: 0;
-  gap: space(3);
-  margin-left: auto;
-}
-
-.change {
-  @include text("sm", "medium");
-  color: color(accent);
-
-  &:hover {
-    text-decoration: underline;
-  }
-
-  &:focus-visible {
-    @include focus-ring;
-  }
-}
-
-
-.title {
-  margin-top: space(1.5);
-  @include text("xl", "semibold");
-  letter-spacing: -0.025em;
-}
-
+// aviso que some sozinho: o fade termina junto com o timer do TripView (3s)
 .saved {
   display: flex;
   align-items: center;
@@ -47,10 +44,21 @@
   margin-top: space(1);
   font-size: rem(12);
   color: color(success);
+  animation: saved-out 400ms ease 2600ms forwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 
   svg {
     width: space(3.5);
     height: space(3.5);
+  }
+}
+
+@keyframes saved-out {
+  to {
+    opacity: 0;
   }
 }
 
