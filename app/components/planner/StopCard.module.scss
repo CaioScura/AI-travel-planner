@@ -1,0 +1,69 @@
+@use "abstracts" as *;
+
+// canto inferior direito do mapa; no celular não aparece (o painel cobre o mapa: vem na Fase 4)
+.card {
+  display: none;
+
+  @include up(md) {
+    position: absolute;
+    right: space(6);
+    bottom: space(6);
+    z-index: z(content);
+    display: block;
+    width: rem(340);
+    padding: space(4.5);
+    border: 1px solid rgb(0 0 0 / 0.08);
+    border-radius: rem(20);
+    background: color(surface);
+    box-shadow: 0 24px 50px -30px rgb(60 64 67 / 0.6);
+    animation: var(--animate-fade-up);
+  }
+}
+
+.close {
+  position: absolute;
+  top: space(3);
+  right: space(3);
+}
+
+// "(1) ATRAÇÃO · 09:00"
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  padding-right: space(8); // não passa por baixo do X
+  font-size: rem(11);
+  font-weight: weight("semibold");
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color(text-muted);
+}
+
+// mesma bolinha da lista, em tamanho menor
+.number {
+  @include center;
+  width: rem(22);
+  height: rem(22);
+  border-radius: radius("full");
+  background: var(--stop-color);
+  font-size: rem(11);
+  letter-spacing: 0;
+  color: var(--stop-ink);
+}
+
+.name {
+  margin-top: space(2);
+  @include text("xl", "semibold");
+  letter-spacing: -0.02em;
+}
+
+.note {
+  margin-top: space(1);
+  font-size: rem(14);
+  line-height: 1.45;
+  color: color(text-muted);
+}
+
+.open {
+  margin-top: space(4);
+}

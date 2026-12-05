@@ -20,37 +20,38 @@ import { DestinationCard } from "./DestinationCard";
 import { DestinationPin } from "./DestinationPin";
 import styles from "./TripMap.module.scss";
 
+import { StopCard } from "@/app/components/planner/StopCard";
 
-// O MapLibre processa os dados do mapa num "worker"
-// O arquivo é copiado para public/ no postinstall; aqui dizemos onde ele está
+
+//maplibre processa os dados do mapa num worker
+//arquivo é copiado para public/ no postinstall; aqui dizemos onde ele está
 setWorkerUrl("/maplibre-gl-worker.mjs");
 
 //mapa real(MapLibre + OpenFreeMap) ocupando a tela toda, atrás do conteúdo
-//nao recarrega ao trocar de pagina
 export function TripMap() {
   const mapStyle = useMapStyle();
-  const { location, trip, destination, setDestination, selectedDay, dayRoute } = usePlanner();
+    const { location, trip, destination, setDestination, selectedDay, dayRoute, selectedStop, setSelectedStop } =usePlanner();
   const picker = useDestinationPicker();
 
   
-  // Qual era o destino quando o usuário clicou no mapa.
+  //destino que o usuario clicou no mapa
   const [pickedWith, setPickedWith] = useState<Place | null>(null);
   const showCard = picker.candidate && !trip && pickedWith === destination;
 
-
-  // O dia aberto no painel
   const day = trip?.days[selectedDay];
 
-
-  // Clique no mapa → identifica a cidade naquele ponto
   function handleMapClick(event: MapLayerMouseEvent) {
-    if (trip) return; // com um roteiro na tela, o clique não escolhe destino
-
     const path = event.originalEvent.composedPath();
     const clickedOnMarker = path.some(
       (el) => el instanceof HTMLElement && el.classList.contains("maplibregl-marker"),
     );
     if (clickedOnMarker) return;
+
+
+    if (trip) {
+      setSelectedStop(null);
+      return;
+    }
 
     const { lng, lat } = event.lngLat.wrap();
 
@@ -76,7 +77,7 @@ export function TripMap() {
       >
         <CameraController />
 
-        {/* "Você está aqui" */}
+        {/*localização do usuário*/}
         {location.status === "found" && (
           <Marker longitude={location.coordinates[0]} latitude={location.coordinates[1]} anchor="center">
             <UserLocationDot />
@@ -84,14 +85,14 @@ export function TripMap() {
         )}
 
 
-        {/* Destino escolhido */}
+        {/*destino escolhido*/}
         {destination && !trip && (
           <Marker longitude={destination.coordinates[0]} latitude={destination.coordinates[1]} anchor="bottom">
             <DestinationPin label={destination.name} />
           </Marker>
         )}
 
-        {/* Card do ponto clicado (enquanto o usuário decide) */}
+
         {showCard && picker.candidate && (
           <Marker
             longitude={picker.candidate.coordinates[0]}
@@ -110,11 +111,11 @@ export function TripMap() {
           </Marker>
         )}
 
-        {/* Roteiro: só aparece quando existe um */}
+        {/*roteiro*/}
         {day && (
           <>
 
-            {/* caminho pelas ruas; enquanto não chega (ou se falhar), linha reta tracejada */}
+            {/* caminho da rota */}
             <RouteLine
               coordinates={dayRoute.route?.path ?? day.activities.map((a) => a.coordinates)}
               approximate={!dayRoute.route}
@@ -127,13 +128,22 @@ export function TripMap() {
                 longitude={activity.coordinates[0]}
                 latitude={activity.coordinates[1]}
                 anchor="bottom"
+                style={{ zIndex: activity.id === selectedStop ? 1 : 0 }}
+                onClick={() => setSelectedStop(activity.id)}
               >
-                <MapPin category={activity.category} index={i + 1} delay={600 + i * 120} />
+                <MapPin
+                  category={activity.category}
+                  index={i + 1}
+                  delay={600 + i * 120}
+                  selected={activity.id === selectedStop}
+                />
               </Marker>
             ))}
           </>
         )}
       </Map>
+
+      <StopCard />
     </div>
   );
 }

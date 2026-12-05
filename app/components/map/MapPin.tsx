@@ -7,17 +7,19 @@ type MapPinProps = {
   category: Category;
   index: number;
   delay?: number;
+  selected?: boolean;
 };
 
 
 //pin com a cor e o icone da categoria
 //pin é um svg com a ponta no ponto exato do mapa, o icone da categoria e o numero da parada
-export function MapPin({ category, index, delay = 0 }: MapPinProps) {
+export function MapPin({ category, index, delay = 0, selected }: MapPinProps) {
     const { color, ink, icon: Icon, label } = categories[category];
 
   return (
     <div
       className={styles.pin}
+      data-selected={selected || undefined}
       // a cor da categoria vira uma variável CSS: o SCSS pinta a gota e o número com ela
       style={{ "--pin-color": color, "--pin-ink": ink, animationDelay: `${delay}ms` } as CSSProperties}
       title={`${index}. ${label}`}

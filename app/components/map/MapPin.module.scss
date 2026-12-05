@@ -3,7 +3,14 @@
 // a cor vem do React (--pin-color = cor da categoria)
 .pin {
   position: relative;
-  animation: var(--animate-pin-drop); // o atraso vem do style
+  animation: var(--animate-pin-drop);
+  cursor: pointer;
+  transform-origin: bottom center;
+  transition: transform duration(fast) var(--ease-spring);
+
+  &[data-selected] {
+    transform: scale(1.25);
+  }
 }
 
 // a gota: a ponta de baixo é o ponto exato no mapa
