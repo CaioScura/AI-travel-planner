@@ -44,6 +44,7 @@ type PlannerState = {
   retryLocation: () => void;
   setDestination: (place: Place | null) => void;
   setTrip: (trip: Trip | null) => void;
+  clearTrip: () => void;
   setSelectedDay: (index: number) => void;
   setSelectedStop: (id: string | null) => void;
   generateTrip: (request: TripRequest) => Promise<void>;
@@ -190,6 +191,15 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
   }
 
 
+  // "Limpar": descarta o roteiro e as escolhas anteriores, mantém o destino e volta às preferências
+  function clearTrip() {
+    setTrip(null);
+    setLastRequest(null);
+    setDraft(null);
+    setRequestedStep("preferences");
+  }
+
+
   async function generateTrip(request: TripRequest) {
     //um pedido novo substitui o anterior
     generation.current?.abort();
@@ -275,6 +285,7 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
         retryLocation,
         setDestination,
         setTrip,
+        clearTrip,
         setSelectedDay,
         setSelectedStop,
         generateTrip,

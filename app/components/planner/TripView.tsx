@@ -18,7 +18,7 @@ import { PRICES, formatDistance, formatDuration } from "@/app/lib/trip/format";
 
 
 //ROTEIRO, abas de dia e lista de paradas
-export function TripView({ onBack }: { onBack: () => void }) {
+export function TripView({ onBack, onClear }: { onBack: () => void; onClear: () => void }) {
   const { trip, origin, selectedDay, setSelectedDay, lastRequest, generating, generateError, generateTrip, dayRoute, selectedStop, setSelectedStop } = usePlanner();
   
   const [editing, setEditing] = useState(false);//modo edição
@@ -45,9 +45,14 @@ export function TripView({ onBack }: { onBack: () => void }) {
           {/* resumo da viagem + atalho para mudar as escolhas */}
           <div className={styles.summaryRow}>
             <p className={styles.summary}>{summary}</p>
-            <button type="button" onClick={onBack} className={styles.change}>
-              Alterar
-            </button>
+            <div className={styles.actions}>
+              <button type="button" onClick={onBack} className={styles.change}>
+                Alterar
+              </button>
+              <button type="button" onClick={onClear} className={styles.change}>
+                Limpar
+              </button>
+            </div>
           </div>
 
           <h1 className={styles.title}>{trip.title}</h1>

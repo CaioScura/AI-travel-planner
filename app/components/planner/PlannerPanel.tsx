@@ -14,7 +14,7 @@ import { Generating } from "./Generating";
 
 //painel da tela de planejamento, que fica sobre o mapa, onde escolhe o destino  e o roteiro
 export function PlannerPanel() {
-  const { trip, setTrip, restored, step, setStep } = usePlanner();
+  const { trip, setTrip, clearTrip, restored, step, setStep } = usePlanner();
 
   // enquanto lê o roteiro salvo, não mostra nada
   if (!restored) return null;
@@ -22,7 +22,16 @@ export function PlannerPanel() {
   let content;
   if (step === "trip") {
     //gerando o roteiro
-    content = trip ? <TripView key="trip" onBack={() => setTrip(null)} /> : <Generating key="generating" />;
+    // "Alterar" volta para o início (destino), mesmo vindo do form do hero
+    const backToStart = () => {
+      setStep("destination");
+      setTrip(null);
+    };
+    content = trip ? (
+      <TripView key="trip" onBack={backToStart} onClear={clearTrip} />
+    ) : (
+      <Generating key="generating" />
+    );
   } else if (step === "preferences") {
     content = <TripPreferences key="preferences" onBack={() => setStep("destination")} />;
   } else {

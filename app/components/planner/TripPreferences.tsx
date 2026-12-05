@@ -56,7 +56,7 @@ export function TripPreferences({ onBack }: { onBack: () => void }) {
           
           <Button fullWidth size="lg" onClick={generate}>
             Traçar roteiro de {days} {days === 1 ? "dia" : "dias"}
-          </Button>x  
+          </Button>
 
           <p className={styles.disclaimer}>Roteiro criado por IA. Confira os horários dos lugares antes de ir.</p>
         </>

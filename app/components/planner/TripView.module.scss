@@ -1,5 +1,38 @@
 @use "abstracts" as *;
 
+// ---------- resumo + ações (Alterar / Limpar) ----------
+.summaryRow {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+}
+
+.summary {
+  min-width: 0;
+  @include text("sm");
+  color: color(text-faint);
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: space(3);
+  margin-left: auto;
+}
+
+.change {
+  @include text("sm", "medium");
+  color: color(accent);
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
 
 .title {
   margin-top: space(1.5);
