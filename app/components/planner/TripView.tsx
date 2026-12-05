@@ -14,6 +14,7 @@ import { usePlanner } from "./PlannerProvider";
 import { AddActivitySearch } from "./AddActivitySearch";
 import styles from "./TripView.module.scss";
 import { ActivityControls } from "./ActivityControls";
+import { PRICES, formatDistance, formatDuration } from "@/app/lib/trip/format";
 
 
 //ROTEIRO, abas de dia e lista de paradas
@@ -130,7 +131,17 @@ export function TripView({ onBack }: { onBack: () => void }) {
                       <span className={styles.name}>{activity.name}</span>
                       <span className={styles.time}>{activity.time}</span>
                     </span>
-                    <span className={styles.meta}>{label}</span>
+                    
+                    <span className={styles.meta}>
+                      {[
+                        label,
+                        activity.durationMin && formatDuration(activity.durationMin),
+                        activity.price && PRICES[activity.price].symbol,
+                      ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                    </span>
+
                     {activity.note && <span className={styles.note}>{activity.note}</span>}
                   </span>
                 </button>
@@ -214,17 +225,3 @@ function LegInfo({ leg }: { leg?: RouteLeg }) {
   );
 }
 
-
-
-function formatDuration(minutes: number) {
-  if (minutes < 60) return `${minutes} min`;
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  return m === 0 ? `${h} h` : `${h} h ${m} min`;
-}
-
-
-function formatDistance(km: number) {
-  if (km < 1) return `${Math.round(km * 1000)} m`;
-  return `${km.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} km`;
-}

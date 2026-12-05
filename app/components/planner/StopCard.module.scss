@@ -67,3 +67,24 @@
 .open {
   margin-top: space(4);
 }
+
+// TEMPO e CUSTO lado a lado, com rótulo de bilhete
+.facts {
+  display: flex;
+  gap: space(5);
+  margin-top: space(3);
+
+  dt {
+    font-size: rem(11);
+    font-weight: weight("semibold");
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: color(text-muted);
+  }
+
+  dd {
+    margin-top: space(0.5);
+    font-size: rem(14);
+    font-weight: weight("medium");
+  }
+}

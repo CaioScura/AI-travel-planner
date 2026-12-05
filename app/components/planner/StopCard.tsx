@@ -7,6 +7,7 @@ import { IconButton } from "@/app/components/ui/IconButton";
 import { categories } from "@/app/lib/trip/categories";
 import { usePlanner } from "./PlannerProvider";
 import styles from "./StopCard.module.scss";
+import { PRICES, formatDuration } from "@/app/lib/trip/format";
 
 // cartão da parada selecionada, no canto do mapa
 export function StopCard() {
@@ -20,7 +21,8 @@ export function StopCard() {
   const activity = day.activities[index];
   const { color, ink, label } = categories[activity.category];
 
-  // o Google Maps acha o lugar pelo nome + cidade (e abre a rota no celular)
+
+  //google maps acha o lugar pelo nome e cidade
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     `${activity.name}, ${trip.destination}`,
   )}`;
@@ -42,6 +44,28 @@ export function StopCard() {
 
       <h2 className={styles.name}>{activity.name}</h2>
       {activity.note && <p className={styles.note}>{activity.note}</p>}
+      
+
+      {(activity.durationMin || activity.price) && (
+        <dl className={styles.facts}>
+          {activity.durationMin && (
+            <div>
+              <dt>Tempo</dt>
+              <dd>{formatDuration(activity.durationMin)}</dd>
+            </div>
+          )}
+          {activity.price && (
+            <div>
+              <dt>Custo</dt>
+              <dd>
+                {PRICES[activity.price].symbol}
+                
+                {activity.price !== "free" && ` · ${PRICES[activity.price].label}`}
+              </dd>
+            </div>
+          )}
+        </dl>
+      )}
 
       <ButtonLink href={mapsUrl} target="_blank" rel="noreferrer" fullWidth className={styles.open}>
         <ExternalLink />
