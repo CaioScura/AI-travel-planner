@@ -1,0 +1,82 @@
+@use "abstracts" as *;
+
+.summary {
+  font-size: rem(11);
+  font-weight: weight("semibold");
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color(text-muted);
+}
+
+.title {
+  margin-top: space(1.5);
+  @include text("2xl", "semibold");
+  letter-spacing: -0.025em;
+}
+
+.lead {
+  margin-top: space(1);
+  font-size: rem(15);
+  color: color(text-muted);
+}
+
+// ---------- as etapas ----------
+.stages {
+  display: flex;
+  flex-direction: column;
+  gap: space(3.5);
+  margin-top: space(5);
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  gap: space(3);
+  font-size: rem(15);
+  transition: color duration(base);
+
+  &[data-state="current"] {
+    font-weight: weight("semibold");
+  }
+
+  &[data-state="todo"] {
+    color: color(text-muted);
+  }
+}
+
+//marca de cada etapa, feito, fazendo e falta fazer
+.mark {
+  @include center;
+  flex-shrink: 0;
+  width: rem(26);
+  height: rem(26);
+  border: 2px solid color(border);
+  border-radius: radius("full");
+
+  svg {
+    width: rem(14);
+    height: rem(14);
+  }
+
+  .stage[data-state="done"] & {
+    border-color: color(accent);
+    background: color(accent);
+    color: color(on-accent);
+  }
+
+
+  //spin de carregamento
+  .stage[data-state="current"] & {
+    border: 3px solid alpha(accent, 15%);
+    border-top-color: color(accent);
+  }
+}
+
+.slow {
+  margin-top: space(5);
+  padding: space(3);
+  border-radius: radius("xl");
+  background: color(paper);
+  font-size: rem(13);
+  color: color(text-muted);
+}
