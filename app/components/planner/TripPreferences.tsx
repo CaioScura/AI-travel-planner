@@ -50,32 +50,36 @@ export function TripPreferences({ onBack }: { onBack: () => void }) {
 
   return (
     <PanelStep
+      header={
+        <>
+          <h1 className={styles.title}>Como vai ser a viagem?</h1>
+
+          {/* destino atual + atalho para trocar (no celular é o único lugar onde ele aparece) */}
+          <p className={styles.place}>
+            <MapPin />
+            <span className={styles.placeName}>
+              {destination.name}
+              {destination.country && `, ${destination.country}`}
+            </span>
+            <button type="button" onClick={onBack} className={styles.change}>
+              Trocar
+            </button>
+          </p>
+        </>
+      }
       footer={
         <>
           {generateError && <p className={styles.error}>{generateError}</p>}
+          
+          <p className={styles.disclaimer}>Roteiro criado por IA. Confira os horários dos lugares antes de ir.</p>
           
           <Button fullWidth size="lg" onClick={generate}>
             Traçar roteiro de {days} {days === 1 ? "dia" : "dias"}
           </Button>
 
-          <p className={styles.disclaimer}>Roteiro criado por IA. Confira os horários dos lugares antes de ir.</p>
         </>
       }
     >
-      <h1 className={styles.title}>Como vai ser a viagem?</h1>
-
-      {/* destino atual + atalho para trocar (no celular é o único lugar onde ele aparece) */}
-      <p className={styles.place}>
-        <MapPin />
-        <span className={styles.placeName}>
-          {destination.name}
-          {destination.country && `, ${destination.country}`}
-        </span>
-        <button type="button" onClick={onBack} className={styles.change}>
-          Trocar
-        </button>
-      </p>
-
       <Section label="Quantos dias">
         <div className={styles.stepper}>
           <IconButton icon={Minus} label="Menos um dia" tone="surface" size="md" onClick={() => setDays(days - 1)} disabled={days <= MIN_DAYS} />
