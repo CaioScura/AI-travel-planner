@@ -62,7 +62,9 @@ export function TripView({ onBack, onClear }: { onBack: () => void; onClear: () 
           {/* resumo da viagem + editar (limpa o roteiro e volta às preferências) */}
           <div className={styles.summaryRow}>
             <p className={styles.summary}>{summary}</p>
-            <IconButton icon={SquarePen} label="Editar preferências" onClick={onClear} />
+            <Button variant="outline" size="sm" onClick={onClear} aria-label="Editar preferências">
+              Mudar preferências
+            </Button>
           </div>
 
           {/* aparece por alguns segundos e some */}

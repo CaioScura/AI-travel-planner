@@ -38,7 +38,7 @@ export function Generating() {
   return (
     <PanelStep
       footer={
-        <Button fullWidth size="lg" variant="glass" onClick={cancelGeneration}>
+        <Button fullWidth size="lg" variant="outline" onClick={cancelGeneration}>
           Cancelar
         </Button>
       }
