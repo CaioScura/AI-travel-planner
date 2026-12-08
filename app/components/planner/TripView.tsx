@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { ArrowLeft, Check, Footprints, LoaderCircle, MapPinOff, Pencil, RefreshCw, SquarePen } from "lucide-react";
+import { ArrowLeft, Check, Footprints, LoaderCircle, MapPinOff, RefreshCw, SquarePen } from "lucide-react";
 import { Button } from "@/app/components/ui/Button";
 import { IconButton } from "@/app/components/ui/IconButton";
 import { Notice } from "@/app/components/ui/Notice";
@@ -108,8 +108,8 @@ export function TripView({ onBack, onClear }: { onBack: () => void; onClear: () 
           {day.activities.length} {day.activities.length === 1 ? "parada" : "paradas"}
           {walkKm !== undefined && <span> · {formatDistance(walkKm)} a pé</span>}
         </p>
-          <Button variant="link" onClick={() => setEditing(!editing)} aria-pressed={editing} className={styles.edit}>
-            {editing ? <Check /> : <Pencil className={styles.pencil} />}
+          <Button variant="outline" size="sm" onClick={() => setEditing(!editing)} aria-pressed={editing}>
+            {editing ? <Check /> : <SquarePen />}
             {editing ? "Concluir" : "Editar"}
           </Button>
         </div>

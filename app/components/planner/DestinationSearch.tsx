@@ -91,7 +91,6 @@ export function DestinationSearch() {
   return (
     <div className={styles.search}>
       <label className={styles.field}>
-        <span className={styles.label}>Para</span>
         <span className={styles.inputRow}>
           <input
             className={styles.input}

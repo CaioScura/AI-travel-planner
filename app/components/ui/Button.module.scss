@@ -12,6 +12,8 @@
     white-space: nowrap;
     transition:
       background-color duration(base) ease(out),
+      border-color duration(base) ease(out),
+      color duration(base) ease(out),
       transform duration(fast) ease(out),
       opacity duration(fast);
 
@@ -38,6 +40,19 @@
     }
 
     // ---------- tamanhos ----------
+    // pequeno: ações secundárias dentro dos cards (Editar, Alterar destino)
+    &[data-size="sm"]:not([data-variant="link"]) {
+      gap: space(1.5);
+      height: space(8);
+      padding-inline: space(3);
+      font-size: rem(13);
+
+      svg {
+        width: space(3.5);
+        height: space(3.5);
+      }
+    }
+
     &[data-size="md"]:not([data-variant="link"]) {
       height: space(11);
       padding-inline: space(5);
@@ -67,6 +82,17 @@
 
       &:hover:not(:disabled) {
         background: rgb(255 255 255 / 0.75);
+      }
+    }
+
+    // branco como o fundo, com borda; no hover o fundo escurece de leve
+    &[data-variant="outline"] {
+      background: color(surface);
+      border: 1px solid color(border);
+      color: color(text);
+
+      &:hover:not(:disabled) {
+        background: color(bg);
       }
     }
 

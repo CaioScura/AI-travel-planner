@@ -43,10 +43,13 @@ export function Generating() {
         </Button>
       }
     >
+      
+      <h1 className={styles.title}>Traçando seu caminho</h1>
+
       <p className={styles.summary}>
         {route} · {days} {days === 1 ? "dia" : "dias"}
       </p>
-      <h1 className={styles.title}>Traçando seu caminho</h1>
+      
       <p className={styles.lead}>Leva uns 15 segundos.</p>
 
 

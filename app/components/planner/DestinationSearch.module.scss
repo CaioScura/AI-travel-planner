@@ -9,14 +9,6 @@
   display: block;
 }
 
-.label {
-  display: block;
-  font-size: rem(11);
-  font-weight: weight("semibold");
-  letter-spacing: 0.1em;
-  text-transform: uppercase; // o texto é "Para"; o leitor de tela não soletra "P-A-R-A"
-  color: color(text-muted);
-}
 
 // linha do campo: o sublinhado azul é a "linha de preencher" do bilhete
 .inputRow {

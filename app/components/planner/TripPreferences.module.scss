@@ -14,11 +14,11 @@
   font-size: rem(14);
   color: color(text-muted);
 
-  svg {
+  // só o pino do destino (não o ícone dentro do botão Alterar destino)
+  > svg {
     flex-shrink: 0;
     width: space(4);
     height: space(4);
-    color: color(danger);
   }
 }
 
@@ -30,16 +30,6 @@
 .change {
   flex-shrink: 0;
   margin-left: auto;
-  font-weight: weight("medium");
-  color: color(accent);
-
-  &:hover {
-    text-decoration: underline;
-  }
-
-  &:focus-visible {
-    @include focus-ring;
-  }
 }
 
 // ---------- seções com rótulo de bilhete ----------

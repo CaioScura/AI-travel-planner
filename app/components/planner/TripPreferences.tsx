@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
-import { MapPin, Minus, Plus } from "lucide-react";
+import { MapPin, MapPinPen, Minus, Plus } from "lucide-react";
 import { Button } from "@/app/components/ui/Button";
 import { IconButton } from "@/app/components/ui/IconButton";
 import { BUDGETS, GROUPS, INTERESTS, MAX_DAYS, MAX_NOTES, MIN_DAYS, PACES } from "@/app/lib/trip/preferences";
@@ -61,9 +61,10 @@ export function TripPreferences({ onBack }: { onBack: () => void }) {
               {destination.name}
               {destination.country && `, ${destination.country}`}
             </span>
-            <button type="button" onClick={onBack} className={styles.change}>
-              Trocar
-            </button>
+            <Button variant="outline" size="sm" onClick={onBack} className={styles.change}>
+              <MapPinPen />
+              Alterar destino
+            </Button>
           </p>
         </>
       }

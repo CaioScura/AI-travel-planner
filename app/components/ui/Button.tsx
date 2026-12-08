@@ -4,8 +4,8 @@ import { cn } from "@/app/lib/cn";
 import styles from "./Button.module.scss";
 
 type ButtonStyle = {
-  variant?: "primary" | "glass" | "link";
-  size?: "md" | "lg";
+  variant?: "primary" | "glass" | "outline" | "link";
+  size?: "sm" | "md" | "lg";
   fullWidth?: boolean; // ocupa a largura toda
 };
 
