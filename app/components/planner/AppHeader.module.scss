@@ -5,14 +5,16 @@
   inset: 0 0 auto;
   z-index: z(header);
   display: grid;
-  // laterais iguais (1fr) e o meio do tamanho do conteúdo: o indicador fica no centro da tela
-  grid-template-columns: 1fr auto 1fr;
+  // celular: só logo e voltar (as etapas ficam escondidas)
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: space(3);
   padding: space(4);
   pointer-events: none;
 
   @include up(md) {
+    // laterais iguais (1fr) e o meio do tamanho do conteúdo: o indicador fica no centro da tela
+    grid-template-columns: 1fr auto 1fr;
     padding-inline: space(6);
   }
 }
