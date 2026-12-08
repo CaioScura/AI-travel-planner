@@ -12,8 +12,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <PlannerProvider>
         <TripMap />
         <AppHeader />
-        {/* pointer-events-none: deixa o mouse "atravessar" até o mapa onde não há painel */}
-        <div className="pointer-events-none relative z-10 h-svh">{children}</div>
+        <main>{children}</main>
       </PlannerProvider>  
     </>
   );

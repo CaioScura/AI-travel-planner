@@ -28,4 +28,9 @@
   flex-shrink: 0;
   padding: space(4) space(5) space(5);
   border-top: 2px dashed rgb(0 0 0 / 0.1);
+
+  //gaveta recolhida
+  [data-sheet="peek"] & {
+    display: none;
+  }
 }

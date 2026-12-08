@@ -6,6 +6,7 @@ import { TripPreferences } from "./TripPreferences";
 import { TripView } from "./TripView";
 
 import { Button } from "@/app/components/ui/Button";
+import { BottomSheet } from "./BottomSheet";
 import { usePlanner } from "./PlannerProvider";
 import styles from "./PlannerPanel.module.scss";
 import { PanelStep } from "./PanelStep";
@@ -39,9 +40,9 @@ export function PlannerPanel() {
   }
 
   return (
-    <section aria-label="Planejamento da viagem" className={styles.panel}>
+    <BottomSheet label="Planejamento da viagem">
       {content}
-    </section>
+      </BottomSheet>
   );
 }
 

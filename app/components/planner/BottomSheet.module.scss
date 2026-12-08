@@ -1,0 +1,67 @@
+@use "abstracts" as *;
+
+//mobile
+.sheet {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  height: var(--sheet-height);
+  overflow: hidden;
+  border-radius: rem(20) rem(20) 0 0;
+  background: color(surface);
+  box-shadow: 0 -10px 30px -14px rgb(60 64 67 / 0.35);
+  pointer-events: auto;
+  transition: height duration(slow) ease(out);
+
+  //cada tamanho só define a variável
+  &[data-sheet="peek"] {
+    --sheet-height: #{rem(150)};
+  }
+  &[data-sheet="half"] {
+    --sheet-height: 55svh;
+  }
+  &[data-sheet="full"] {
+    --sheet-height: calc(100svh - #{space(22)});
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  // desktop
+  @include up(md) {
+    inset: space(22) auto space(4) space(4);
+    width: 400px;
+    height: auto;
+    border: 1px solid rgb(0 0 0 / 0.08);
+    border-radius: rem(20);
+    box-shadow: 0 24px 50px -30px rgb(60 64 67 / 0.5);
+    transition: none;
+  }
+}
+
+
+.handle {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: space(6);
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  @include up(md) {
+    display: none;
+  }
+}
+
+.grip {
+  width: space(10);
+  height: space(1);
+  border-radius: radius("full");
+  background: rgb(0 0 0 / 0.15);
+}
