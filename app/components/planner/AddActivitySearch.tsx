@@ -74,7 +74,7 @@ export function AddActivitySearch({ near }: { near: LngLat }) {
           if (e.key === "Enter" && results[0]) choose(results[0]);
           if (e.key === "Escape") setQuery("");
         }}
-        placeholder="Adicionar parada (ex.: ramen, templo)"
+        placeholder="Adicionar parada (praias, templo, comidas)"
         aria-label="Adicionar parada"
       />
 

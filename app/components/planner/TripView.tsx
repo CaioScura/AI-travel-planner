@@ -9,12 +9,12 @@ import { Notice } from "@/app/components/ui/Notice";
 import { categories } from "@/app/lib/trip/categories";
 import { sampleTrip } from "@/app/lib/trip/sample-trip";
 import { getCenter } from "@/app/lib/geo/bounds";
-import type { RouteLeg, TripDay } from "@/app/lib/trip/types";
+import type { RouteLeg, Trip, TripDay } from "@/app/lib/trip/types";
 import { PanelStep } from "./PanelStep";
 import { usePlanner } from "./PlannerProvider";
 import { AddActivitySearch } from "./AddActivitySearch";
 import styles from "./TripView.module.scss";
-import { ActivityControls } from "./ActivityControls";
+import { EditableStops } from "./EditableStops";
 import { PRICES, formatDistance, formatDuration } from "@/app/lib/trip/format";
 
 
@@ -32,9 +32,11 @@ export function TripView(props: TripViewProps) {
   //roteiro compartilhado
   const shared = props.mode === "shared";
 
-  const { trip, selectedDay, setSelectedDay, lastRequest, generating, generateError, generateTrip, dayRoute, selectedStop, setSelectedStop } = usePlanner();
-  
-  const [editing, setEditing] = useState(false);//modo edição
+  const { trip, selectedDay, setSelectedDay, lastRequest, generating, generateError, generateTrip, dayRoute, selectedStop, setSelectedStop, restoreTrip } = usePlanner();
+
+  //modo edição: guarda o roteiro de antes para o "Cancelar" poder desfazer
+  const [snapshot, setSnapshot] = useState<Trip | null>(null);
+  const editing = snapshot !== null;
 
   // aviso "Salvo neste navegador": fica alguns segundos e some
   const [showSaved, setShowSaved] = useState(true);
@@ -56,9 +58,18 @@ export function TripView(props: TripViewProps) {
   //soma dos trechos a pé do dia
   const walkKm = dayRoute.route?.legs.reduce((sum, leg) => sum + leg.distanceKm, 0);
 
+  //cada edição cria um roteiro novo: se ainda é o mesmo objeto, nada mudou
+  const changed = editing && trip !== snapshot;
+
+  function cancelEditing() {
+    if (snapshot) restoreTrip(snapshot);
+    setSnapshot(null);
+  }
+
 
   return (
     <PanelStep
+      editing={editing}
       header={
         <>
           {/* voltar (escolher o destino) + título do roteiro */}
@@ -103,6 +114,17 @@ export function TripView(props: TripViewProps) {
               <p className={styles.replaces}>Substitui o roteiro “{props.replaces}” salvo aqui.</p>
             )}
           </>
+        ) : editing ? (
+          // editando: no lugar de "Gerar outra versão"
+          <div className={styles.editActions}>
+            <Button variant="outline" size="lg" fullWidth onClick={cancelEditing}>
+              Cancelar
+            </Button>
+            <Button size="lg" fullWidth onClick={() => setSnapshot(null)} disabled={!changed}>
+              <Check />
+              Salvar alterações
+            </Button>
+          </div>
         ) : (
           <>
             {generateError && <p className={styles.error}>{generateError}</p>}
@@ -130,15 +152,20 @@ export function TripView(props: TripViewProps) {
       
 
         <div className={styles.dayHeader}>
-          <p>
-          {day.activities.length} {day.activities.length === 1 ? "parada" : "paradas"}
-          {walkKm !== undefined && <span> · {formatDistance(walkKm)} a pé</span>}
-        </p>
-          {!shared &&(
-            <Button variant="outline" size="sm" onClick={() => setEditing(!editing)} aria-pressed={editing}>
-            {editing ? <Check /> : <SquarePen />}
-            {editing ? "Concluir" : "Editar"}
-          </Button>
+          {editing ? (
+            <p className={styles.titleEdit}>Paradas do {day.label.toLowerCase()}</p>
+          ) : (
+            <p>
+              {day.activities.length} {day.activities.length === 1 ? "parada" : "paradas"}
+              {walkKm !== undefined && <span> · {formatDistance(walkKm)} a pé</span>}
+            </p>
+          )}
+          {/* editando, quem fecha são os botões do rodapé (Cancelar / Salvar alterações) */}
+          {!shared && !editing && (
+            <Button variant="outline" size="sm" onClick={() => setSnapshot(trip)}>
+              <SquarePen />
+              Editar
+            </Button>
           )}
         </div>
 
@@ -154,7 +181,11 @@ export function TripView(props: TripViewProps) {
         )}
 
 
-        {/* Paradas do dia: key={day.id} refaz a animação ao trocar de dia */}
+        {/* editando: cartões arrastáveis, sem notas nem trechos a pé */}
+        {editing ? (
+          <EditableStops activities={day.activities} />
+        ) : (
+        /* Paradas do dia: key={day.id} refaz a animação ao trocar de dia */
         <ol key={day.id} className={styles.stops}>
           {day.activities.map((activity, i) => {
             const { color, ink, label } = categories[activity.category];
@@ -191,18 +222,12 @@ export function TripView(props: TripViewProps) {
                   </span>
                 </button>
 
-                {/* fora do botão: botão dentro de botão é HTML inválido */}
-                {editing && (
-                  <div className={styles.controls}>
-                    <ActivityControls id={activity.id} index={i} total={day.activities.length} />
-                  </div>
-                )}
-
                 {!isLast && <LegInfo leg={dayRoute.route?.legs[i]} />}
               </li>
             );
           })}
         </ol>
+        )}
 
         {/* busca perto do centro das paradas do dia */}
         {editing && <AddActivitySearch near={getCenter(day.activities.map((a) => a.coordinates))} />}

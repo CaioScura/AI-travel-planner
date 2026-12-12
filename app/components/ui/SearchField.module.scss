@@ -6,8 +6,10 @@
     align-items: center;
     border-radius: radius("full");
     background: color(surface);
-    box-shadow: shadow(xs);
+    // box-shadow: shadow(xs);
     transition: outline-color duration(fast);
+    margin-top: space(5);
+    border: 1px solid var(--color-border);
 
     // o foco está no <input>, mas o anel aparece no campo inteiro
     &:focus-within {

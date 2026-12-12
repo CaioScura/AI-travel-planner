@@ -1,0 +1,103 @@
+@use "abstracts" as *;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+  margin-top: space(2);
+
+  // só anima os vizinhos DURANTE o arrasto: ao soltar, a lista já nasce na ordem nova sem "pulo"
+  &[data-dragging] .card:not([data-active]) {
+    transition: transform 150ms ease;
+  }
+}
+
+// cartão da parada: alça · número · nome/detalhes · lixeira
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  padding: space(2.5) space(2) space(2.5) space(1);
+  border: 1px solid color(border);
+  border-radius: radius("lg");
+  background: color(surface);
+
+  // o cartão sendo arrastado fica por cima, com sombra
+  &[data-active] {
+    z-index: 1;
+    border-color: color(accent);
+    box-shadow: shadow("md");
+  }
+}
+
+.handle {
+  @include center;
+  flex-shrink: 0;
+  width: space(6);
+  height: space(8);
+  border-radius: radius("sm");
+  color: color(text-faint);
+  cursor: grab;
+  touch-action: none; // no celular, arrastar a alça não rola o painel
+
+  svg {
+    width: space(4);
+    height: space(4);
+  }
+
+  &:hover {
+    color: color(text-muted);
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+// bolinha numerada na cor da categoria (a mesma do pin)
+.number {
+  @include center;
+  flex-shrink: 0;
+  width: rem(30);
+  height: rem(30);
+  border-radius: radius("full");
+  background: var(--stop-color);
+  font-size: rem(13);
+  font-weight: weight("bold");
+  color: var(--stop-ink);
+}
+
+.content {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  display: block;
+  @include truncate;
+  font-size: rem(15);
+  font-weight: weight("semibold");
+}
+
+.meta {
+  display: block;
+  margin-top: space(0.5);
+  font-size: rem(13);
+  font-variant-numeric: tabular-nums;
+  color: color(text-muted);
+}
+
+// lixeira: só o ícone vermelho, o fundo aparece no hover
+.remove {
+  background: transparent;
+
+  &:hover:not(:disabled) {
+    background: alpha(danger, 10%);
+  }
+}

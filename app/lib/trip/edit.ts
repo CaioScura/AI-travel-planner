@@ -1,23 +1,27 @@
 import type { Activity, PlaceSuggestion } from "./types";
 
-//FUNCOES PARA EDICAO DE ROTEIRO: recebem a lista de paradas e ddevolvem uma lista nova
+//FUNCOES PARA EDICAO DE ROTEIRO
 
-const NEW_STOP_GAP_MIN = 90; // nova parada: 1h30 depois da última
-const LATEST_TIME_MIN = 23 * 60; // nunca depois das 23:00
+//nova parada, tempo de 1h30 depois da ultima
+const NEW_STOP_GAP_MIN = 90;
+//nao tem parada depois das 23
+const LATEST_TIME_MIN = 23 * 60;
 
-/** remove a parada pelo id */
+
+//remove a parada pelo id
 export function removeStop(activities: Activity[], id: string): Activity[] {
   return activities.filter((a) => a.id !== id);
 }
 
 
-export function moveStop(activities: Activity[], index: number, direction: -1 | 1): Activity[] {
-  const target = index + direction;
-  if (target < 0 || target >= activities.length) return activities;
+//funcao de drag and drop, arrastando as paradas para trocar de posicao, horarios nao mudam
+export function reorderStop(activities: Activity[], from: number, to: number): Activity[] {
+  if (from === to || to < 0 || to >= activities.length) return activities;
 
   const times = activities.map((a) => a.time);
   const reordered = [...activities];
-  [reordered[index], reordered[target]] = [reordered[target], reordered[index]];
+  const [moved] = reordered.splice(from, 1);
+  reordered.splice(to, 0, moved);
 
   return reordered.map((a, i) => ({ ...a, time: times[i] }));
 }

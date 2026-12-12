@@ -21,6 +21,13 @@
   &[data-after-header] {
     padding-top: space(3);
   }
+
+  // modo edição: moldura tracejada azul por dentro (outline não empurra o conteúdo)
+  &[data-editing] {
+    outline: 2px dashed color(accent);
+    outline-offset: calc(-1 * #{space(2)});
+    border-radius: radius("xl");
+  }
 }
 
 // rodapé fixo sempre visível
@@ -30,7 +37,7 @@
   border-top: 2px dashed rgb(0 0 0 / 0.1);
 
   // botões do rodapé de todas as etapas: mesmo raio das abas e opções (padrão do painel)
-  > :is(button, a) {
+  :is(button, a) {
     border-radius: radius("lg");
   }
 

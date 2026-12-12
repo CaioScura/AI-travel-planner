@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { parseHeroParams, type HeroParams } from "@/app/lib/trip/hero-params";
 import { requestUserLocation, type UserLocation } from "@/app/lib/geo/user-location";
 import type { Activity, Place, PlaceSuggestion, Trip, TripRequest } from "@/app/lib/trip/types";
-import { addStop, moveStop, removeStop } from "@/app/lib/trip/edit";
+import { addStop, removeStop, reorderStop } from "@/app/lib/trip/edit";
 
 import { useDayRoute, type DayRouteState } from "./useDayRoute";  
 
@@ -53,8 +53,9 @@ type PlannerState = {
   
   //edição do dia aberto
   removeActivity: (id: string) => void;
-  moveActivity: (index: number, direction: -1 | 1) => void;
+  reorderActivity: (from: number, to: number) => void;
   addActivity: (place: PlaceSuggestion) => void;
+  restoreTrip: (trip: Trip) => void; //"Cancelar" da edição: volta à cópia, sem trocar de dia
 
 
   //roteiro vindo de link compartilhado
@@ -294,8 +295,14 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
   }
 
   const removeActivity = (id: string) => editDay((list) => removeStop(list, id));
-  const moveActivity = (index: number, direction: -1 | 1) => editDay((list) => moveStop(list, index, direction));
+  const reorderActivity = (from: number, to: number) => editDay((list) => reorderStop(list, from, to));
   const addActivity = (place: PlaceSuggestion) => editDay((list) => addStop(list, place));
+
+  //desfaz a edição: volta ao roteiro de antes, mas fica no mesmo dia (setTrip voltaria ao Dia 1)
+  function restoreTrip(previous: Trip) {
+    setTripState(previous);
+    setSelectedStop(null); //a parada selecionada pode ter sido adicionada na edição
+  }
 
 
   // Botão "Tentar de novo"
@@ -330,8 +337,9 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
         generateTrip,
         cancelGeneration,
         removeActivity,
-        moveActivity,
+        reorderActivity,
         addActivity,
+        restoreTrip,
         setStep: setRequestedStep,
         
         openShared,

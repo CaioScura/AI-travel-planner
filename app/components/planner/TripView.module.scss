@@ -56,7 +56,7 @@
   }
 }
 
-// editar preferências: só o ícone, azul primário (o texto aparece no hover, via title)
+
 .edit {
   background: transparent;
   color: color(accent);
@@ -170,7 +170,15 @@
     font-weight: weight("regular");
     color: color(text-faint);
   }
+
+  .titleEdit{
+  font-size: rem(16);
+  color: var(--color-accent);
+  font-weight: weight("semibold");
 }
+}
+
+
 
 .routeStatus {
   display: flex;
@@ -329,6 +337,18 @@
   color: color(text-faint);
 }
 
+
+// rodapé da edição: Cancelar e Salvar alterações lado a lado
+.editActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: space(2);
+
+  // meia largura cada: menos respiro lateral para "Salvar alterações" caber
+  > button {
+    padding-inline: space(3);
+  }
+}
 
 .replaces {
   margin-top: space(2);
