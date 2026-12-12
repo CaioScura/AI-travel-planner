@@ -26,6 +26,7 @@
 }
 
 .back {
+  grid-column: -2;
   justify-self: end;
   display: flex;
   align-items: center;
