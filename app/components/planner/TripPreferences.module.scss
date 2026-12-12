@@ -248,6 +248,10 @@
     border-color: color(accent);
     background: alpha(accent, 10%);
     color: color(accent-strong);
+
+    .choiceDetail {
+      color: color(accent-strong);
+    }
   }
 }
 

@@ -16,20 +16,25 @@
   margin-left: auto;
 }
 
-// voltar: quadrado arredondado, branco com borda clarinha
+// voltar: só o chevron, sem caixa em volta (ocupa só o tamanho do ícone)
 .back {
-  width: space(10);
-  height: space(10);
-  border-radius: radius("xl");
-  background: color(surface);
-  border: 1px solid color(border);
-  color: color(text);
-  transition: border-color duration(fast), background-color duration(fast);
+  display: flex;
+  margin-left: calc(-1 * #{space(1.5)}); // o desenho do chevron tem respiro interno: alinha com o texto abaixo
+  color: color(text-muted);
+  border-radius: radius("sm");
+  transition: color duration(fast);
 
-  &:hover:not(:disabled) {
-    background: color(surface);
-    border-color: color(text-faint);
+  svg {
+    width: space(6);
+    height: space(6);
+  }
+
+  &:hover {
     color: color(text);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
   }
 }
 
@@ -122,7 +127,7 @@
   flex: 1 1 0;
   min-width: space(24);
   padding: space(1.5) space(4);
-  border-radius: radius("full");
+  border-radius: radius("lg"); // mesmo raio das opções das Preferências
 
   @include text("sm", "medium");
   background: color(surface);
@@ -145,10 +150,7 @@
   &[aria-selected="true"] {
     border-color: color(accent);
     background: alpha(accent, 10%);
-
-    .tabDay {
-      color: color(accent-strong);
-    }
+    color: color(accent-strong);
   }
 }
 
@@ -327,6 +329,11 @@
   color: color(text-faint);
 }
 
+
+// botões do rodapé: mesmo raio das abas e das opções das Preferências
+.footerButton {
+  border-radius: radius("lg");
+}
 
 .replaces {
   margin-top: space(2);

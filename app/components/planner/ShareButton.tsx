@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, Link2 } from "lucide-react";
-import { IconButton } from "@/app/components/ui/IconButton";
+import { Check, Share } from "lucide-react";
+import { cn } from "@/app/lib/cn";
 import { buildShareUrl } from "@/app/lib/trip/share";
 import type { Trip } from "@/app/lib/trip/types";
+import styles from "./ShareButton.module.scss";
 
 
-//copia o link do roteiro, icone fica como check por 2 segundos
+//copia o link do roteiro: só o ícone; o nome abre no hover (e mostra "Link copiado!" por 2 segundos)
 export function ShareButton({ trip, className }: { trip: Trip; className?: string }) {
   const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
 
@@ -28,14 +29,21 @@ export function ShareButton({ trip, className }: { trip: Trip; className?: strin
     }
   }
 
-  const label = status === "copied" ? "Link copiado!" : status === "error" ? "Não foi possível copiar" : "Copiar link do roteiro";
+  const label = status === "copied" ? "Link copiado!" : status === "error" ? "Não foi possível copiar" : "Compartilhar";
+  const Icon = status === "copied" ? Check : Share;
 
   return (
-    <IconButton
-      icon={status === "copied" ? Check : Link2}
-      label={label}
+    <button
+      type="button"
       onClick={copyLink}
-      className={className}
-    />
+      className={cn(styles.root, className)}
+      // depois de copiar, o texto fica aberto mesmo sem hover
+      data-open={status !== "idle" || undefined}
+    >
+      <Icon aria-hidden />
+      <span className={styles.label} aria-live="polite">
+        {label}
+      </span>
+    </button>
   );
 }

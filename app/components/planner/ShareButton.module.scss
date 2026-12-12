@@ -1,0 +1,57 @@
+@use "abstracts" as *;
+
+// pílula no estilo do botão secundário (Button variant="outline"): branca, com borda;
+// fechada mostra só o ícone; no hover/foco o nome desliza para dentro
+.root {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: space(10);
+  padding-inline: calc(#{space(2.75)} - 1px); // ícone centralizado quando fechado (40px, já contando a borda)
+  border-radius: radius("full");
+  background: color(surface);
+  border: 1px solid color(border);
+  color: color(text);
+  white-space: nowrap;
+  transition: background-color duration(fast);
+
+  svg {
+    flex-shrink: 0;
+    width: space(4.5);
+    height: space(4.5);
+  }
+
+  &:hover {
+    background: color(bg);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:hover,
+  &:focus-visible,
+  &[data-open] {
+    .label {
+      max-width: space(48);
+      margin-left: space(2);
+      opacity: 1;
+    }
+  }
+}
+
+.label {
+  overflow: hidden;
+  max-width: 0;
+  margin-left: 0;
+  opacity: 0;
+  @include text("sm", "semibold");
+  transition:
+    max-width 250ms ease,
+    margin-left 250ms ease,
+    opacity 200ms ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

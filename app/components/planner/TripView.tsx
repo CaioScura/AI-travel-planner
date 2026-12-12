@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { ArrowLeft, Check, Download, Footprints, LoaderCircle, MapPinOff, RefreshCw, SquarePen } from "lucide-react";
+import { ChevronLeft, Check, Download, Footprints, LoaderCircle, MapPinOff, RefreshCw, SquarePen } from "lucide-react";
 import { Button } from "@/app/components/ui/Button";
 import { IconButton } from "@/app/components/ui/IconButton";
 import { ShareButton } from "./ShareButton";
@@ -64,7 +64,9 @@ export function TripView(props: TripViewProps) {
           {/* voltar (escolher o destino) + título do roteiro */}
           <div className={styles.titleRow}>
             {props.mode !== "shared" && (
-              <IconButton icon={ArrowLeft} label="Voltar" size="md" className={styles.back} onClick={props.onBack} />
+              <button type="button" aria-label="Voltar" title="Voltar" className={styles.back} onClick={props.onBack}>
+                <ChevronLeft aria-hidden />
+              </button>
             )}
             <h1 className={styles.title}>{heading}</h1>
             <ShareButton trip={trip} className={styles.share} />
@@ -93,7 +95,7 @@ export function TripView(props: TripViewProps) {
       footer={
         props.mode === "shared" ? (
           <>
-            <Button fullWidth size="lg" onClick={props.onSave}>
+            <Button fullWidth size="lg" className={styles.footerButton} onClick={props.onSave}>
               <Download />
               Salvar no meu navegador
             </Button>
@@ -106,7 +108,13 @@ export function TripView(props: TripViewProps) {
             {generateError && <p className={styles.error}>{generateError}</p>}
 
             {lastRequest && !isSample && (
-              <Button fullWidth size="lg" onClick={() => generateTrip(lastRequest)} disabled={generating}>
+              <Button
+                fullWidth
+                size="lg"
+                className={styles.footerButton}
+                onClick={() => generateTrip(lastRequest)}
+                disabled={generating}
+              >
                 {generating ? <LoaderCircle className="spin" /> : <RefreshCw />}
                 {generating ? "Gerando outra versão…" : "Gerar outra versão"}
               </Button>
