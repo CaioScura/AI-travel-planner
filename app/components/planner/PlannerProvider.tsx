@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { parseHeroParams, type HeroParams } from "@/app/lib/trip/hero-params";
 import { requestUserLocation, type UserLocation } from "@/app/lib/geo/user-location";
 import type { Activity, Place, PlaceSuggestion, Trip, TripRequest } from "@/app/lib/trip/types";
@@ -56,6 +56,11 @@ type PlannerState = {
   moveActivity: (index: number, direction: -1 | 1) => void;
   addActivity: (place: PlaceSuggestion) => void;
 
+
+  //roteiro vindo de link compartilhado
+  openShared: (trip: Trip) => void;
+  saveShared: () => void;
+  closeShared: () => void;
   
 };
 
@@ -75,6 +80,10 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
   const [generateError, setGenerateError] = useState<string | null>(null);
 
   const [restored, setRestored] = useState(false);
+
+  //mostrando o roteiro de link
+  const [previewing, setPreviewing] = useState(false); 
+
 
   //controle do roteiro em andamento
   const generation = useRef<AbortController | null>(null);
@@ -176,9 +185,9 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
   }, []);
 
 
-  // A cada mudança, salva. Só depois de recuperar, senão o "null" inicial apagaria o salvo
+  //cada mudanca salva, previewing nao salva o roteiro de link compartilhado
   useEffect(() => {
-    if (!restored) return;
+    if (!restored || previewing) return;
     savePlanner(trip && { trip, selectedDay, destination, lastRequest });
   }, [restored, trip, selectedDay, destination, lastRequest]);
 
@@ -198,6 +207,36 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
     setDraft(null);
     setRequestedStep("preferences");
   }
+
+  //// LINK COMPARTILHADO ////
+  //funcao que abre o roteiro do link compartilhado
+  const openShared = useCallback((shared: Trip) => {
+    setPreviewing(true);
+    setTripState(shared);
+    setSelectedDay(0);
+    setSelectedStop(null);
+    setDestination(null);
+    setLastRequest(null);
+  }, []);
+
+  //salva no navegador o roteiro do link compartilhado
+  function saveShared() {
+    if (!trip) return;
+    savePlanner({ trip, selectedDay, destination, lastRequest });
+    setPreviewing(false);
+  }
+
+  //sai da pagina do link volta para o roteiro salvo
+  const closeShared = useCallback(() => {
+    setPreviewing(false);
+    const saved = loadPlanner();
+    setTripState(saved?.trip ?? null);
+    setSelectedDay(saved?.selectedDay ?? 0);
+    setSelectedStop(null);
+    setDestination(saved?.destination ?? null);
+    setLastRequest(saved?.lastRequest ?? null);
+  }, []);
+  //// LINK COMPARTILHADO ////
 
 
   async function generateTrip(request: TripRequest) {
@@ -294,6 +333,10 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
         moveActivity,
         addActivity,
         setStep: setRequestedStep,
+        
+        openShared,
+        saveShared,
+        closeShared,
       }}
     >
       {children}
