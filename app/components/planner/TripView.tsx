@@ -95,7 +95,7 @@ export function TripView(props: TripViewProps) {
       footer={
         props.mode === "shared" ? (
           <>
-            <Button fullWidth size="lg" className={styles.footerButton} onClick={props.onSave}>
+            <Button fullWidth size="lg" onClick={props.onSave}>
               <Download />
               Salvar no meu navegador
             </Button>
@@ -108,13 +108,7 @@ export function TripView(props: TripViewProps) {
             {generateError && <p className={styles.error}>{generateError}</p>}
 
             {lastRequest && !isSample && (
-              <Button
-                fullWidth
-                size="lg"
-                className={styles.footerButton}
-                onClick={() => generateTrip(lastRequest)}
-                disabled={generating}
-              >
+              <Button fullWidth size="lg" onClick={() => generateTrip(lastRequest)} disabled={generating}>
                 {generating ? <LoaderCircle className="spin" /> : <RefreshCw />}
                 {generating ? "Gerando outra versão…" : "Gerar outra versão"}
               </Button>

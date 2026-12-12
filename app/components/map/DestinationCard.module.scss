@@ -1,11 +1,14 @@
 @use "abstracts" as *;
 
+// mesmo visual do painel (BottomSheet): branco sólido, borda fina e sombra
 .card {
-  @include glass("strong");
   position: relative;
   width: space(64);
   padding: space(4);
-  border-radius: rem(22);
+  background: color(surface);
+  border: 1px solid rgb(0 0 0 / 0.08);
+  border-radius: rem(20);
+  box-shadow: shadow("lg");
   text-align: left;
   animation: var(--animate-fade-up);
 }
@@ -64,6 +67,8 @@
   color: color(text-muted);
 }
 
+// mesmo raio dos botões do painel
 .confirm {
   margin-top: space(3);
+  border-radius: radius("lg");
 }

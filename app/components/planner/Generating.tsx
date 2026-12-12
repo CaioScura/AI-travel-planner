@@ -46,11 +46,11 @@ export function Generating() {
       
       <h1 className={styles.title}>Traçando seu caminho</h1>
 
-      <p className={styles.summary}>
+      <p className={styles.lead}>
         {route} · {days} {days === 1 ? "dia" : "dias"}
       </p>
       
-      <p className={styles.lead}>Leva uns 15 segundos.</p>
+      <p className={styles.lead}>Leva alguns segundos.</p>
 
 
       <ol className={styles.stages} aria-live="polite">
