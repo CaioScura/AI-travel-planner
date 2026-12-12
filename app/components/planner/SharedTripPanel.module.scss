@@ -1,0 +1,22 @@
+@use "abstracts" as *;
+
+.title {
+  @include text("2xl", "semibold");
+}
+
+.text {
+  margin-top: space(2);
+  color: color(text-muted);
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  color: color(text-muted);
+
+  svg {
+    width: space(4);
+    height: space(4);
+  }
+}

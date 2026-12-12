@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { ArrowLeft, Check, Footprints, LoaderCircle, MapPinOff, RefreshCw, SquarePen } from "lucide-react";
+import { ArrowLeft, Check, Download, Footprints, LoaderCircle, MapPinOff, RefreshCw, SquarePen } from "lucide-react";
 import { Button } from "@/app/components/ui/Button";
 import { IconButton } from "@/app/components/ui/IconButton";
 import { ShareButton } from "./ShareButton";
@@ -22,8 +22,17 @@ import { PRICES, formatDistance, formatDuration } from "@/app/lib/trip/format";
 // tempo que o aviso "Salvo neste navegador" fica na tela
 const SAVED_VISIBLE_MS = 3000;
 
+//props da da funcao TripView
+type TripViewProps =
+  | { mode?: "own"; onBack: () => void; onClear: () => void }
+  | { mode: "shared"; onSave: () => void; replaces?: string };
+
+
 //ROTEIRO, abas de dia e lista de paradas
-export function TripView({ onBack, onClear }: { onBack: () => void; onClear: () => void }) {
+export function TripView(props: TripViewProps) {
+  //roteiro compartilhado
+  const shared = props.mode === "shared";
+
   const { trip, origin, selectedDay, setSelectedDay, lastRequest, generating, generateError, generateTrip, dayRoute, selectedStop, setSelectedStop } = usePlanner();
   
   const [editing, setEditing] = useState(false);//modo edição
@@ -56,7 +65,7 @@ export function TripView({ onBack, onClear }: { onBack: () => void; onClear: () 
         <>
           {/* voltar (escolher o destino) + título do roteiro */}
           <div className={styles.titleRow}>
-            <IconButton icon={ArrowLeft} label="Voltar" onClick={onBack} />
+            {props.mode !== "shared" && <IconButton icon={ArrowLeft} label="Voltar" onClick={props.onBack} />}
             <h1 className={styles.title}>{trip.title}</h1>
             <ShareButton trip={trip} className={styles.share} />
           </div>
@@ -64,9 +73,11 @@ export function TripView({ onBack, onClear }: { onBack: () => void; onClear: () 
           {/* resumo da viagem + editar (limpa o roteiro e volta às preferências) */}
           <div className={styles.summaryRow}>
             <p className={styles.summary}>{summary}</p>
-            <Button variant="outline" size="sm" onClick={onClear} aria-label="Editar preferências">
-              Mudar preferências
-            </Button>
+            {props.mode !== "shared" && (
+              <Button variant="outline" size="sm" onClick={props.onClear} aria-label="Editar preferências">
+                Mudar preferências
+              </Button>
+            )}
           </div>
 
           {/* aparece por alguns segundos e some */}
@@ -82,22 +93,33 @@ export function TripView({ onBack, onClear }: { onBack: () => void; onClear: () 
       }
 
       footer={
-        <>
-          {generateError && <p className={styles.error}>{generateError}</p>}
-
-          {/* outra versão com as mesmas escolhas (some no roteiro de exemplo) */}
-          {lastRequest && !isSample && (
-            <Button fullWidth size="lg" onClick={() => generateTrip(lastRequest)} disabled={generating}>
-              {generating ? <LoaderCircle className="spin" /> : <RefreshCw />}
-              {generating ? "Gerando outra versão…" : "Gerar outra versão"}
+        props.mode === "shared" ? (
+          <>
+            <Button fullWidth size="lg" onClick={props.onSave}>
+              <Download />
+              Salvar no meu navegador
             </Button>
-          )}
-        </>
+            {props.replaces && (
+              <p className={styles.replaces}>Substitui o roteiro “{props.replaces}” salvo aqui.</p>
+            )}
+          </>
+        ) : (
+          <>
+            {generateError && <p className={styles.error}>{generateError}</p>}
+
+            {lastRequest && !isSample && (
+              <Button fullWidth size="lg" onClick={() => generateTrip(lastRequest)} disabled={generating}>
+                {generating ? <LoaderCircle className="spin" /> : <RefreshCw />}
+                {generating ? "Gerando outra versão…" : "Gerar outra versão"}
+              </Button>
+            )}
+          </>
+        )
       }
       >
       
-      {isSample && (
-        <Notice className={styles.notice}>Roteiro de exemplo. Escolha um destino para a IA montar o seu.</Notice>
+      {shared && (
+        <Notice className={styles.notice}>Roteiro compartilhado com você. Salve para editar ou gerar outras versões.</Notice>
       )}
 
       {/* {trip.notFound && (
@@ -112,10 +134,12 @@ export function TripView({ onBack, onClear }: { onBack: () => void; onClear: () 
           {day.activities.length} {day.activities.length === 1 ? "parada" : "paradas"}
           {walkKm !== undefined && <span> · {formatDistance(walkKm)} a pé</span>}
         </p>
-          <Button variant="outline" size="sm" onClick={() => setEditing(!editing)} aria-pressed={editing}>
+          {!shared &&(
+            <Button variant="outline" size="sm" onClick={() => setEditing(!editing)} aria-pressed={editing}>
             {editing ? <Check /> : <SquarePen />}
             {editing ? "Concluir" : "Editar"}
           </Button>
+          )}
         </div>
 
         {/* situação do cálculo dos caminhos a pé */}
