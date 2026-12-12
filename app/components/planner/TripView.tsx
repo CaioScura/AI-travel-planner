@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } f
 import { ArrowLeft, Check, Footprints, LoaderCircle, MapPinOff, RefreshCw, SquarePen } from "lucide-react";
 import { Button } from "@/app/components/ui/Button";
 import { IconButton } from "@/app/components/ui/IconButton";
+import { ShareButton } from "./ShareButton";
 import { Notice } from "@/app/components/ui/Notice";
 import { categories } from "@/app/lib/trip/categories";
 import { GROUPS } from "@/app/lib/trip/preferences";
@@ -57,6 +58,7 @@ export function TripView({ onBack, onClear }: { onBack: () => void; onClear: () 
           <div className={styles.titleRow}>
             <IconButton icon={ArrowLeft} label="Voltar" onClick={onBack} />
             <h1 className={styles.title}>{trip.title}</h1>
+            <ShareButton trip={trip} className={styles.share} />
           </div>
 
           {/* resumo da viagem + editar (limpa o roteiro e volta às preferências) */}

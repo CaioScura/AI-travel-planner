@@ -11,6 +11,11 @@
   }
 }
 
+//coloca o botão de compartilhar na direita
+.share {
+  margin-left: auto;
+}
+
 .title {
   min-width: 0;
   @include text("xl", "semibold");
