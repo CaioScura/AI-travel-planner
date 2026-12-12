@@ -43,7 +43,7 @@
   margin-top: space(5);
   padding: space(3) space(3.5);
   border-radius: radius("xl");
-  background: color(paper);
+  border: 2px solid color(paper);
 }
 
 // "você está aqui": cinza por padrão, azul com anel quando a localização foi encontrada
