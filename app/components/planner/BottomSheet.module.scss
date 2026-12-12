@@ -59,9 +59,14 @@
   }
 }
 
-.grip {
-  width: space(10);
-  height: space(1);
-  border-radius: radius("full");
-  background: rgb(0 0 0 / 0.15);
+.chevron {
+  width: space(5);
+  height: space(5);
+  color: color(text-faint);
+  transition: transform duration(base) ease(out);
+
+
+  [data-sheet="full"] & {
+    transform: rotate(180deg);
+  }
 }

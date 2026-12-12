@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import styles from "./BottomSheet.module.scss";
+import { ChevronUp } from "lucide-react";
 
 export type SheetSize = "peek" | "half" | "full";
 
@@ -20,7 +21,7 @@ export function BottomSheet({ label, children }: { label: string; children: Reac
         aria-label={size === "full" ? "Recolher painel" : "Expandir painel"}
         aria-expanded={size !== "peek"}
       >
-        <span aria-hidden className={styles.grip} />
+        <ChevronUp aria-hidden className={styles.chevron} />
       </button>
 
       {children}
