@@ -96,19 +96,19 @@ export function TripPreferences({ onBack }: { onBack: () => void }) {
         <ChoiceGroup label="Quem vai" options={GROUPS} value={group} onChange={setGroup} columns={4} />
       </Section>
 
-      <Section label="Orçamento" hint="Por pessoa, por dia">
+      <Section label="Orçamento">
         <ChoiceGroup
           label="Orçamento"
-          // no botão aparece o símbolo ($$) e, menor, o nome (Médio)
+          //no botão aparece o símbolo ($$) e, menor, o nome (Médio)
           options={BUDGETS.map((b) => ({ id: b.id, label: b.symbol, detail: b.label }))}
           value={budget}
           onChange={setBudget}
           columns={3}
         />
-        <p className={styles.hint}>{BUDGETS.find((b) => b.id === budget)?.hint}</p>
+        {/* <p className={styles.hint}>{BUDGETS.find((b) => b.id === budget)?.hint}</p> */}
       </Section>
 
-      <Section label="Curte" hint="Escolha quantos quiser">
+      <Section label="Curte">
         <div className={styles.chips}>
           {INTERESTS.map(({ id, label, icon: Icon }) => (
             <button
