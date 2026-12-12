@@ -24,6 +24,7 @@ const activitySchema = z.object({
 const tripSchema = z.object({
   id: z.string().max(100),
   destination: z.string().max(200),
+  countryCode: z.string().regex(/^[A-Z]{2}$/).optional(),
   title: z.string().max(200),
   days: z
     .array(

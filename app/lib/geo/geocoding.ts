@@ -64,6 +64,7 @@ function toPlace(feature: PhotonFeature, isCity: boolean): Place {
     // se veio uma cidade, o "name" é a cidade; senão usamos a região mais próxima
     name: (isCity ? p.name : (p.city ?? p.county ?? p.state ?? p.name)) ?? "Lugar sem nome",
     country: countryName(p.countrycode, p.country),
+    countryCode: p.countrycode?.toUpperCase(),
     coordinates: feature.geometry.coordinates,
   };
 }
@@ -91,6 +92,7 @@ function toSearchPlace(feature: PhotonFeature): Place {
   if (p.type === "country") {
     return {
       name: countryName(p.countrycode, p.name) ?? "País sem nome",
+      countryCode: p.countrycode?.toUpperCase(),
       coordinates: feature.geometry.coordinates,
     };
   }
@@ -99,6 +101,7 @@ function toSearchPlace(feature: PhotonFeature): Place {
     name: p.name ?? "Lugar sem nome",
     region: p.state !== p.name ? p.state : undefined, // evita "Tóquio, Tóquio"
     country: countryName(p.countrycode, p.country),
+    countryCode: p.countrycode?.toUpperCase(),
     coordinates: feature.geometry.coordinates,
   };
 }

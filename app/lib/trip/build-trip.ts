@@ -52,10 +52,11 @@ export async function buildTrip(aiTrip: AiTrip, request: TripRequest): Promise<T
     }),
   );
 
-  const { name, country } = request.destination;
+  const { name, country, countryCode } = request.destination;
   return {
     id: crypto.randomUUID(),
     destination: country ? `${name}, ${country}` : name,
+    countryCode,
     title: aiTrip.title,
     days,
     notFound: notFound.length > 0 ? notFound : undefined,

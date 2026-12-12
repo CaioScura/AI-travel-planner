@@ -5,6 +5,7 @@ import type { Trip } from "./types";
 export const sampleTrip: Trip = {
   id: "toquio-3-dias",
   destination: "Tóquio, Japão",
+  countryCode: "JP",
   title: "Tóquio em 3 dias",
   days: [
     {

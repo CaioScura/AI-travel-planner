@@ -30,6 +30,7 @@ export type TripDay = {
 export type Trip = {
   id: string;
   destination: string;
+  countryCode?: string; // "JP" (roteiros antigos não têm)
   title: string;
   days: TripDay[];
   notFound?: string[];
@@ -40,6 +41,7 @@ export type Place = {
   name: string;
   region?: string;
   country?: string;
+  countryCode?: string; // sigla ISO de 2 letras, ex.: "JP"
   coordinates: LngLat;
 };
 

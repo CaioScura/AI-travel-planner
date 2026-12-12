@@ -45,6 +45,8 @@ export function parseTripRequest(body: unknown): TripRequest | null {
       name: dest.name,
       region: typeof dest.region === "string" ? dest.region : undefined,
       country: typeof dest.country === "string" ? dest.country : undefined,
+      countryCode:
+        typeof dest.countryCode === "string" && /^[A-Z]{2}$/.test(dest.countryCode) ? dest.countryCode : undefined,
       coordinates: dest.coordinates,
     },
     origin: b.origin,

@@ -7,7 +7,6 @@ import { IconButton } from "@/app/components/ui/IconButton";
 import { ShareButton } from "./ShareButton";
 import { Notice } from "@/app/components/ui/Notice";
 import { categories } from "@/app/lib/trip/categories";
-import { GROUPS } from "@/app/lib/trip/preferences";
 import { sampleTrip } from "@/app/lib/trip/sample-trip";
 import { getCenter } from "@/app/lib/geo/bounds";
 import type { RouteLeg, TripDay } from "@/app/lib/trip/types";
@@ -33,7 +32,7 @@ export function TripView(props: TripViewProps) {
   //roteiro compartilhado
   const shared = props.mode === "shared";
 
-  const { trip, origin, selectedDay, setSelectedDay, lastRequest, generating, generateError, generateTrip, dayRoute, selectedStop, setSelectedStop } = usePlanner();
+  const { trip, selectedDay, setSelectedDay, lastRequest, generating, generateError, generateTrip, dayRoute, selectedStop, setSelectedStop } = usePlanner();
   
   const [editing, setEditing] = useState(false);//modo edição
 
@@ -49,12 +48,11 @@ export function TripView(props: TripViewProps) {
   const day = trip.days[selectedDay];
   const isSample = trip.id === sampleTrip.id;
 
-  const route = origin ? `${origin.name} → ${trip.destination}` : trip.destination;
-  const group = GROUPS.find((g) => g.id === lastRequest?.group)?.label;
-  const summary = [route, `${trip.days.length} ${trip.days.length === 1 ? "dia" : "dias"}`, group]
-    .filter(Boolean)
-    .join(" · ");
-  
+  // título: cidade + sigla do país ("Tóquio, JP");
+  // roteiros gerados antes da sigla existir mostram o nome do país ("Tóquio, Japão")
+  const city = trip.destination.split(",")[0].trim();
+  const heading = trip.countryCode ? `${city}, ${trip.countryCode}` : trip.destination;
+
   //soma dos trechos a pé do dia
   const walkKm = dayRoute.route?.legs.reduce((sum, leg) => sum + leg.distanceKm, 0);
 
@@ -65,18 +63,18 @@ export function TripView(props: TripViewProps) {
         <>
           {/* voltar (escolher o destino) + título do roteiro */}
           <div className={styles.titleRow}>
-            {props.mode !== "shared" && <IconButton icon={ArrowLeft} label="Voltar" onClick={props.onBack} />}
-            <h1 className={styles.title}>{trip.title}</h1>
+            {props.mode !== "shared" && (
+              <IconButton icon={ArrowLeft} label="Voltar" size="md" className={styles.back} onClick={props.onBack} />
+            )}
+            <h1 className={styles.title}>{heading}</h1>
             <ShareButton trip={trip} className={styles.share} />
           </div>
 
-          {/* resumo da viagem + editar (limpa o roteiro e volta às preferências) */}
+          {/* nome do roteiro + editar (limpa o roteiro e volta às preferências) */}
           <div className={styles.summaryRow}>
-            <p className={styles.summary}>{summary}</p>
+            <p className={styles.summary}>{trip.title}</p>
             {props.mode !== "shared" && (
-              <Button variant="outline" size="sm" onClick={props.onClear} aria-label="Editar preferências">
-                Mudar preferências
-              </Button>
+              <IconButton icon={SquarePen} label="Mudar preferências" className={styles.edit} onClick={props.onClear} />
             )}
           </div>
 

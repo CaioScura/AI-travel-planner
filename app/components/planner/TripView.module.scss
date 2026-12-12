@@ -16,22 +16,49 @@
   margin-left: auto;
 }
 
+// voltar: quadrado arredondado, branco com borda clarinha
+.back {
+  width: space(10);
+  height: space(10);
+  border-radius: radius("xl");
+  background: color(surface);
+  border: 1px solid color(border);
+  color: color(text);
+  transition: border-color duration(fast), background-color duration(fast);
+
+  &:hover:not(:disabled) {
+    background: color(surface);
+    border-color: color(text-faint);
+    color: color(text);
+  }
+}
+
 .title {
   min-width: 0;
   @include text("xl", "semibold");
   letter-spacing: -0.025em;
 }
 
-// ---------- resumo + editar ----------
+// ---------- nome do roteiro + editar ----------
 .summaryRow {
   display: flex;
   align-items: center;
-  gap: space(2);
+  gap: space(1);
   margin-top: space(1.5);
 
   > button {
     flex-shrink: 0;
-    margin-left: auto;
+  }
+}
+
+// editar preferências: só o ícone, azul primário (o texto aparece no hover, via title)
+.edit {
+  background: transparent;
+  color: color(accent);
+
+  &:hover:not(:disabled) {
+    background: alpha(accent, 10%);
+    color: color(accent-strong);
   }
 }
 
@@ -81,20 +108,21 @@
 // ---------- abas dos dias ----------
 .tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: space(1.5);
-  margin: space(3) calc(-1 * #{space(1)}) 0;
-  padding: 0 space(1) space(1);
-  overflow-x: auto;
-  scrollbar-width: none;
+  width: 100%;
+  margin-top: space(3);
+  padding-bottom: space(1);
 }
 
 .tab {
   display: flex;
   flex-direction: column;
-  flex-shrink: 0;
+  // cresce para preencher a linha inteira; abaixo de min-width, quebra
+  flex: 1 1 0;
+  min-width: space(24);
   padding: space(1.5) space(4);
   border-radius: radius("full");
-  max-width: space(36);
 
   @include text("sm", "medium");
   background: color(surface);
