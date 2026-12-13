@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { ChevronLeft, Check, Download, Footprints, LoaderCircle, MapPinOff, RefreshCw, SquarePen } from "lucide-react";
+import { ChevronLeft, Check, Download, Footprints, LoaderCircle, RefreshCw, SquarePen } from "lucide-react";
 import { Button } from "@/app/components/ui/Button";
 import { IconButton } from "@/app/components/ui/IconButton";
 import { ShareButton } from "./ShareButton";
@@ -92,7 +92,7 @@ export function TripView(props: TripViewProps) {
           </div>
 
           {/* aparece por alguns segundos e some */}
-          {showSaved && (
+          {!shared && showSaved && (
             <p className={styles.saved}>
               <Check />
               Salvo neste navegador

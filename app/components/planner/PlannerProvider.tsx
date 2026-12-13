@@ -190,7 +190,7 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!restored || previewing) return;
     savePlanner(trip && { trip, selectedDay, destination, lastRequest });
-  }, [restored, trip, selectedDay, destination, lastRequest]);
+  }, [restored, previewing, trip, selectedDay, destination, lastRequest]);
 
 
 
