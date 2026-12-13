@@ -19,15 +19,33 @@ export function ShareButton({ trip, className }: { trip: Trip; className?: strin
     return () => clearTimeout(timer);
   }, [status]);
 
-  async function copyLink() {
+
+  //funcao de compartilhar
+  async function share() {
     try {
       const url = await buildShareUrl(trip);
+
+      //celular com folha de compartilhar
+      const touch = window.matchMedia("(pointer: coarse)").matches;
+      if (touch && navigator.share) {
+        await navigator.share({
+          title: trip.title,
+          text: `${trip.title} — roteiro no Kamino`,
+          url,
+        });
+        return;
+      }
+
+      // computador copia direto
       await navigator.clipboard.writeText(url);
       setStatus("copied");
-    } catch {
+    } catch (error) {
+      // fechou a folha sem escolher:
+      if (error instanceof DOMException && error.name === "AbortError") return;
       setStatus("error");
     }
   }
+
 
   const label = status === "copied" ? "Link copiado!" : status === "error" ? "Não foi possível copiar" : "Compartilhar";
   const Icon = status === "copied" ? Check : Share;
@@ -35,7 +53,7 @@ export function ShareButton({ trip, className }: { trip: Trip; className?: strin
   return (
     <button
       type="button"
-      onClick={copyLink}
+      onClick={share}
       className={cn(styles.root, className)}
       // depois de copiar, o texto fica aberto mesmo sem hover
       data-open={status !== "idle" || undefined}
