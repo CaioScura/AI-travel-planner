@@ -1,0 +1,33 @@
+@use "abstracts" as *;
+
+// fica no canto direito, logo abaixo do cabeçalho (botão "Voltar")
+.toggle {
+  position: absolute;
+  top: space(22);
+  right: space(4);
+  display: flex;
+  align-items: center;
+  gap: space(1.5);
+  height: space(11);
+  padding-inline: space(3.5);
+  @include text("sm", "semibold");
+  color: color(text);
+  transition: background-color duration(fast);
+
+  @include up(md) {
+    right: space(6);
+  }
+
+  svg {
+    width: space(4.5);
+    height: space(4.5);
+  }
+
+  &:hover {
+    background: color(bg);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}

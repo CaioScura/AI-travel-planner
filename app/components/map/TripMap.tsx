@@ -10,6 +10,8 @@ import { usePlanner } from "@/app/components/planner/PlannerProvider";
 import type { Place } from "@/app/lib/trip/types";
 
 import { useMapStyle } from "./useMapStyle";
+import { useMapMode } from "./useMapMode";
+import { MapModeToggle } from "./MapModeToggle";
 import { CameraController } from "./CameraController";
 import { UserLocationDot } from "./UserLocationDot";
 import { MapPin } from "./MapPin";
@@ -29,7 +31,8 @@ setWorkerUrl("/maplibre-gl-worker.mjs");
 
 //mapa real(MapLibre + OpenFreeMap) ocupando a tela toda, atrás do conteúdo
 export function TripMap() {
-  const mapStyle = useMapStyle();
+  const [mapMode, setMapMode] = useMapMode();
+  const mapStyle = useMapStyle(mapMode);
     const { location, trip, destination, setDestination, selectedDay, dayRoute, selectedStop, setSelectedStop } =usePlanner();
   const picker = useDestinationPicker();
 
@@ -75,7 +78,7 @@ export function TripMap() {
         attributionControl={{ compact: true }}
         onClick={handleMapClick}
       >
-        <CameraController />
+        <CameraController is3D={mapMode === "3d"} />
 
         {/*localização do usuário*/}
         {location.status === "found" && (
@@ -143,6 +146,7 @@ export function TripMap() {
         )}
       </Map>
 
+      <MapModeToggle mode={mapMode} onChange={setMapMode} />
       <StopCard />
     </div>
   );
